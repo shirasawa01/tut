@@ -507,6 +507,176 @@ def glossary_rules(d):
     return rules
 
 
+# ══════════════════════════════════════════════
+#  Houdini の語彙
+# ══════════════════════════════════════════════
+#
+# ノード名とVEX関数は Houdini 本体から書き出して lexicon/ に置いてある
+# （tools/dump_houdini_lexicon.py と tools/build_lexicon.py）。
+# 用語集を手で育てなくても、どれが名前かを機械的に判定できる。
+
+LEXICON_DIR = Path(__file__).resolve().parent / "lexicon"
+LEXICON_FILES = ("houdini.tsv", "extra.tsv", "houdini_parms.tsv")
+LEX_WORD_RE = re.compile(r"[A-Za-z0-9]+")
+LEX_TOKEN_RE = re.compile(r"[A-Za-z0-9_]+")
+
+# 名前のすぐ後ろに来ると「これは名前だ」と分かる語。種類ごと。
+LEX_CUES = {
+    "node": ({"node", "nodes", "sop", "sops", "dop", "vop", "lop", "cop", "chop"},
+             ("ノード", "SOP", "DOP", "VOP", "LOP", "COP", "CHOP")),
+    "vex": ({"function", "functions"}, ("関数",)),
+    "attr": ({"attribute", "attributes"}, ("アトリビュート", "属性")),
+    "parm": ({"parameter", "parameters", "parm", "parms", "checkbox", "toggle",
+              "slider", "tab", "menu", "dropdown", "field"},
+             ("パラメータ", "パラメーター", "パラメタ", "チェックボックス",
+              "タブ", "メニュー", "スライダー")),
+}
+
+# 名前の一覧に同じ綴りがあっても、単独では名前とみなさない語
+# （Each というノード、A というパラメータがある）。
+LEX_STOP = {"a", "an", "the", "of", "and", "or", "to", "in", "on", "for", "is",
+            "it", "this", "that", "each", "use", "over", "all", "any", "no",
+            "not", "if", "by", "at", "as", "with", "from"}
+
+_LEXICON = None
+
+
+def load_lexicon():
+    """(1語の名前, 複数語の名前) を返す。lexicon/ が無ければどちらも空。
+
+    1語:   {小文字: [名前, ふつうの英単語か, {種類}]}
+    複数語: {先頭の語（小文字）: [(語の並び, 名前, ふつうの英単語か, 種類), ...]}  長い順
+    種類は node / vex / attr / term / ui / parm。
+    """
+    global _LEXICON
+    if _LEXICON is not None:
+        return _LEXICON
+    single, multi = {}, {}
+    for fn in LEXICON_FILES:
+        f = LEXICON_DIR / fn
+        if not f.exists():
+            continue
+        for line in f.read_text(encoding="utf-8").splitlines():
+            parts = line.split("\t")
+            if line.startswith("#") or len(parts) < 3 or parts[0] == "kind":
+                continue
+            kind, common, term = parts[0], parts[1] == "1", parts[2].strip()
+            words = tuple(w.lower() for w in LEX_WORD_RE.findall(term))
+            if not words:
+                continue
+            if len(words) == 1:
+                rec = single.setdefault(words[0], [term, common, set()])
+                rec[2].add(kind)
+            else:
+                multi.setdefault(words[0], []).append((words, term, common, kind))
+    for v in multi.values():
+        v.sort(key=lambda x: -len(x[0]))
+    _LEXICON = (single, multi)
+    return _LEXICON
+
+
+def lex_tokens(text):
+    """[(語, 開始, 終了, 文頭か)]。文頭の大文字は名前の手がかりにならない。"""
+    out = []
+    for m in LEX_TOKEN_RE.finditer(text):
+        j = m.start() - 1
+        while j >= 0 and text[j] == " ":
+            j -= 1
+        out.append((m.group(0), m.start(), m.end(), j < 0 or text[j] in ".!?"))
+    return out
+
+
+def lex_scan(text, toks, kana=(), capital_single=False, parms=False):
+    """語の並びから、Houdini の名前を拾う。[(先頭の位置, 語数, 名前)]
+
+    名前の多くはふつうの英単語でもある（Merge、Sort、fit、Add Point）。
+    出てきただけで名前と決めると、動詞の merge まで「英語のまま残す語」に
+    なってしまう。次のどれかに当たるときだけ名前とみなす。
+      ・ふつうの英単語ではない語を含む（Attribute Wrangle、chramp、VDB）
+      ・直後に種類を示す語が続く（scatter node、fit function、Merge ノード、
+        Direction parameter）
+      ・複数語で、3語以上（Copy to Points）か、文中で大文字始まり（Bounding Box）
+    パラメータのラベルはほぼ全部がふつうの英単語なので、3語以上でも
+    大文字始まりか parameter などの語が続くときだけ拾う。
+
+    1語の大文字始まり（Add a Merge）は、英語の原文では手がかりにしない。
+    文字起こしは Light、Material、Color のような語も大文字にするので、
+    これを名前に数えると残す語が膨らむ。日本語の字幕を調べるときだけ
+    capital_single を立てる（訳文で大文字のまま残っている語は、
+    訳者が名前として残した可能性が高い）。
+
+    パラメータのラベル（parms）も、日本語の字幕を調べるときだけ使う。
+    2万語あまりあって、大文字で書き起こされた句（Value A、Point Attributes）
+    がたまたま一致しやすい。翻訳に「残す語」として渡すには網が粗すぎる。
+    訳文に残った Cusp Angle を訳し残しと数えないためには十分役に立つ。
+    """
+    single, multi = load_lexicon()
+    if not single and not multi:
+        return []
+
+    def cue(i, kinds):
+        """i 番目の語のすぐ後ろに、種類を示す語が続くか。"""
+        nxt = toks[i + 1] if i + 1 < len(toks) else None
+        after = text[toks[i][2]:toks[i][2] + 16].lstrip(" ")
+        for k in kinds:
+            en, ja = LEX_CUES.get(k, (set(), ()))
+            if (nxt and nxt[0].lower() in en
+                    and not text[toks[i][2]:nxt[1]].strip(" ")):
+                return True
+            if after.startswith(ja) and ja:
+                return True
+        return False
+
+    def capital(t):
+        return t[0][:1].isupper() and not t[3]
+
+    out, i, n = [], 0, len(toks)
+    while i < n:
+        w = toks[i][0].lower()
+        hit = None
+        for words, term, common, kind in multi.get(w, ()):
+            k = len(words)
+            if i + k > n:
+                continue
+            if any(toks[i + j][0].lower() != words[j] for j in range(1, k)):
+                continue
+            # 語のあいだは空白かハイフンだけ（文をまたいだ並びは名前ではない）
+            if any(text[toks[i + j][2]:toks[i + j + 1][1]].strip(" -")
+                   for j in range(k - 1)):
+                continue
+            cap = any(capital(t) for t in toks[i:i + k])
+            if kind == "parm":
+                strong = parms and (cap or cue(i + k - 1, ("parm",)))
+            else:
+                strong = (not common or k >= 3 or cap
+                          or cue(i + k - 1, ("node",)))
+            if strong:
+                hit = (i, k, term)
+                break
+        if hit:
+            out.append(hit)
+            i += hit[1]
+            continue
+        rec = next((single[c] for c in _singular(w) if c in single), None)
+        if rec and w not in LEX_STOP:
+            term, common, kinds = rec
+            is_kana = any(c in kana for c in _singular(w))
+            cap = term[:1].isupper() and capital(toks[i])
+            # パラメータのラベルは1語だと Size、Type、Group のような語ばかり。
+            # 大文字始まりで、しかも parameter / tab などが続くときだけ拾う。
+            strong = (cue(i, kinds - {"parm"})
+                      or (parms and "parm" in kinds and cap
+                          and cue(i, ("parm",)))
+                      or (not is_kana and (
+                          not common
+                          or (capital_single and kinds & {"node", "term"}
+                              and cap))))
+            if strong:
+                out.append((i, 1, term))
+        i += 1
+    return out
+
+
 def glossary_kana(d):
     """カタカナで書く概念語。{英語（小文字）: カタカナ}
 
@@ -760,6 +930,27 @@ def yt_base():
     return ["yt-dlp", "--impersonate", CFG["impersonate"]] + cookie_args()
 
 
+# bilibili.com/en/video/... のように言語の区切りが入ったURLは、yt-dlp が
+# Bilibili のものと認識しない（汎用の抽出に落ちて、パート数も取れない）。
+BILI_LOCALE_RE = re.compile(
+    r"^(https?://(?:www\.)?bilibili\.com)/[a-z]{2}(?:-[A-Za-z]{2,4})?(/video/.*)$")
+
+# 直近の yt-dlp の失敗理由。総数が取れなかったときに見せる。
+LAST_YT_ERROR = [""]
+
+
+def normalize_url(url):
+    m = BILI_LOCALE_RE.match(str(url).strip())
+    return m.group(1) + m.group(2) if m else str(url).strip()
+
+
+def _note_yt_error(e):
+    err = (getattr(e, "stderr", "") or "").strip().splitlines()
+    hits = [l for l in err if "ERROR" in l] or err
+    if hits:
+        LAST_YT_ERROR[0] = hits[-1].strip()[:300]
+
+
 def guess_name(url):
     for fmt in ("%(playlist_title)s", "%(title)s"):
         try:
@@ -785,8 +976,8 @@ def expected_count(url):
         for line in out:
             if line.strip().isdigit():
                 return int(line.strip())
-    except Exception:
-        pass
+    except Exception as e:
+        _note_yt_error(e)
 
     # ここまでで取れないサイトがある（Bilibiliのanthologyなど、
     # 遅延ページネーションでplaylist_countが1件要求だとNAのまま返る）。
@@ -800,8 +991,8 @@ def expected_count(url):
         idx = [int(l.strip()) for l in out if l.strip().isdigit()]
         if idx:
             return max(idx)
-    except Exception:
-        pass
+    except Exception as e:
+        _note_yt_error(e)
     return None
 
 
@@ -826,6 +1017,11 @@ def parse_items_spec(spec):
 def cmd_get(args):
     need("yt-dlp", "pip install -U \"yt-dlp[default,curl-cffi]\"")
 
+    url = normalize_url(args.url)
+    if url != args.url:
+        print(f"URLを直しました: {url}")
+        args.url = url
+
     name = args.name or guess_name(args.url)
     if not name:
         die("コース名を判定できませんでした。-n で指定してください。")
@@ -845,11 +1041,18 @@ def cmd_get(args):
         total = known if (known and known >= on_disk) else (on_disk or 1)
         if fetched is None:
             print(f"  総パート数を取得できませんでした（{total} として続行）")
+            if LAST_YT_ERROR[0]:
+                print(f"    yt-dlp: {LAST_YT_ERROR[0]}")
         else:
             print(f"  取得した総数 {fetched} は手元の {on_disk} より少ないので"
                   f" {total} として続行します")
-    save_meta(d, url=args.url, parts=total)
-    print(f"  全 {total} パート")
+    # 取得できた数か、以前の記録があるときだけ覚える。当て推量の 1 を
+    # 記録すると、次に総数が取れなかったとき「全1パート」が事実になってしまう。
+    if fetched is not None or known:
+        save_meta(d, url=args.url, parts=total)
+        print(f"  全 {total} パート")
+    else:
+        save_meta(d, url=args.url)
 
     # --items 指定時は、その範囲だけを対象にする。
     # meta.jsonにも覚えさせておく。`tut run`が後で`get`をやり直すとき、
@@ -857,7 +1060,10 @@ def cmd_get(args):
     items_spec = getattr(args, "items", None)
     if items_spec:
         wanted = parse_items_spec(items_spec)
-        if total:
+        # 総数を取れなかったときは範囲を判定できない。そのまま yt-dlp に任せる
+        # （総数を取り損ねただけで --items 4 が弾かれていた）。
+        # 以前の記録も当てにしない。取り損ねたときの 1 が残っていることがある。
+        if fetched is not None:
             over = sorted(i for i in wanted if i > total)
             if over:
                 die(f"総パート数 {total} を超えています: {over}")
@@ -1293,6 +1499,7 @@ def cmd_subs(args):
 
     lang = args.lang or CFG["whisper_lang"]
     url = load_meta(d).get("url")
+    url = normalize_url(url) if url else url
     src = None
 
     want_official = args.official or (CFG["try_official_subs"]
@@ -1491,6 +1698,15 @@ def relevant_terms(d, src_text, limit=1500):
             run = [item] if wl in forms else []
         last, last_end = wl, m.end()
     flush(run)
+
+    # Houdini の語彙から。出てくる回数の多い順に足す。
+    # 用語集に書いていない名前も、ここで拾われる。
+    toks = lex_tokens(src_text)
+    counts = {}
+    for _, _, term in lex_scan(src_text, toks, kana):
+        counts[term] = counts.get(term, 0) + 1
+    for term, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0].lower())):
+        found.setdefault(term.lower(), term)
 
     out, size = [], 0
     for name in found.values():
@@ -1764,7 +1980,19 @@ def find_leftovers(entries, allowed, kana=()):
             plain = [m for m in ph
                      if not _codeish(m.group(0), t[m.end():m.end() + 1])]
             stat["en_words"] += len(plain)
-            bad = [m for m in plain if is_bad(m.group(0))]
+            # Houdini の名前として残っている語は数えない
+            # （Merge ノード、Copy to Points、chramp）
+            a, b = ph[0].start(), ph[-1].end()
+            seg = t[a:b]
+            ltoks = [(x.group(0), x.start(), x.end(), False)
+                     for x in LEX_TOKEN_RE.finditer(seg)]
+            named = set()
+            for i0, k, _ in lex_scan(t[a:], ltoks, kana,
+                                     capital_single=True, parms=True):
+                for x in ltoks[i0:i0 + k]:
+                    named.update(range(a + x[1], a + x[2]))
+            bad = [m for m in plain
+                   if m.start() not in named and is_bad(m.group(0))]
             if not bad:
                 continue
             hit = True
@@ -3029,6 +3257,7 @@ def cmd_series(args):
     コースにして、シリーズ名のフォルダにまとめる。
     """
     need("yt-dlp")
+    args.url = normalize_url(args.url)
     items = playlist_items(args.url)
     if not items:
         die("プレイリストに動画が見つかりません。")

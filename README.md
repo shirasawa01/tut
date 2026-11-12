@@ -27,7 +27,8 @@
 `work/untranslated.txt` に書き出す。`translate` の最後にも自動で走る。
 変数（`@P`）、関数呼び出し、略語（VEX, SOP）、1文字の名前は数えない。
 
-- 残したい語（ノード名など）は `glossary.txt` に足すと、次から数えなくなる。
+- ノード名・VEX関数・パラメータ名は `lexicon/` で判定するので、用語集に足さなくてよい。
+- それ以外で残したい語があれば `glossary.txt` に足すと、次から数えなくなる。
 - `tut bench` の「英語残り」列は同じ検査の結果で、指示やモデルを数十行で比べるときの物差しになる。
 
 ### 翻訳の指示（`translate_style`）
@@ -40,7 +41,7 @@
 `strict` は、訳すべき語（default behavior など）まで英語で残るのを防ぐためのもの。
 
 - **名前**（ノード・パラメータ・関数・UIの文言・コード）は英語のまま。カタカナにもしない（Scatter、Copy to Points）。
-  用語集の語のうち、その動画の英語字幕に実際に出てくるものだけを指示に載せる。
+  `lexicon/` と用語集の名前のうち、その動画の英語字幕に実際に出てくるものだけを指示に載せる。
 - **概念語**はカタカナ。既定は attribute, point, vertex, primitive, geometry, node, parameter, mesh, polygon, viewport。
   `glossary.txt` に `edge = エッジ` と書けば足せる。`node = -` で外せる。
 - **それ以外**は日本語に訳す。
@@ -52,12 +53,43 @@ tut bench <NAME> --models gpt-5.6-terra,gpt-6.1-terra --styles legacy,strict
 tut config --set translate_style=strict      # 決めたら
 ```
 
+### Houdini の語彙（`lexicon/`）
+
+どれが名前（ノード・VEX関数・パラメータ）かは、Houdini 本体から書き出した一覧で判定する。
+用語集を手で育てる必要はない。
+
+| ファイル | 中身 |
+| --- | --- |
+| `lexicon/houdini.tsv` | ノードのラベルとVEX関数 |
+| `lexicon/houdini_parms.tsv` | パラメータとタブのラベル |
+| `lexicon/extra.tsv` | Houdini からは書き出せない名前（製品名、画面の部品、よく使うアトリビュート） |
+| `lexicon/raw/<版>/` | Houdini から書き出したままの一覧 |
+
+使われる場所は2つ。
+
+- `strict` の指示に載せる「この動画に出てくる名前」を、英語字幕から自動で拾う。
+- `tut check` と `bench` の「英語残り」で、名前として残っている語を訳し残しに数えない。
+
+名前の多くはふつうの英単語でもある（Merge、Sort、fit）。出てきただけでは名前とみなさず、
+ふつうの英単語でない語を含む（Attribute Wrangle、chramp）、3語以上（Copy to Points）、
+直後に node / function / parameter が続く、などの手がかりがあるときだけ拾う。
+
+Houdini の版が変わったら作り直す:
+
+```sh
+hython tools/dump_houdini_lexicon.py lexicon/raw/<版>
+pip install wordfreq
+python3 tools/build_lexicon.py lexicon/raw/<版>
+```
+
 ## リポジトリの中身
 
 | ファイル | 役割 |
 | --- | --- |
 | `tut` | 本体。Python標準ライブラリだけで動く単一ファイル |
 | `tut.cmd` | Windows用の起動ラッパー |
+| `lexicon/` | Houdini の語彙（上記） |
+| `tools/` | 語彙を書き出す・まとめるスクリプト |
 
 ## セットアップ（マシンごとに1回）
 

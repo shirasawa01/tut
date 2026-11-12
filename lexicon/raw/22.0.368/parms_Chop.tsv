@@ -1,0 +1,1213 @@
+kind	label	node_types	example_type	example_parm
+parm	Scope	134	acoustic	scope
+parm	Units	134	acoustic	units
+parm	Time Slice	131	acoustic	timeslice
+folder	Common	130	acoustic	stdswitcher_2
+parm	Graph Color	130	acoustic	gcolor
+parm	Graph Color Step	130	acoustic	gcolorstep
+parm	Sample Rate Match	130	acoustic	srselect
+parm	Unload	130	acoustic	unload
+parm	Export Prefix	129	acoustic	export
+parm	Sample Rate	60	agent	rate
+parm	Start	57	agent	start
+parm	End	56	agent	end
+folder	Channel	54	agent	stdswitcher_1
+parm	Default Value	29	agent	defval
+parm	Align	28	channelwrangle	vex_align
+parm	Extend Left	28	agent	left
+parm	Extend Right	28	agent	right
+parm	Channel Name	27	constraintblend	vex_name
+parm	Number of Threads	24	channelwrangle	vex_num_threads
+parm	Range	22	constraintblend	vex_range
+parm	VEX Precision	21	constraintblend	vex_precision
+parm	Re-load VEX Functions	20	constraintblend	vex_reload
+parm	Edit VEX Function	19	constraintblend	vex_edit
+parm	Channel Range	18	agent	range
+parm	__iterate_over_channels__	18	constraintblend	__iterate_over_channels__
+parm	Transform Order	15	constraintgetlocalspace	trs
+parm	Method	13	blend	method
+parm	Look Up Axis	12	constraintlookat	lookupaxisx
+parm	Type	12	channel	type#
+parm	Unit Values	11	area	relative
+parm	Rotate Order	10	attribute	rOrd
+parm	SubNet CHOP	9	channelwrangle	opmenu
+parm	Channel Names	8	channelwrangle	vex_name
+parm	Invert	8	devicetransform	invertbackforth
+parm	Rotate	8	constrainttransform	r
+parm	Scale	8	constrainttransform	s
+parm	xyz	8	constraintgetlocalspace	xyz
+parm	Match By	7	comp	match
+parm	Match Failure	7	comp	matchfailure
+parm	Roll	7	constraintpath	roll
+parm	SOP Path	7	agent	soppath
+parm	Translate	7	constrainttransform	t
+parm	Display	6	dopnet	tdisplay
+parm	Group	6	agent	group
+parm	Mask	6	constraintblend	writemask
+parm	Mode	6	constraintgetlocalspace	mode
+parm	Normalize	6	limit	norm
+parm	Offset	6	extractposedrivers	offset#
+parm	Active	5	export	active
+parm	Bias	5	cycle	blendbias
+parm	Blend	5	constraintoffset	blend
+parm	Name	5	channel	enable#
+parm	Position	5	constraintpath	pos
+parm	Rotation Blending	5	blend	shotrotblend
+parm	Amplitude	4	noise	amp
+parm	Constraints	4	constraintexport	constraints_path
+folder	Control	4	midiin	stdswitcher_3
+parm	Enable Constraints	4	constraintexport	constraints_on
+parm	Interpolation	4	acoustic	interp
+parm	Look At Axis	4	constraintlookat	lookataxis
+parm	Look Up Mode	4	constraintlookat	mode
+parm	Object	4	constraintgetlocalspace	obj_path
+parm	Pivot Rotate	4	constrainttransform	pr
+parm	Reference	4	constraintobject	ref_path
+parm	Remainder	4	copy	remainder
+folder	Transform	4	dopnet	stdswitcher_2
+parm	Uniform Scale	4	copnet	plane_scale
+parm	Use Rotation Hint	4	blend	usehint
+parm	Auto-Bank factor	3	dopnet	bank
+folder	Blend	3	blend	stdswitcher
+parm	Cache Object Transform	3	dopnet	caching
+parm	Checkpoint File	3	dopnet	explicitcachename
+parm	Child Compensation	3	dopnet	childcomp
+parm	Chunk Discard	3	band	discard
+parm	Chunk Overlap	3	band	overlap
+parm	Count	3	constraintpoints	searchmaxpnt
+parm	Cycle Length	3	comp	cyclelen
+folder	Digital	3	band	stdswitcher_2
+parm	Direction Attribute	3	constraintpath	dirattribute
+parm	Evaluation Node Path	3	channelwrangle	vex_cwdpath
+parm	Filter Chunk	3	band	chunk
+parm	Geometry Path	3	copnet	udimlistgeo
+parm	Hint	3	eulerrotationfilter	hint
+parm	Interpolate	3	envelope	interp
+parm	Iterate	3	channelwrangle	iterate
+parm	Keep Position When Parenting	3	dopnet	keeppos
+parm	Load Checkpoint	3	topnet	loadtaskgraph
+parm	Look At	3	dopnet	lookatpath
+parm	Look At Mode	3	constraintpath	lookatmode
+parm	Look At Up Vector	3	dopnet	lookup
+parm	Look Up Object	3	dopnet	lookupobjpath
+parm	Modify Pre-Transform	3	dopnet	pre_xform
+parm	Node	3	export	nodepath
+parm	Orient Along Path	3	dopnet	pathorient
+parm	Orient Up Vector	3	dopnet	up
+folder	Outputs	3	gamepad	stdswitcher_1
+parm	Parameterization	3	dopnet	uparmtype
+parm	Path Object	3	dopnet	pathobjpath
+parm	Period	3	noise	period
+parm	Phase	3	oscillator	phase
+parm	Pivot	3	constrainttransform	p
+parm	Pivot Translate	3	dopnet	p
+parm	Pre-transform Name	3	iksolver	pretransformname
+parm	Select Script	3	dopnet	pickscript
+parm	Set Wireframe Color	3	dopnet	use_dcolor
+parm	Shape	3	cycle	blendfunc
+parm	Single Frame	3	constant	single
+parm	Source	3	footplant	source
+parm	Step	3	cycle	step
+parm	Target	3	constraintobject	obj_path
+parm	Trigger Threshold	3	copy	threshold
+parm	Up Attribute	3	constraintpath	upattribute
+parm	Up Vector	3	constraintpath	upvector
+parm	Update Offset	3	constraintobjectoffset	udpate
+parm	Viewport Selecting Enabled	3	dopnet	picking
+folder	Waveform	3	oscillator	stdswitcher
+parm	Wireframe Color	3	dopnet	dcolor
+folder	0	2	constant	stdswitcher
+parm	Aftertouch Name	2	midiin	aftername
+parm	Bar Ramp Name	2	midiin	barname
+parm	Chain Names	2	iksolver	chainnames
+folder	Chan	2	midiin	stdswitcher_5
+parm	Channel Count	2	channelwrangle	vex_count
+parm	Channel Pre OP	2	logic	preop
+parm	Channel Prefix	2	midiin	prefix
+parm	Channels	2	export	channels
+parm	Check for Time Dependent Inputs	2	channelwrangle	check_timedep_inputs
+parm	Checkpoint Rate	2	topnet	taskgraphsaverate
+parm	Clean Rotations	2	iksolver	cleanrots
+parm	Clear Offset	2	constraintobjectoffset	clear
+parm	Clip Name	2	agent	clipname
+folder	Clock	2	midiin	system
+parm	Combine CHOPs	2	logic	chopop
+parm	Combine Channels	2	logic	chanop
+folder	Compiler	2	transformvopcvex	stdswitcher_3
+parm	Compiler	2	transformvopcvex	vop_compiler
+parm	Constant Area	2	resample	constarea
+folder	Constraint Transform	2	constrainttransform	stdswitcher4
+parm	Controller Format	2	midiin	format
+parm	Controller Name	2	midiin	controlname
+parm	Controls...	2	rop_channel	renderdialog
+parm	Convert to In-Place Animation	2	agent	inplace
+parm	Damping	2	blendpose	damping
+parm	Debug Group	2	foreach	debug
+parm	Distance	2	constraintpoints	searchdist
+folder	Echo	2	para	stdswitcher_3
+parm	Echo Messages to Textport	2	midiin	echo
+parm	Effect	2	comp	effect
+parm	Enable	2	lopnet	resolvercontextstringenable#
+parm	Exponent	2	blendpose	exp
+folder	Export	2	export	stdswitcher
+folder	Extend	2	extend	stdswitcher
+folder	File	2	fbx	stdswitcher3
+parm	Filename	2	pipein	filename
+folder	Filter	2	filter	stdswitcher
+parm	Filter Shape	2	band	shape
+parm	Force Compile	2	transformvopcvex	vop_forcecompile
+parm	Function	2	attribute	slerp
+parm	IK Dampening	2	iksolver	ikdampen
+parm	IK Twist	2	iksolver	iktwist
+folder	Input	2	eulerrotationfilter	stdswitcher
+parm	Input #1 Label	2	objnet	label1
+parm	Input #2 Label	2	objnet	label2
+parm	Input #3 Label	2	objnet	label3
+parm	Input #4 Label	2	objnet	label4
+parm	Input Rotation Order	2	extractlocomotion	inputrord
+parm	Input Transform Order	2	extractlocomotion	inputxord
+parm	Invert Transform	2	constrainttransform	invert
+parm	Iterate Names	2	channelwrangle	bind_names
+folder	Kinematics	2	iksolver	stdswitcher
+folder	Layers	2	layer	stdswitcher
+parm	Length Scale	2	dynamicwarp	lengthscale
+parm	Limit	2	count	output
+parm	MIDI Channels	2	midiin	channel
+parm	MIDI File	2	midiin	file
+parm	Max Stall	2	dynamicwarp	usemaxstall
+parm	Maximum	2	limit	max
+parm	Minimum	2	limit	min
+folder	Note	2	midiin	stdswitcher_2
+parm	Note Name	2	midiin	notename
+parm	Off To On	2	count	offon
+parm	On To Off	2	count	onoff
+parm	Operation	2	fan	fanop
+parm	Out Pivot	2	pretransform	out_p
+parm	Out Rotation Order	2	pretransform	out_xyz
+parm	Out Transform Order	2	pretransform	out_trs
+parm	Output	2	beat	output
+folder	Output	2	midiout	stdswitcher_1
+parm	Output Channels	2	transform	out
+folder	Pitch	2	para	stdswitcher_2
+parm	Pitch Adjust	2	para	pitchon
+parm	Pitch Wheel Name	2	midiin	pitchname
+parm	Post-Frame Script	2	rop_channel	tpostframe
+parm	Post-Render Script	2	rop_channel	tpostrender
+parm	Pre-Frame Script	2	rop_channel	tpreframe
+parm	Pre-Render Script	2	rop_channel	tprerender
+parm	Preroll	2	handle	preroll
+parm	Pressure Name	2	midiin	pressname
+parm	Program Change	2	midiin	progname
+parm	Quaternion Blend	2	comp	quatrot
+parm	Ramp Slope	2	wave	ramp
+parm	Rate Options	2	fbx	rateoption
+parm	Re-trigger Delay	2	count	retrigger
+parm	Record	2	midiin	record
+parm	Reference Object	2	footplant	referencepath
+parm	Region	2	cycle	blendregion
+parm	Release = Trigger Threshold	2	count	threshold
+parm	Release Threshold	2	count	threshdown
+parm	Reload File	2	fbx	reload
+parm	Reset Channels	2	pipein	reset
+parm	Root	2	dynamicwarp	roottychannel
+parm	Root Channels	2	dynamicwarp	rootrychannel
+parm	Rotation Scope	2	comp	rotscope
+folder	Settings	2	devicetransform	stdswitcher
+parm	Shortest Path Rotation Blending	2	comp	shortrot
+parm	Show All Parameters	2	channel	showall
+parm	Silence Level	2	voicesplit	sillevel
+parm	Size	2	channel	size#
+parm	Skeleton Root Path	2	extractbonetransforms	skelrootpath
+parm	Smooth Pitch Changes	2	oscillator	smooth
+parm	Solver Type	2	iksolver	solvertype
+folder	Source	2	fetch	stdswitcher
+folder	Stash	2	stash	stdswitcher
+parm	Step Scope	2	cycle	stepscope
+parm	Straighten Solution	2	iksolver	resiststraight
+folder	Sys	2	midiin	stdswitcher_4
+parm	Target Object	2	footplant	targetpath
+parm	Timer Pulse Name	2	beat	pulse
+parm	Timer Ramp Name	2	beat	ramp
+parm	Tolerance	2	constraintpath	tolerance
+parm	Tracking Threshold Factor	2	iksolver	threshold
+folder	Transforms	2	extractbonetransforms	stdswitcher
+folder	Trigger	2	count	stdswitcher
+parm	Trigger On	2	count	triggeron
+parm	Velocity Name	2	midiin	velname
+folder	Warp	2	dynamicwarp	stdswitcher3
+parm	While Off	2	count	off
+parm	While On	2	count	on
+parm	__remove_time_dependent__	2	constraintobject	__remove_time_dependent__
+parm	%s	1	channel	value#
+parm	+ Infinity Value	1	function	pinfval
+parm	- Infinity Value	1	function	ninfval
+parm	1 KHz	1	band	b1k
+folder	10	1	constant	stdswitcher_1
+parm	10 Hz	1	band	b10
+parm	10 KHz	1	band	b10k
+parm	10m Volume Loss	1	spatial	volloss
+folder	16	1	pulse	stdswitcher_3
+parm	160 Hz	1	band	b160
+parm	2 KHz	1	band	b2k
+folder	20	1	constant	stdswitcher_2
+parm	20 Hz	1	band	b20
+parm	20 KHz	1	band	b20k
+folder	24	1	pulse	stdswitcher_4
+folder	30	1	constant	stdswitcher_3
+parm	320 Hz	1	band	b320
+parm	40 Hz	1	band	b40
+parm	41 KHz	1	band	b41k
+parm	5 KHz	1	band	b5k
+parm	640 Hz	1	band	b640
+folder	8	1	pulse	stdswitcher_2
+parm	80 Hz	1	band	b80
+parm	82 KHz	1	band	b82k
+parm	Absolute Channel Paths	1	extractbonetransforms	absolutepaths
+parm	Absorb Sound	1	acoustic	absorb
+parm	Accelerate	1	devicetransform	accel
+folder	Acoustic	1	acoustic	stdswitcher
+parm	Action Buttons	1	gamepad	actionbtns
+parm	Active Layer	1	layer	active
+parm	Active Needs Current	1	constant	current
+parm	Add	1	phoneme	add
+parm	Add Node Name Dependencies	1	channel	adddeps
+parm	Address	1	network	address
+folder	Agent	1	agent	stdswitcher
+parm	All Channels Off	1	fan	alloff
+parm	All Notes Off	1	midiout	reset
+parm	Allow Caching To Disk	1	dopnet	cachetodisk
+parm	Alpha	1	image	a
+parm	Also Filter Phase	1	pass	filterphase
+parm	Analyze Segment	1	spectrum	segment
+parm	Angle	1	mouse	anglename
+parm	Angle Units	1	function	angunit
+folder	Area	1	area	stdswitcher
+folder	Attack	1	trigger	stdswitcher_1
+parm	Attack Length	1	trigger	attack
+parm	Attack Shape	1	trigger	ashape
+parm	Attribute Scope	1	geometry	attribscope
+folder	Attributes and Checkpointing	1	topnet	taskgraphsection
+folder	Audio	1	audioin	stdswitcher
+parm	Audio Format	1	audioin	format
+parm	Audio Sample Rate	1	spatial	audiosample
+parm	Audio Source	1	audioin	source
+parm	Auto-Save	1	topnet	taskgraphautosave
+parm	Automatic Note Off	1	midiout	autonoteoff
+parm	Axes	1	mouse3d	axes
+parm	Back & Forth	1	devicetransform	backforth
+parm	Back Button	1	gamepad	back
+parm	Bandwidth	1	pitch	bandwidth
+parm	Bar Message	1	midiin	barmsg
+parm	Bar Period/Start	1	midiin	barstats
+parm	Base Frequency	1	oscillator	frequency
+parm	Base Gain	1	para	sidebasegain
+parm	Base Hold	1	comp	base
+parm	Base Shift	1	band	base
+parm	Base Value	1	function	baseval
+parm	Bearing Reference	1	object	bearingref
+parm	Bearing Vector	1	object	bearing
+folder	Beat	1	beat	stdswitcher
+parm	Best Possible Extrapolation	1	blendpose	maxbestfit
+parm	Blend In Frames	1	footplant	blendinframes
+parm	Blend Mask	1	constraintoffset	writemask
+parm	Blend Out Frames	1	footplant	blendoutframes
+parm	Blend Region	1	gesture	blend
+parm	Blend Scope	1	sequence	blendscope
+parm	Blend Start to End	1	cycle	extremes
+folder	Blends	1	constraintblend	numblends
+parm	Blue	1	image	b
+parm	Bounds	1	logic	bound
+parm	Buffer Size	1	network	bufsize
+parm	Buttons	1	mouse3d	btns
+parm	CHOP Channel Path	1	extractposedrivers	trackpath#
+parm	CHOP Path	1	rop_channel	choppath
+parm	COP Path	1	image	coppath
+folder	Cache	1	dopnet	stdswitcher_1
+parm	Cache Memory (MB)	1	dopnet	cachemaxsize
+parm	Cache Simulation	1	dopnet	cacheenabled
+parm	Cache Substep Data	1	dopnet	cachesubsteps
+parm	Cache Time Range	1	timerange	cachetimerange
+parm	Cache to Disk in Non-Interactive Sessions	1	dopnet	cachetodisknoninteractive
+parm	Calculate Phonemes	1	phoneme	calc
+parm	Camera	1	copnet	camera
+parm	Cancel Cook	1	topnet	cancelbutton
+folder	Canvas	1	copnet	folder1
+parm	Capture Region	1	extractposedrivers	transformcregion#
+parm	Center	1	copnet	plane_t
+parm	Center Frequency	1	para	center
+parm	Channel 1	1	audioin	chan1vol
+parm	Channel 1 Name	1	audioin	channel1
+parm	Channel 2	1	audioin	chan2vol
+parm	Channel 2 Name	1	audioin	channel2
+parm	Channel 3	1	audioin	chan3vol
+parm	Channel 3 Name	1	audioin	channel3
+parm	Channel 4	1	audioin	chan4vol
+parm	Channel 4 Name	1	audioin	channel4
+parm	Channel File	1	file	file
+parm	Channel Group	1	foreach	changrp
+parm	Channel Indexing	1	foreach	chanindex
+parm	Channel Name 1	1	midiin	exname1
+parm	Channel Name 10	1	midiin	exname10
+parm	Channel Name 11	1	midiin	exname11
+parm	Channel Name 12	1	midiin	exname12
+parm	Channel Name 2	1	midiin	exname2
+parm	Channel Name 3	1	midiin	exname3
+parm	Channel Name 4	1	midiin	exname4
+parm	Channel Name 5	1	midiin	exname5
+parm	Channel Name 6	1	midiin	exname6
+parm	Channel Name 7	1	midiin	exname7
+parm	Channel Name 8	1	midiin	exname8
+parm	Channel Name 9	1	midiin	exname9
+parm	Channel Name Prefix	1	extractposedrivers	channelnameprefix
+parm	Channel Names from Exports	1	channel	updatealiases
+parm	Channel Numbers	1	delete	selnumbers
+parm	Channel Post OP	1	math	postop
+parm	Channel Value	1	delete	chanvalue
+folder	Channels	1	dynamicwarp	channelfolder
+parm	Channels Per Expr	1	express	chanperexpr
+parm	Channels Per Limit	1	record	chanperlim
+parm	Character Pattern	1	reorder	charpattern
+parm	Check For Obstacles	1	spatial	checkobst
+parm	Checkpoint Enabled	1	topnet	checkpointenabled
+parm	Checkpoint Format	1	topnet	checkpointformat
+parm	Checkpoint Interval	1	dopnet	explicitcachecheckpointspacing
+parm	Checkpoint Trail Length	1	dopnet	explicitcachensteps
+parm	Clamp Acceleration	1	lag	aclamp
+parm	Clamp Input	1	blendpose	clampinput
+parm	Clamp Slope	1	lag	clamp
+parm	Clear Cache	1	timerange	clearcache
+parm	Clear Pose	1	pose	clear
+folder	Code	1	channelwrangle	folder0
+parm	Collision Detection	1	spatial	coldetect
+parm	Compile Objects	1	transformvopcvex	compileobjects
+parm	Complete Envelope	1	trigger	complete
+folder	Composite	1	comp	stdswitcher
+parm	Compress .sim Files	1	dopnet	compresssims
+parm	Compute	1	object	compute
+parm	Compute Full Animation Range	1	spatial	usefull
+parm	Compute Knots	1	spline	compute
+parm	Constraint	1	noise	constraint
+folder	Constraint Blend	1	constraintblend	stdswitcher4
+folder	Constraint Lookat	1	constraintlookat	stdswitcher4
+folder	Constraint Object	1	constraintobject	stdswitcher4
+folder	Constraint Object Offset	1	constraintobjectoffset	stdswitcher4
+folder	Constraint Offset	1	constraintoffset	Constraint_Offset
+folder	Constraint Parent	1	constraintparentx	Constraint_Parent
+folder	Constraint Path	1	constraintpath	stdswitcher4
+folder	Constraint Points	1	constraintpoints	stdswitcher4
+folder	Constraint Pre-Transform	1	constraintobjectpretransform	stdswitcher4
+folder	Constraint Sequence	1	constraintsequence	stdswitcher4
+folder	Constraint Simple Blend	1	constraintsimpleblend	stdswitcher4
+folder	Constraint Surface	1	constraintsurface	stdswitcher4
+folder	Constraints	1	noise	stdswitcher_2
+parm	Controller Index	1	midiin	controlind
+parm	Controller Source	1	gamepad	source
+parm	Controller Type	1	midiin	controltype
+parm	Convert	1	spectrum	convert
+parm	Convert Input	1	logic	convert
+parm	Convert Scores into On/Off States	1	voicesync	convert
+parm	Convert Units	1	fbx	convertunits
+folder	Cook Controls	1	topnet	cookcontrolssection
+parm	Cook Each Copy	1	copy	cook
+parm	Cook Output Node	1	topnet	cookbutton
+folder	Copy	1	copy	stdswitcher
+parm	Copy Method	1	copy	method
+parm	Copy from Exports	1	channel	copyfromexport
+parm	Copy to Exports	1	channel	copytoexport
+parm	Correct For Cycles	1	resample	correct
+folder	Count	1	count	stdswitcher_1
+parm	Create Intermediate Directories	1	rop_channel	mkpath
+folder	Crop	1	image	stdswitcher_1
+parm	Crop	1	image	crop
+parm	Cursor	1	mouse	cursorname
+parm	Curve Normals	1	inversekin	curvenormals
+parm	Curve Object	1	inversekin	curvepath
+parm	Custom Time	1	topnet	customtime
+folder	Cycle	1	cycle	stdswitcher
+parm	Cycle Count Name	1	beat	count
+parm	Cycles After	1	cycle	after
+parm	Cycles Before	1	cycle	before
+parm	DOP Path	1	dynamics	doppath
+parm	Damping Constant	1	spring	dampingk
+folder	Data	1	channel	stdswitcher
+parm	Data Format	1	midiout	exformat
+parm	Data Length	1	midiout	exlength
+parm	Data Link	1	network	datalink
+parm	Deadzone	1	gamepad	deadzone
+folder	Debug	1	voicesync	stdswitcher_2
+parm	Debug Audio Spot	1	voicesync	spot
+parm	Debug Peaks	1	voicesync	testpeaks
+parm	Decay	1	waveform	decay
+parm	Decay Length	1	trigger	decay
+parm	Decay Rate	1	wave	decay
+parm	Decay Shape	1	trigger	dshape
+parm	Decelerate	1	devicetransform	decel
+parm	Decrease Elevation	1	devicetransform	decelevation
+parm	Default Border	1	copnet	border
+parm	Default Canvas	1	copnet	canvassource
+parm	Default Client/Server Setup	1	network	defaultsetup
+parm	Default Color	1	image	defcolor
+parm	Default Item Label	1	topnet	defaultlabel
+parm	Default Pixel Scale	1	copnet	pixelscale
+parm	Default Precision	1	copnet	precision
+parm	Default Resolution	1	copnet	res
+parm	Default Scheduler	1	topnet	topscheduler
+parm	Default UDIM	1	copnet	udim
+parm	Default UDIM List	1	copnet	udimlistsource
+folder	Delay	1	delay	stdswitcher
+parm	Delay 1	1	delay	delay1
+parm	Delay 2	1	delay	delay2
+parm	Delay 3	1	delay	delay3
+parm	Delay 4	1	delay	delay4
+parm	Delay Length	1	trigger	delay
+parm	Delay Time	1	midiout	delay
+folder	Delete	1	delete	stdswitcher
+parm	Delete	1	delete	discard
+parm	Delta Time	1	feedback	delta
+folder	Dest	1	midiout	stdswitcher
+parm	Destination	1	pipeout	dest
+folder	Detect	1	pitch	stdswitcher_1
+folder	Difference	1	posedifference	difference
+parm	Direction	1	network	direction
+parm	DirectionPad Buttons	1	gamepad	dpad
+parm	Dirty All	1	topnet	dirtybutton
+parm	Discard	1	trim	discard
+parm	Display Data Mask	1	dopnet	displayfilter
+parm	Display as Subdivision in Viewport	1	sopnet	vport_displayassubdiv
+parm	Distance Attribute	1	constraintpath	distattribute
+parm	Distance Threshold	1	footplant	distancethreshold
+parm	Distance Volume Loss	1	spatial	usedistloss
+parm	Divide Error Value	1	function	divval
+parm	Domain Error Value	1	function	domval
+parm	Dopnet is Player	1	dopnet	isplayer
+folder	Drivers	1	extractposedrivers	stdswitcher
+parm	Dynamic Echo Effect	1	spatial	dyneffect
+folder	Dynamic Warp	1	dynamicwarp	dynamicwarpfolder
+folder	Dynamics	1	dynamics	switcher
+parm	Echo	1	para	echoon
+parm	Echo Delay	1	spatial	echodelay
+parm	Echo Method	1	spatial	echotype
+parm	Echo Objects	1	spatial	echoobjs
+parm	Echo Volume	1	spatial	echovol
+folder	Edit	1	phoneme	stdswitcher_1
+folder	Effect	1	comp	stdswitcher_1
+folder	Effects	1	spatial	stdswitcher_1
+parm	Enable Automatic Resimulation	1	dopnet	autoresim
+parm	Enable Cache	1	transformvopcvex	cache
+parm	Enable Distance Delay	1	spatial	usedistdelay
+parm	Enable Exports	1	exporttransforms	enable
+parm	End Affector	1	inversekin	endaffectorpath
+parm	End Affector Name	1	iksolver	endaffectorname
+parm	End Bone	1	inversekin	boneendpath
+parm	End Object	1	objectchain	endpath
+parm	Endian Format	1	network	endian
+parm	Ending Value	1	noise	constrend
+parm	Enforce Prototypes	1	channelwrangle	vex_strict
+folder	Envelope	1	envelope	stdswitcher
+parm	Envelope Bounds	1	envelope	bounds
+parm	Envelope Width	1	envelope	width
+folder	Environment	1	spatial	stdswitcher
+folder	Error	1	function	stdswitcher_1
+parm	Error Handling	1	function	error
+parm	Evaluation Time	1	topnet	evaluationtime
+parm	Excl. Data Name	1	midiout	exdata
+parm	Excl. Message	1	midiout	exmsg
+folder	Exclusive	1	midiout	system_1
+folder	Exclusive1	1	midiin	system_1
+folder	Exclusive2	1	midiin	system_2
+folder	Exclusive3	1	midiin	system_3
+parm	Expansion Effect	1	lopnet	expansioneffect
+parm	Exponent Value	1	function	expval
+folder	Export Constraints	1	constraintexport	folder0
+parm	Export Target	1	constraintexport	export
+folder	Exports	1	exporttransforms	numexports
+folder	Expr	1	express	stdswitcher_1
+parm	Expression	1	wave	exprs
+parm	Expression 1	1	express	expr0
+parm	Expression 2	1	express	expr1
+parm	Expression 3	1	express	expr2
+parm	Expression 4	1	express	expr3
+parm	Expression 5	1	express	expr4
+parm	Expression 6	1	express	expr5
+parm	Extrapolate Beyond Examples	1	blendpose	bestfit
+parm	Fall Off	1	blendpose	falloff
+parm	Fall Shape	1	comp	fallfunc
+parm	Fallback Selections	1	lopnet	variantselectionvalue#
+folder	Fan	1	fan	stdswitcher
+parm	Favorite Primitives	1	lopnet	pinnedprims
+folder	Feedback	1	feedback	stdswitcher
+parm	Fetch	1	fetch	data
+parm	Fetch Bone Constraint Channels	1	objectchain	fetchboneconstraint
+parm	Fetch Bone Rest Channels	1	objectchain	fetchbonerest
+folder	Fetch Channels	1	fetchchop	stdswitcher
+parm	Fetch Local Transforms	1	objectchain	fetchlocal
+parm	Fetch Mode	1	agent	fetchmode
+parm	Fetch Pretransforms	1	objectchain	fetchpretransform
+parm	Field Names	1	dynamics	fields
+parm	File	1	phoneme	file
+parm	File Name	1	fbx	file
+parm	Filter	1	pass	filter
+parm	Filter Bandwidth	1	para	bandwidth
+parm	Filter Channels	1	para	filteron
+parm	Filter Dropoff	1	para	dropoff
+parm	Filter Gain	1	para	filtergain
+parm	Filter Order	1	pass	order
+parm	Filter Type	1	para	sidetype
+parm	Filter Width	1	filter	width
+parm	Filter by Attribute	1	geometry	filter
+parm	First Channel	1	constant	first
+parm	First Constant	1	area	constant1
+parm	First Input is Index	1	switch	indexfirst
+folder	Fit	1	blendpose	stdswitcher
+parm	Fit Method	1	gesture	fitmethod
+parm	Fit To Beat	1	gesture	fitbeat
+parm	Fixed	1	handle	fixed
+parm	Flex Amount	1	jiggle	flex
+folder	Foot Plant	1	footplant	folder0
+folder	Foreach	1	foreach	stdswitcher
+parm	Frame	1	image	frame
+parm	Frame Range	1	footplant	framerange
+parm	Freq. Resolution	1	pitch	freqres
+parm	Frequency Range	1	acoustic	freqrange
+parm	From	1	rename	renamefrom
+parm	From Range	1	math	fromrange
+folder	Function	1	function	stdswitcher
+parm	Gain 1	1	delay	gain1
+parm	Gain 2	1	delay	gain2
+parm	Gain 3	1	delay	gain3
+parm	Gain 4	1	delay	gain4
+parm	Gain A	1	record	gaina
+parm	Gain B	1	record	gainb
+parm	Generate Static Work Items	1	topnet	generatestatic
+folder	Geometry	1	geometry	stdswitcher
+folder	Gesture	1	gesture	stdswitcher
+folder	Get Local Space	1	constraintgetlocalspace	stdswitcher4
+folder	Get Parent Space	1	constraintgetparentspace	stdswitcher4
+folder	Get World Space	1	constraintgetworldspace	stdswitcher4
+parm	Grab Fixed From Selection	1	handle	grab_fixed
+parm	Grab Source From Selection	1	handle	grab_source
+parm	Grace Period	1	beat	grace
+parm	Green	1	image	g
+folder	Group	1	express	stdswitcher
+parm	Group Token	1	foreach	chanreplace
+parm	Guide Button	1	gamepad	guide
+folder	Handle	1	handle	stdswitcher
+folder	Handles	1	acoustic	stdswitcher_1
+parm	Handles	1	acoustic	numhandles
+parm	Harmonic Detection	1	pitch	harmonic
+parm	Harmonic Error	1	pitch	harmerror
+parm	Harmonic Frequency Correction	1	pitch	harmcorrect
+parm	Harmonic Spread	1	noise	spread
+parm	Harmonics	1	noise	harmon
+folder	High	1	band	stdswitcher_1
+parm	High Cutoff	1	pass	cutoffhigh
+parm	Hint Bias	1	pitch	hintbias
+parm	IK Interaction with Pose Handle	1	inversekin	ikpose
+parm	Ignore Sampling Rate	1	channel	exacttime
+folder	Image	1	image	stdswitcher
+parm	Image Bottom	1	image	imagebottom
+parm	Image Left	1	image	imageleft
+parm	Image Right	1	image	imageright
+parm	Image Top	1	image	imagetop
+parm	In Rotation Order	1	transformchain	inrOrd
+parm	In Transform Order	1	transformchain	inxOrd
+parm	Include Record Number In Track Name	1	dynamics	verbosetracks
+parm	Include Start Object for Subnet	1	objectchain	includerootsubnet
+parm	Increase Elevation	1	devicetransform	incelevation
+parm	Index	1	switch	index
+parm	Index Range	1	lookup	index
+parm	Init Frame	1	handle	init
+folder	Initial	1	record	stdswitcher_1
+parm	Initial Conditions From Channel	1	spring	condfromchan
+parm	Initial Position	1	spring	initpos
+parm	Initial Speed	1	spring	initspeed
+parm	Initial State	1	dopnet	initialstate
+parm	Initialize	1	record	init
+parm	Initialize Simulation OPs	1	rop_channel	initsim
+parm	Input Attenuation	1	audioin	inputatten
+parm	Input Effect	1	spring	method
+parm	Input Sample Rate	1	audioin	inrate
+parm	Input Space	1	extractlocomotion	inputspace
+folder	Inputs	1	devicetransform	stdswitcher_1
+parm	Insertion Point Descriptor	1	lopnet	insertionpointdescriptor
+parm	Interaction Mode	1	gamepad	mode
+folder	Interpolate	1	interp	stdswitcher
+parm	Interpolate By	1	blendpose	interpolation
+parm	Interpolate Display Data	1	dopnet	interpolate
+parm	Interpolate Samples	1	gesture	interp
+parm	Interpret As Motion Data	1	dynamicwarp	interpretasmotion
+folder	Interval	1	area	stdswitcher_1
+parm	Invert PreTransform	1	pretransform	invert
+parm	Iterate Step	1	channelwrangle	channel_step
+parm	Iterate step	1	vopchop	vex_iterate_step
+parm	Iterations	1	handle	iterations
+folder	Jiggle	1	jiggle	stdswitcher
+parm	Joint Translation	1	dynamicwarp	txchannels
+parm	Joystick Axes	1	gamepad	axes
+parm	Joystick Buttons	1	gamepad	buttons
+parm	Joystick POV Hats	1	gamepad	povhats
+parm	Joystick Trackballs	1	gamepad	trackballs
+parm	Keep Non-Scoped Channels	1	copy	keep
+parm	Keep Transforms for Deforming Shapes	1	fbx	keepdeformingshapexforms
+parm	Kernel	1	blendpose	kernel
+parm	Key 1	1	keyboard	key1
+parm	Key 2	1	keyboard	key2
+parm	Key 3	1	keyboard	key3
+parm	Key 4	1	keyboard	key4
+parm	Key 5	1	keyboard	key5
+parm	Key 6	1	keyboard	key6
+parm	Key 7	1	keyboard	key7
+parm	Key 8	1	keyboard	key8
+parm	Key 9	1	keyboard	key9
+folder	Keys 1	1	keyboard	stdswitcher
+folder	Keys 2	1	keyboard	stdswitcher_1
+folder	Keys 3	1	keyboard	stdswitcher_2
+folder	Lag	1	lag	stdswitcher
+parm	Lag	1	lag	lag
+parm	Last Pulse at Last Sample	1	pulse	lastpulse
+parm	Left & Right	1	devicetransform	leftright
+parm	Left Behavior	1	extend	left
+parm	Left Bumper (L1)	1	gamepad	lb
+parm	Left Stick Down	1	gamepad	lsd
+parm	Left Stick X Axis	1	gamepad	lsx
+parm	Left Stick Y Axis	1	gamepad	lsy
+parm	Left Trigger (L2)	1	gamepad	lt
+parm	Level Suffix	1	pitch	levelname
+folder	Levels	1	audioin	stdswitcher_1
+folder	Limit	1	limit	stdswitcher
+parm	Limit A	1	record	limita
+parm	Limit B	1	record	limitb
+parm	Limit Bandwidth	1	pitch	limitband
+parm	Limit Input Buffer Size	1	network	limitbuf
+parm	Limit Maximum	1	count	limitmax
+parm	Limit Minimum	1	count	limitmin
+parm	Limit Type	1	pulse	limit
+folder	Limits	1	record	stdswitcher_2
+parm	Listen Blend	1	gesture	lblend
+parm	Live Simulation	1	dopnet	continuouscook
+parm	Live Tick	1	dopnet	continuouscook_tick
+parm	Lock	1	acoustic	lock
+folder	Locomotion	1	extractlocomotion	stdswitcher
+parm	Locomotion Node	1	extractlocomotion	locomotionnode
+parm	Locomotion Orient	1	extractlocomotion	locomotionlookat
+parm	Locomotion Rotation	1	dynamicwarp	rootrxchannel
+parm	Locomotion Translation	1	dynamicwarp	roottxchannel
+parm	Logarithmic Handles	1	acoustic	loghandles
+folder	Logic	1	logic	stdswitcher
+parm	Look At Position	1	constraintlookat	lookat
+parm	Look Left & Right	1	devicetransform	lookleftright
+parm	Look Up & Down	1	devicetransform	lookupdown
+parm	Look Up Position	1	constraintlookat	uppos
+parm	Look Up Vector	1	constraintlookat	upvec
+folder	Lookup	1	lookup	stdswitcher
+folder	Low	1	band	stdswitcher
+parm	Low Cutoff	1	pass	cutofflow
+parm	Lower Tempo Scale	1	beat	lowerscale
+parm	MIDI Destination	1	midiout	destination
+parm	MIDI Source	1	midiin	source
+parm	Magnitude Suffix	1	spectrum	magsuffix
+parm	Mappings OP	1	exporttransforms	map
+parm	Mass	1	spring	mass
+parm	Material	1	sopnet	shop_materialpath
+parm	Matrix Attribute Scope	1	geometry	matrixattributes
+parm	Matrix Operation	1	transform	matop
+parm	Max Acceleration	1	lag	accel
+parm	Max Angle Change	1	handle	delta
+parm	Max Feedback Loops	1	dopnet	maxfeedback
+parm	Max Jump Time	1	midiout	maxjump
+parm	Max Octave Jump	1	pitch	maxjump
+parm	Max Pitch Shift	1	voicesync	maxshift
+parm	Max Slope	1	lag	slope
+parm	Max Step	1	dynamicwarp	maxstep
+parm	Maximum A	1	record	maxa
+parm	Maximum B	1	record	maxb
+parm	Maximum Iterations	1	blendpose	maxiterations
+parm	Mean Value	1	noise	constrmean
+folder	Merge	1	merge	stdswitcher
+parm	Message 1	1	midiin	exmsg1
+parm	Message 10	1	midiin	exmsg10
+parm	Message 11	1	midiin	exmsg11
+parm	Message 12	1	midiin	exmsg12
+parm	Message 2	1	midiin	exmsg2
+parm	Message 3	1	midiin	exmsg3
+parm	Message 4	1	midiin	exmsg4
+parm	Message 5	1	midiin	exmsg5
+parm	Message 6	1	midiin	exmsg6
+parm	Message 7	1	midiin	exmsg7
+parm	Message 8	1	midiin	exmsg8
+parm	Message 9	1	midiin	exmsg9
+parm	Meters per Unit	1	spatial	meterperunit
+parm	Microphones	1	spatial	mics
+parm	Min Pause Length	1	voicesplit	minpause
+parm	Min Trigger Length	1	trigger	mintrigger
+parm	Min Word Length	1	voicesplit	minword
+parm	Minimal Nodes	1	fbx	minimalnodes
+parm	Minimum A	1	record	mina
+parm	Minimum B	1	record	minb
+parm	Minimum Level	1	pitch	minlevel
+parm	Minimum Score	1	voicesync	minscore
+parm	Mirror Cycles	1	cycle	mirror
+parm	Modified Prim Count to Start New Layer	1	lopnet	modifiedprimcounttostartnewlayer
+parm	Modifier Keys	1	keyboard	modifiers
+parm	Money	1	phoneme	money
+parm	Motion Stash	1	stash	stash
+folder	Mult-Add	1	math	stdswitcher_1
+parm	Multiplier	1	jiggle	mult
+parm	Multiply	1	math	gain
+parm	Mute	1	layer	mute#
+parm	N Value	1	shuffle	nval
+parm	Name 1	1	keyboard	name1
+parm	Name 2	1	keyboard	name2
+parm	Name 3	1	keyboard	name3
+parm	Name 4	1	keyboard	name4
+parm	Name 5	1	keyboard	name5
+parm	Name 6	1	keyboard	name6
+parm	Name 7	1	keyboard	name7
+parm	Name 8	1	keyboard	name8
+parm	Name 9	1	keyboard	name9
+parm	Name Options	1	file	nameoption
+parm	Nearest Neighbours	1	dynamicwarp	knn
+parm	Neighbor Bandwidth	1	pitch	floatband
+folder	Network	1	network	stdswitcher
+parm	Network Port	1	pipeout	port
+parm	No Resonance	1	acoustic	nores
+parm	Node Path	1	transformvopcvex	vexshoppath
+folder	Noise	1	noise	stdswitcher
+parm	Noise Filter (Hz)	1	voicesync	noisefilter
+parm	Normalize Power Envelope	1	envelope	norm
+parm	Note Output	1	midiin	notemeth
+parm	Note Scope	1	midiin	notescope
+parm	Num Expressions	1	express	numexpr
+parm	Num Transforms	1	transformvopcvex	count
+parm	Num of Integrals	1	noise	numint
+parm	Number Of Beats	1	gesture	numbeats
+parm	Number Of Copies	1	delay	numcopies
+folder	Number of Channels	1	channel	numchannels
+parm	Number of Channels	1	network	numchans
+folder	Number of Drivers	1	extractposedrivers	numdrivers
+parm	Number of Echoes	1	spatial	numecho
+parm	Number of Passes	1	filter	passes
+parm	Number of Pulses	1	pulse	number
+folder	Number of Resolver Context Strings	1	lopnet	resolvercontextstringcount
+folder	Number of Variant Selection Fallback Rules	1	lopnet	variantselectioncount
+parm	Numbers	1	phoneme	numbers
+parm	Numeric Pattern	1	reorder	numpattern
+parm	OBJ Node	1	extractposedrivers	transformpath#
+folder	OP	1	math	stdswitcher
+folder	Object	1	object	stdswitcher
+folder	Object Chain	1	objectchain	stdswitcher
+parm	Object Sample Rate	1	spatial	objsample
+parm	Obstacle Softness	1	spatial	obstsoft
+parm	Obstacles	1	spatial	obstacles
+parm	Octave Shift	1	para	pitchshift
+parm	Offset Mask	1	constraintoffset	mask
+parm	Offset Time	1	dopnet	timeoffset
+parm	Omit First Weight Channel	1	blend	firstweight
+parm	On Node Recook	1	topnet	regenerationtype
+parm	One Key per Sample	1	channel	keypersample
+parm	Options	1	sopnet	shop_materialopts
+parm	Order	1	area	order
+parm	Organize Error Value	1	geometry	ovalue
+parm	Organize Method	1	geometry	omethod
+parm	Organize by Attribute	1	geometry	organize
+parm	Orientation	1	copnet	plane_orient
+parm	Output File	1	rop_channel	chopoutput
+parm	Output Index	1	output	outputidx
+parm	Output Length	1	dynamicwarp	outputlengthtype
+parm	Output Method	1	copy	output
+parm	Output Mode	1	dynamicwarp	outputmode
+parm	Output Relative Channels	1	dynamicwarp	debug_togglerelchannel
+parm	Output Rotation Order	1	extractlocomotion	outputrord
+parm	Output Shear Channels	1	geometry	outputshearchannels
+parm	Output Space	1	extractlocomotion	outputspace
+parm	Output Transform	1	objnet	outputobj
+parm	Output Transform Order	1	extractlocomotion	outputxord
+parm	Outputs	1	transformvopcvex	outputs
+parm	Outside Range	1	fan	range
+parm	Overlap Priority	1	interp	overlap
+parm	Override Sample Rate	1	fbx	fbxoverridesamplerate
+parm	Overshoot	1	lag	overshoot
+parm	Param 1	1	copy	param1
+parm	Param 2	1	copy	param2
+parm	Param 3	1	copy	param3
+parm	Param 4	1	copy	param4
+parm	Param 5	1	copy	param5
+parm	Param 6	1	copy	param6
+parm	Param 7	1	copy	param7
+parm	Param 8	1	copy	param8
+parm	Param 9	1	copy	param9
+parm	Param10	1	copy	param10
+parm	Parameter Path	1	extractposedrivers	parmpath#
+parm	Parametrization	1	constraintpath	uparmtype
+parm	Parent Bone	1	constraintgetparentspace	parent_bone
+folder	Pass	1	pass	stdswitcher
+parm	Pass Fraction	1	vector	passfraction
+parm	Pass Gain	1	para	passgain
+parm	Pass Gain (dB)	1	pass	gain
+parm	Pass If	1	vector	pass
+parm	Path	1	export	path
+parm	Peak	1	comp	peak
+parm	Peak Length	1	trigger	peaklen
+parm	Peak Level	1	trigger	peak
+parm	Per Index Channel	1	lookup	chanmatch
+parm	Perform Vector Test	1	vector	vectortest
+parm	Period Name	1	beat	period
+parm	Period Start Name	1	beat	pstart
+parm	Phase Suffix	1	spectrum	phasesuffix
+folder	Phoneme	1	phoneme	stdswitcher
+parm	Phoneme	1	phoneme	phoneme
+folder	PipeIn	1	pipein	stdswitcher
+folder	PipeOut	1	pipeout	stdswitcher
+parm	Pitch Chunk	1	para	pitchchunk
+parm	Pitch Divisions	1	pitch	division
+parm	Pitch Hint	1	pitch	pitchhint
+parm	Pitch Mode	1	pitch	mode
+parm	Pitch Output	1	pitch	output
+parm	Pitch Range	1	pitch	prange
+parm	Pitch Step	1	pitch	divmode
+parm	Pitch Suffix	1	pitch	pitchname
+parm	Pivot Mode	1	constrainttransform	pmode
+parm	Pivot Scope	1	pretransform	pscope
+parm	Plane Normal	1	footplant	planenormal
+parm	Plane Origin	1	footplant	planeorigin
+parm	Planes	1	image	copcolor
+parm	Playback Simulation	1	dopnet	playfilesname
+parm	Point Name Attribute	1	geometry	pointnames
+parm	Point scope (XYZ)	1	object	tscope
+parm	Port	1	network	port
+parm	Pose-Space Shape	1	blendpose	interp
+parm	Position Attribute	1	constraintsurface	pattribute
+parm	Position Offset	1	record	ipos
+parm	Position X	1	mouse	posxname
+parm	Position Y	1	mouse	posyname
+parm	Positive Only	1	limit	positive
+parm	Post Echo Delay	1	para	postdelay
+parm	Post Echo Dropoff	1	para	postdrop
+parm	Post Echoes	1	para	postnum
+parm	Post-Add	1	math	postoff
+parm	Post-Frame Script Language	1	rop_channel	lpostframe
+parm	Post-Render Script Language	1	rop_channel	lpostrender
+parm	Power	1	acoustic	power
+parm	Pre Cache Frames	1	transformvopcvex	precacheframes
+parm	Pre Echo Delay	1	para	predelay
+parm	Pre Echo Dropoff	1	para	predrop
+parm	Pre Echoes	1	para	prenum
+parm	Pre-Add	1	math	preoff
+parm	Pre-Frame Script Language	1	rop_channel	lpreframe
+parm	Pre-Queue Time	1	midiout	prequeue
+parm	Pre-Render Script Language	1	rop_channel	lprerender
+folder	PreTransform	1	pretransform	stdswitcher
+parm	Pressure	1	mouse	pressurename
+parm	Preview Group	1	foreach	previewgrp
+parm	Preview Groups	1	foreach	preview
+parm	Project Positions on Dominant Axis	1	extractlocomotion	projectaxis
+parm	Protocol	1	network	protocol
+parm	Provide Data Hints	1	dopnet	datahints
+folder	Pulse	1	pulse	stdswitcher
+parm	Pulse 0	1	pulse	pulse0
+parm	Pulse 1	1	pulse	pulse1
+parm	Pulse 10	1	pulse	pulse10
+parm	Pulse 11	1	pulse	pulse11
+parm	Pulse 12	1	pulse	pulse12
+parm	Pulse 13	1	pulse	pulse13
+parm	Pulse 14	1	pulse	pulse14
+parm	Pulse 15	1	pulse	pulse15
+parm	Pulse 16	1	pulse	pulse16
+parm	Pulse 17	1	pulse	pulse17
+parm	Pulse 18	1	pulse	pulse18
+parm	Pulse 19	1	pulse	pulse19
+parm	Pulse 2	1	pulse	pulse2
+parm	Pulse 20	1	pulse	pulse20
+parm	Pulse 21	1	pulse	pulse21
+parm	Pulse 22	1	pulse	pulse22
+parm	Pulse 23	1	pulse	pulse23
+parm	Pulse 24	1	pulse	pulse24
+parm	Pulse 25	1	pulse	pulse25
+parm	Pulse 26	1	pulse	pulse26
+parm	Pulse 27	1	pulse	pulse27
+parm	Pulse 28	1	pulse	pulse28
+parm	Pulse 29	1	pulse	pulse29
+parm	Pulse 3	1	pulse	pulse3
+parm	Pulse 30	1	pulse	pulse30
+parm	Pulse 31	1	pulse	pulse31
+parm	Pulse 4	1	pulse	pulse4
+parm	Pulse 5	1	pulse	pulse5
+parm	Pulse 6	1	pulse	pulse6
+parm	Pulse 7	1	pulse	pulse7
+parm	Pulse 8	1	pulse	pulse8
+parm	Pulse 9	1	pulse	pulse9
+parm	Pulse Width	1	pulse	width
+parm	Punctuation	1	phoneme	punc
+parm	Quality	1	voicesync	quality
+folder	Quantize	1	limit	stdswitcher_1
+parm	Quantize Index	1	limit	quantindex
+parm	Quantize Value	1	limit	quantvalue
+folder	Quaternion	1	attribute	stdswitcher
+parm	RGBA Units	1	image	rgbaunit
+folder	Range	1	math	stdswitcher_2
+parm	Read	1	record	read
+parm	Read Entire MIDI File	1	midiin	entire
+parm	Receive Most Recent Data	1	network	mostrecent
+parm	Recompute Input	1	timeshift	recomputeinput
+folder	Record	1	midiin	stdswitcher_1
+parm	Record Input	1	record	sample
+parm	Record Method	1	midiin	recordtype
+parm	Record Name	1	dynamics	record
+parm	Record Numbers	1	dynamics	recordnumbers
+parm	Record Output	1	record	output
+parm	Record Queue	1	audioin	queue
+parm	Record Segment	1	record	segment
+parm	Record Single Frame Toggle	1	record	singleframetoggle
+parm	Recovery Method	1	midiout	recover
+parm	Red	1	image	r
+parm	Reference Frequency	1	pitch	reffreq
+parm	Reference Pose	1	posedifference	referencepose
+folder	References	1	transformvopcvex	stdswitcher_2
+parm	References	1	transformvopcvex	references
+parm	Reflect Sound	1	acoustic	reflect
+parm	Relative OBJ Node	1	extractposedrivers	relativepath#
+parm	Release	1	comp	release
+parm	Release Focus Lock	1	mouse3d	releasefocus
+parm	Release Length	1	trigger	release
+parm	Release Shape	1	trigger	rshape
+parm	Remaining Order	1	reorder	remorder
+parm	Remaining Position	1	reorder	rempos
+parm	Remove	1	phoneme	remove
+parm	Remove Namespaces from Joint Names	1	fbx	removenamespaces
+folder	Rename	1	rename	stdswitcher
+parm	Rename Scope	1	geometry	renamescope
+parm	Render	1	ropnet	execute
+parm	Render Gallery Source	1	lopnet	rendergallerysource
+parm	Render with Take	1	rop_channel	take
+parm	Renumber From	1	foreach	baseindex
+parm	Renumber Groups	1	foreach	reindex
+folder	Reorder	1	reorder	stdswitcher
+parm	Replace	1	phoneme	replace
+folder	Resample	1	resample	stdswitcher
+parm	Resample Envelope	1	envelope	resample
+parm	Reset	1	midiin	reset
+parm	Reset All Channels	1	channel	resetall
+parm	Reset All Waveforms	1	acoustic	reset
+parm	Reset Count to Zero	1	count	reset
+parm	Reset Position	1	devicetransform	reset
+parm	Reset Simulation	1	dopnet	resimulate
+parm	Resolution Menu	1	copnet	resmenu
+folder	Resolution and Properties	1	copnet	folder0
+parm	Resolver Context Asset Path	1	lopnet	resolvercontextassetpath
+parm	Result Vector Test	1	vector	vectorcompare
+parm	Resync Time	1	record	resync
+parm	Reverse Interval	1	stretch	reverse
+parm	Right Behavior	1	extend	right
+parm	Right Bumper (R1)	1	gamepad	rb
+parm	Right Stick Down	1	gamepad	rsd
+parm	Right Stick X Axis	1	gamepad	rsx
+parm	Right Stick Y Axis	1	gamepad	rsy
+parm	Right Trigger (R2)	1	gamepad	rt
+parm	Rise Shape	1	comp	risefunc
+parm	Rolloff Factor	1	pass	rolloff
+parm	Root Bone	1	inversekin	bonerootpath
+folder	Rotate	1	sequence	stdswitcher_2
+parm	Rotate Scope	1	pretransform	rscope
+parm	Rotation Channels	1	eulerrotationfilter	rotchannels
+parm	Rotation Hint	1	blend	hint
+parm	Rotation Order	1	geometry	rord
+parm	Rotation Speed	1	devicetransform	rspeed
+parm	Roughness	1	noise	rough
+parm	Rx	1	eulerrotationfilter	rx
+parm	Ry	1	eulerrotationfilter	ry
+parm	SOP	1	geometry	soppath
+parm	Samples	1	acoustic	samples
+parm	Sampling Method	1	fetch	sample
+parm	Save Checkpoint	1	topnet	savetaskgraph
+parm	Save Checkpoints	1	dopnet	explicitcache
+parm	Save Graph Attributes to .hip	1	topnet	savegraphattribs
+parm	Save Scene File if Required	1	topnet	savescenefile
+parm	Save to Disk	1	rop_channel	execute
+parm	Scale Scope	1	pretransform	sscope
+parm	Scale Source Length	1	dynamicwarp	scalesourcelength
+parm	Scale Time	1	dopnet	timescale
+folder	Scope	1	sequence	stdswitcher_1
+folder	Script	1	logic	stdswitcher_1
+parm	Script	1	transformvopcvex	vexscript
+parm	Scroll Offset	1	shift	scroll
+parm	Second Constant	1	area	constant2
+parm	Seed	1	noise	seed
+parm	Select	1	fetch	select
+parm	Select Channels	1	delete	select
+parm	Select Constant Valued Channels	1	delete	selconst
+parm	Select Neighboring Frequencies	1	pitch	neighbor
+parm	Send All Data	1	pipeout	upload
+parm	Send Channel Names	1	network	sendnames
+parm	Send Current MIDI Events	1	midiout	sendall
+parm	Send Current Sample Only	1	pipeout	sendsingle
+parm	Send Excl. Name	1	midiout	exname
+parm	Send Start/Stop/Continue Events	1	midiout	startstop
+parm	Server Address	1	pipein	address
+parm	Server Port	1	pipein	port
+parm	Set Default Border	1	copnet	setborder
+parm	Set Default Canvas	1	copnet	setcanvas
+parm	Set Default Pixel Scale	1	copnet	setpixelscale
+parm	Set Default Precision	1	copnet	setprecision
+parm	Set Default Resolution	1	copnet	setres
+parm	Set Default UDIM	1	copnet	setudim
+parm	Set Default UDIM List	1	copnet	setudimlist
+parm	Set Focus Lock	1	mouse3d	setfocus
+parm	Set Tile Visualization	1	copnet	setvistile
+parm	Setup Phoneme Library	1	voicesync	setup
+parm	Shade Open Curves In Viewport	1	sopnet	vport_shadeopen
+folder	Shift	1	shift	stdswitcher
+parm	Show LOP Stage in SOPs	1	sopnet	showlopstage
+folder	Shuffle	1	shuffle	stdswitcher
+folder	Sideband	1	para	stdswitcher_1
+parm	Sideband Effect	1	para	sideeffect
+parm	Sideband Filter	1	para	sidefilter
+parm	Sideband Gain	1	para	sidegain
+parm	Silence Chan Name	1	voicesync	silencename
+folder	Simulation	1	dopnet	stdswitcher
+parm	Single Sample	1	pipeout	sample
+folder	Slope	1	slope	stdswitcher
+parm	Smooth Octave Jumps	1	pitch	smoothjumps
+folder	Snap	1	constant	stdswitcher_4
+parm	Snapshot Input	1	constant	snap
+parm	Solo	1	layer	solo#
+parm	Solver	1	blendpose	solver
+parm	Song Pos Name	1	midiin	songpos
+parm	Sort Channels	1	channel	sort
+parm	Sound Sources	1	spatial	sounds
+parm	Space	1	agent	space
+folder	Spectrum	1	spectrum	stdswitcher
+parm	Speed	1	record	ispeed
+parm	Speed Of Sound	1	spatial	soundvel
+parm	Speed Threshold	1	footplant	speedthreshold
+parm	Spike Tolerance	1	filter	spike
+folder	Spline	1	spline	stdswitcher
+folder	Spring	1	spring	stdswitcher
+parm	Spring Constant	1	spring	springk
+parm	Start Button	1	gamepad	startbtn
+parm	Start Frame	1	dopnet	startframe
+parm	Start Object	1	objectchain	startpath
+parm	Start/End/Inc	1	rop_channel	f
+parm	Starting Value	1	noise	constrstart
+parm	Stash Input	1	stash	stashinput
+parm	Stiffness	1	jiggle	stiff
+folder	Stretch	1	stretch	stdswitcher
+parm	Stretch Indices To Channel Length	1	warp	scaleindex
+folder	SubNet	1	subnet	stdswitcher
+folder	Subnet	1	objnet	stdswitcher_1
+parm	Substeps	1	dopnet	substep
+parm	Super Sample	1	voicesync	supersamp
+folder	Sustain	1	trigger	stdswitcher_2
+parm	Sustain Level	1	trigger	sustain
+folder	Switch	1	switch	stdswitcher
+parm	Synch Beat	1	beat	synchon
+parm	Take Name	1	fbx	fbxtake
+parm	Terrain Source	1	footplant	terrainsource
+folder	Test	1	vector	stdswitcher_1
+parm	Test Against	1	vector	vectortarget
+parm	Test Result	1	vector	vectorresult
+parm	Text	1	phoneme	text
+parm	Third Constant	1	area	constant3
+parm	Ticks Per Bar	1	midiout	barticks
+parm	Ticks per Beat	1	midiin	ticks
+parm	Tile Visualization	1	copnet	vistile
+parm	Tilt	1	mouse	tiltname
+parm	Time	1	dynamicwarp	time
+folder	Time Range	1	timerange	stdswitcher
+folder	Time Shift	1	timeshift	stdswitcher
+parm	Time Shift	1	timeshift	timeshift
+parm	Timeless (No History)	1	dopnet	timeless
+parm	Timer Period/Start	1	midiin	rampstats
+parm	Timestep	1	dopnet	timestep
+parm	To	1	rename	renameto
+parm	To Range	1	math	torange
+parm	Transform	1	extractposedrivers	transform#
+parm	Transform Mode	1	devicetransform	mode
+parm	Transform Name	1	footplant	transformname
+parm	Transform Object	1	geometry	transpath
+folder	TransformChain	1	transformchain	stdswitcher
+parm	Transforms OP	1	exporttransforms	node
+parm	Translate Blend	1	sequence	transscope
+parm	Translate Scope	1	pretransform	tscope
+parm	Translation Speed	1	devicetransform	tspeed
+parm	Transmit Sound	1	acoustic	transmit
+folder	Trim	1	trim	stdswitcher
+parm	Twist	1	constraintlookat	twist
+parm	Twist Affector	1	inversekin	twistaffectorpath
+parm	Twist Affector Name	1	iksolver	twistaffectorname
+parm	Type 1	1	keyboard	type1
+parm	Type 2	1	keyboard	type2
+parm	Type 3	1	keyboard	type3
+parm	Type 4	1	keyboard	type4
+parm	Type 5	1	keyboard	type5
+parm	Type 6	1	keyboard	type6
+parm	Type 7	1	keyboard	type7
+parm	Type 8	1	keyboard	type8
+parm	Type 9	1	keyboard	type9
+parm	U End	1	image	uend
+parm	U Start	1	image	ustart
+folder	UDIM	1	copnet	folder2
+parm	UDIM List Attribute	1	copnet	udimlistattrib
+parm	UDIM List Parameter	1	copnet	udimlist
+parm	URL Prefix	1	lopnet	resolvercontextstringurlprefix#
+parm	UV	1	constraintsurface	uv
+parm	UV Attribute	1	constraintsurface	uvattribute
+parm	UV Units	1	image	uvunits
+parm	Units per Octave	1	oscillator	octave
+parm	Unwrap	1	midiin	unwrap
+parm	Update	1	dynamics	update
+parm	Update Downstream Pose-Stashes	1	extractposedrivers	updateposestashes
+parm	Update Layer Names From Inputs	1	layer	updatelayernames
+parm	Update Pose	1	pose	update
+parm	Update Stash-Pose	1	stashpose	updatepose
+parm	Upper Tempo Scale	1	beat	upperscale
+parm	Use Default Label	1	topnet	usedefaultlabel
+parm	Use End Object	1	objectchain	useendobject
+parm	Use First Input as Gain When Looping	1	gesture	usegain
+parm	Use Gamepad Default	1	devicetransform	gamepaddefault
+parm	Use Global Sample Rate	1	audioin	globalrate
+parm	Use Max Step	1	dynamicwarp	usemaxstep
+parm	Use Microphone Filters	1	spatial	miceffect
+parm	Use Pitch Hint	1	pitch	usehint
+parm	Use Reference Bone Length	1	object	usereflength
+parm	Use Space Mouse Default	1	devicetransform	spacemousedefault
+parm	Use Subdivided Geometry	1	constraintsurface	subdi
+parm	Use Tablet	1	mouse	usetablet
+parm	Use Transform Order	1	eulerrotationfilter	useorder
+parm	Use Vector B Mask	1	vector	usebmask
+parm	Use Vector C Mask	1	vector	usecmask
+parm	V End	1	image	vend
+parm	V Start	1	image	vstart
+parm	VEXpression	1	channelwrangle	snippet
+parm	Valid Frame Range	1	rop_channel	trange
+parm	Value	1	lopnet	resolvercontextstringvalue#
+parm	Value Offset	1	limit	voffset
+parm	Value Range	1	delete	selrange
+parm	Value Step	1	limit	vstep
+folder	Variables	1	copy	stdswitcher_1
+parm	Variant Set Name	1	lopnet	variantselectionset#
+folder	Vector	1	vector	stdswitcher
+parm	Vector B Mask	1	vector	vectormaskb
+parm	Vector C Mask	1	vector	vectormaskc
+parm	Vector Constant	1	vector	vectorconstant
+parm	Vector Mask	1	vector	vectormask
+parm	Velocity	1	midiin	velocity
+parm	Vex Source	1	transformvopcvex	vexsrc
+parm	Visible Children	1	objnet	visibleobjects
+parm	Vocal Range (Hz)	1	voicesync	vocalrange
+folder	Voice Split	1	voicesplit	stdswitcher
+folder	Voice Sync	1	voicesync	stdswitcher
+parm	Voiced Bias	1	voicesync	bias
+parm	Volume Adjust	1	pitch	vadjust
+parm	Volume Lookup Range	1	spatial	vollookup
+parm	Warning Message for Animation Layer workflow	1	layer	warnmsg
+parm	Warp Method	1	dynamicwarp	warpmethod
+parm	Wave Type	1	waveform	wave
+parm	Weight	1	layer	weight#
+parm	Weights	1	constraintpoints	weights
+folder	Work Items and Scheduling	1	topnet	schedulersection
+parm	World Space Bone Transforms	1	extractbonetransforms	worldtransforms
+parm	Write MIDI File	1	midiout	entire
+parm	Y Channels	1	dynamicwarp	tychannels
+parm	Z Channels	1	dynamicwarp	tzchannels
+parm	blend#	1	constraintblend	blend#
+parm	mask#	1	constraintblend	mask#

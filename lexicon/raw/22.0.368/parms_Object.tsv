@@ -1,0 +1,1402 @@
+kind	label	node_types	example_type	example_parm
+parm	Display	141	agentcam	tdisplay
+parm	Scale	81	agentcam	s
+parm	Rotate	70	agentcam	r
+parm	Translate	69	agentcam	t
+parm	Position	67	agentcam	pos
+parm	Cache Object Transform	66	agentcam	caching
+parm	Select Script	66	agentcam	pickscript
+parm	Uniform Scale	66	agentcam	scale
+parm	Viewport Selecting Enabled	66	agentcam	picking
+parm	Auto-Bank factor	65	agentcam	bank
+parm	Look At	65	agentcam	lookatpath
+parm	Look At Up Vector	65	agentcam	lookup
+parm	Orient Along Path	65	agentcam	pathorient
+parm	Orient Up Vector	65	agentcam	up
+parm	Parameterization	65	agentcam	uparmtype
+parm	Path Object	65	agentcam	pathobjpath
+parm	Roll	65	agentcam	roll
+parm	Transform Order	65	agentcam	xOrd
+parm	Pivot Rotate	64	agentcam	pr
+parm	Rotate Order	64	agentcam	rOrd
+parm	Child Compensation	63	agentcam	childcomp
+parm	Constraints	63	agentcam	constraints_path
+parm	Enable Constraints	63	agentcam	constraints_on
+parm	Look Up Object	63	agentcam	lookupobjpath
+parm	Set Wireframe Color	63	agentcam	use_dcolor
+parm	Wireframe Color	63	agentcam	dcolor
+parm	Keep Position When Parenting	56	agentcam	keeppos
+folder	Transform	54	agentcam	stdswitcher3
+parm	Modify Pre-Transform	44	alembicarchive	pre_xform
+parm	Pivot Translate	33	alembicarchive	p
+parm	Pivot	31	agentcam	p
+parm	Input #1 Label	29	agentcam	label1
+parm	Input #2 Label	29	agentcam	label2
+parm	Input #3 Label	29	agentcam	label3
+parm	Input #4 Label	29	agentcam	label4
+parm	Output Transform	29	agentcam	outputobj
+folder	Subnet	29	agentcam	stdswitcher3_1
+parm	Visible Children	29	agentcam	visibleobjects
+parm	Material	28	blend	shop_materialpath
+parm	Display as Subdivision in Viewport	25	blend	vport_displayassubdiv
+parm	Options	25	blend	shop_materialopts
+folder	Misc	24	ambient	stdswitcher4_2
+parm	Shade Open Curves In Viewport	24	blend	vport_shadeopen
+folder	Render	23	ambient	stdswitcher4_1
+parm	Onion Skinning	21	fetch	vport_onionskin
+parm	Pre-transform	21	agentcam	pre_xform
+parm	Renderable	17	bone	renderable
+parm	Display As	14	alembicarchive	viewportlod
+parm	Categories	12	envlight	categories
+parm	Group	10	guidegroom	group
+parm	Render Polygons As Subdivision (Mantra)	10	groommerge	vm_rendersubd
+parm	Shading Quality	10	fur	vm_shadingquality
+folder	Display	9	guidedeform	folder3
+folder	Geometry	9	fur	folder0_6_4
+parm	Keep position when parenting	9	ambient	keeppos
+parm	Label	9	autobonechaininterface	parm2
+parm	Light Mask	9	fur	lightmask
+parm	Mode	9	guidegroom	guidetype
+parm	Point Attributes	9	groommerge	guidepointattribs
+folder	Sampling	9	fur	folder0_6_2
+parm	Backface Removal	8	fur	vm_rmbackface
+parm	Coving	8	fur	vm_coving
+folder	Dicing	8	fur	folder0_6_3
+parm	Dicing Flatness	8	fur	vm_flatness
+parm	Geometry Velocity Blur	8	fur	geo_velocityblur
+parm	Matte shading	8	fur	vm_matte
+parm	Orientation	8	blendsticky	orientation
+parm	Primitive Attributes	8	groommerge	guideprimattribs
+parm	Ray Predicing	8	fur	vm_raypredice
+parm	Raytrace Shading	8	fur	vm_rayshade
+parm	Reflection Mask	8	fur	reflectmask
+parm	Refraction Mask	8	fur	refractmask
+parm	Shade Curves As Surfaces	8	fur	vm_curvesurface
+folder	Shading	8	fur	folder0_6_1
+parm	Subdivision Style	8	groommerge	vm_subdstyle
+parm	Density	7	fur	clumpdensity
+parm	Dimmer	7	ambient	dimmer
+parm	Force Procedural Geometry Output	7	groommerge	vm_forcegeometry
+folder	General	7	groommerge	folder1
+parm	Geometry File	7	guidedeform	file
+parm	Ignore Geometry Attribute Shaders	7	groommerge	vm_overridedetail
+parm	Material Override	7	groommerge	vm_materialoverride
+parm	Metaballs as Volume	7	groommerge	vm_metavolume
+parm	Point Scale	7	groommerge	vm_pointscale
+parm	Proc Use Root Transform	7	groommerge	vm_procuseroottransform
+parm	Render Polygon Curves As Subdivision (Mantra)	7	groommerge	vm_rendersubdcurves
+parm	Render Visibility	7	groommerge	vm_rendervisibility
+parm	SOP Path	7	guidegroom	skinsop
+parm	Texture	7	hairgen	displacetex
+parm	Treat Point Scale as Diameter Instead of Radius	7	groommerge	vm_pscalediameter
+parm	Use N For Point Rendering	7	groommerge	vm_usenforpoints
+parm	Volume Filter	7	groommerge	vm_volumefilter
+parm	Volume Filter Width	7	groommerge	vm_volumefilterwidth
+parm	Voxel Size	7	guidegroom	voxelsize
+parm	Detail Attributes	6	groommerge	guidedetailattribs
+parm	Groom File	6	guidedeform	sourcegroomfile
+parm	Groom Object	6	guidedeform	sourcegroomobject
+folder	Groom Source	6	guidedeform	folder1
+parm	L Custom Space	6	simplebiped	ctrlikwristleftspace
+parm	L Custom Space Blend	6	simplebiped	ctrlikwristleftspaceblend
+parm	L IK Twist Translate	6	simplebiped	ikleftarmtwist
+parm	Load from Disk	6	guidedeform	loadfromdisk
+parm	Offset	6	guidesim	offset
+parm	Post-Frame Script	6	guidedeform	tpostframe
+parm	Post-Render Script	6	guidedeform	tpostrender
+parm	Pre-Frame Script	6	guidedeform	tpreframe
+parm	Pre-Render Script	6	guidedeform	tprerender
+parm	R Custom Space	6	simplebiped	ctrlikwristrightspace
+parm	R Custom Space Blend	6	simplebiped	ctrlikwristrightspaceblend
+parm	R IK Twist Translate	6	simplebiped	ikrightarmtwist
+parm	Reload Geometry	6	alembicarchive	reloadGeometry
+parm	Render As Points (Mantra)	6	groommerge	vm_renderpoints
+parm	Render Points As (Mantra)	6	groommerge	vm_renderpointsas
+parm	Save to Disk	6	guidedeform	execute
+parm	Seed	6	guidesim	windseed
+parm	Source Mode	6	guidedeform	sourcemode
+parm	Substeps	6	dopnet	substep
+parm	Vertex Attributes	6	groommerge	guidevertexattribs
+parm	Color	5	fur	clumpscolor
+parm	Control Type	5	blendsticky	controltype
+parm	Display As Subdivision Curves	5	guidedeform	displayassubd
+parm	Display Uniform Scale	5	blendsticky	geoscale
+parm	Distribution Seed	5	fur	seed
+parm	Far Clipping	5	hlight	far
+parm	File	5	guidegroom	skinfile
+parm	Geometry Type	5	mocapbiped1	geoType
+parm	Has Input	5	groommerge	hasinput
+parm	Light Wrangler	5	ambient	light_wrangler
+folder	Material	5	guidedeform	stdswitcher5_1
+parm	Near Clipping	5	hlight	near
+parm	Procedural Shader	5	groommerge	shop_geometrypath
+parm	Radius	5	fur	clumpradius
+parm	Resolution	5	envlight	skymap_resolution
+parm	Shaded Mode	5	blendsticky	shadedmode
+folder	Skin	5	fur	folder0_4
+parm	Start/End/Inc	5	guidedeform	f
+parm	Stiffness	5	fur	physical_bendstiffness
+parm	Subdivision Group	5	groommerge	vm_subdgroup
+parm	Thickness	5	fur	furstyle_thickness
+parm	VDB Source	5	guidegroom	vdbsource
+parm	Aperture	4	hairgen	aprunecamaperture
+parm	Clamp First Frame	4	labs::rendergeo::1.0	custom_doclampfirst
+parm	Clamp Last Frame	4	labs::rendergeo::1.0	custom_doclamplast
+parm	Controls...	4	guidedeform	renderdialog
+parm	Display Center	4	blendsticky	geocenter
+parm	Display Custom	4	blendsticky	geocustom
+parm	Display Rotate	4	blendsticky	georotate
+parm	Display Scale	4	blendsticky	geosize
+parm	Enable	4	agentcam	enable#
+parm	Enable Light In Viewport	4	ambient	ogl_enablelight
+parm	Focal Length	4	hairgen	aprunecamfocal
+parm	Frame	4	alembicarchive	frame
+parm	Icon Scale	4	hlight	l_iconscale
+parm	Length	4	fur	length
+parm	Light Enabled	4	ambient	light_enable
+parm	Light Intensity	4	ambient	light_intensity
+parm	Load	4	guidedeform	loadtype
+folder	Lookat Options	4	envlight	folder1_2_1
+parm	Output transform as render space (RIB/IFD)	4	blendsticky	renderspace
+parm	Render With Take	4	guidedeform	take
+parm	Sampling Quality	4	envlight	vm_samplingquality
+parm	Save to Disk in Background	4	guidedeform	executebackground
+parm	Segments	4	fur	segs
+parm	Size Threshold	4	hairgen	aprunenormscreensize
+parm	Valid Frame Range	4	guidedeform	trange
+parm	Alfred Style Progress	3	guidedeform	alfprogress
+folder	Arms	3	simplebiped	master_2
+folder	Attributes	3	fur	folder3
+folder	Bend	3	fur	folder3_3
+parm	Bypass Editable SOP Network	3	guidegroom	bypasssopnetwork
+parm	COG Rotate	3	simplebiped	cogrotate
+parm	COG Translate	3	simplebiped	cogtranslate
+folder	Cache	3	dopnet	stdswitcher_1
+parm	Cache Frames	3	guidedeform	cachesize
+folder	Capture	3	bone	stdswitcher_2
+parm	Checkpoint File	3	dopnet	explicitcachename
+parm	Choose Resolution	3	hlight	shadowmap_resMenu
+parm	Component #	3	envlight	light_contribname#
+folder	Controls	3	mocapbiped1	master_1_2
+parm	Create Intermediate Directories	3	guidedeform	mkpath
+parm	Cycle Frame Offset	3	mocapbiped1	frameoffset
+parm	Damping Ratio	3	guidesim	vellumconstraints_stretchdampingratio
+parm	Delay Load Geometry	3	guidedeform	delayload
+parm	Density Attrib	3	guidegroom	densityattrib
+parm	Density Override	3	guidegroom	densityoverride
+parm	Density Texture	3	guidegroom	densitytexture
+parm	Description	3	guidegroom	description
+parm	Display Color	3	ambient	dcolor
+parm	Display Packed As	3	guidedeform	packedviewedit
+parm	Enable Point Cloud	3	hlight	pc_enable
+parm	Enable Squash & Stretch	3	simplebiped	enableSnS
+parm	Eyes Lookat Custom Space	3	simplebiped	eyelookatcustomspace
+parm	Eyes Lookat Custom Space Blend	3	simplebiped	eyelookatcustomspaceblend
+parm	Eyes Lookat Translate	3	simplebiped	eyeslookattranslate
+parm	Fetch World Transform	3	alembicxform	fetchworldxform
+parm	Field Of View	3	hlight	labelparm
+parm	File Name	3	alembicarchive	fileName
+parm	Geometry	3	fur	clumpgeo
+parm	Gravity	3	guidesim	enablegravity
+parm	Head Rotate	3	simplebiped	headrotate
+parm	Head World Space Blend	3	simplebiped	ctrlheadspaceblend
+parm	Hips Rotate	3	simplebiped	hipsrotate
+parm	Hips Translate	3	simplebiped	hipstranslate
+parm	Initialize Simulation OPs	3	guidedeform	initsim
+parm	Inplace Animation	3	mocapbiped1	inplaceanim
+folder	Instance	3	instance	folder0_1
+parm	L Eye Lookat Translate	3	simplebiped	eyeleftlookattranslate
+parm	L FK Calf Rotate	3	simplebiped	fkcalfleftrotate
+parm	L FK Foot Rotate	3	simplebiped	fkfootleftrotate
+parm	L FK Forearm Rotate	3	simplebiped	forearmleftrotate
+parm	L FK Hand Rotate	3	simplebiped	handleftrotate
+parm	L FK Thigh Rotate	3	simplebiped	fkthighleftrotate
+parm	L FK Toe Rotate	3	simplebiped	fktoeleftrotate
+parm	L FK Upperarm Rotate	3	simplebiped	upperarmleftrotate
+parm	L FKIK Blend Arm	3	simplebiped	fkikleftarm
+parm	L FKIK Blend Leg	3	simplebiped	fkikleftleg
+parm	L Hip Translate	3	simplebiped	lefthiptranslate
+parm	L IK Foot Rotate	3	simplebiped	ikfootleftrotate
+parm	L IK Foot Translate	3	simplebiped	ikfootlefttranslate
+parm	L IK Football Rotate	3	simplebiped	ikfootballleftrotate
+parm	L IK Toe Rotate	3	simplebiped	iktoeleftrotate
+parm	L IK Toetip Rotate	3	simplebiped	iktoetipleftrotate
+parm	L IK Toetip Translate	3	simplebiped	iktoetiplefttranslate
+parm	L IK Twist Hip Foot Blend	3	simplebiped	ikleglefttwistblend
+parm	L IK Wrist Rotate	3	simplebiped	ikwristleftrotate
+parm	L IK Wrist Translate	3	simplebiped	ikwristlefttranslate
+parm	L Local-World Blend	3	simplebiped	ikwristleftspace
+parm	L Middle 1 Rotate	3	simplebiped	leftmiddle1rotate
+parm	L Middle 2 Rotate	3	simplebiped	leftmiddle2rotate
+parm	L Middle 3 Rotate	3	simplebiped	leftmiddle3rotate
+parm	L Shoulder Translate	3	simplebiped	shoulderlefttranslate
+parm	L Thumb 1 Rotate	3	simplebiped	leftthumb2rotate
+parm	L Thumb 2 Rotate	3	simplebiped	leftthumb3rotate
+parm	LPE Tag	3	envlight	vm_lpetag
+folder	Left Arm	3	simplebiped	leftarm
+folder	Left Hand	3	simplebiped	leftarm_2
+folder	Left Leg	3	simplebiped	leftleg
+folder	Legs	3	simplebiped	master_3
+parm	Length Attrib	3	guidegroom	lengthattrib
+parm	Length Override	3	guidegroom	lengthoverride
+parm	Length Texture	3	guidegroom	lengthtexture
+folder	Light	3	envlight	folder0_1
+parm	Light Color	3	envlight	light_color
+parm	Light Type	3	ambient	light_type
+parm	Load Checkpoint	3	topnet	loadtaskgraph
+folder	Load from File	3	guidedeform	folder5_2
+parm	Local Custom Space	3	simplebiped	ctrllocalspace
+parm	Local Custom Space Blend	3	simplebiped	ctrllocalspaceblend
+parm	Local Master Rotate	3	simplebiped	localmasterrotate
+parm	Local Master Translate	3	simplebiped	localmastertraslate
+folder	Master	3	simplebiped	master
+parm	Master Custom Space	3	simplebiped	ctrlmasterspace
+parm	Master Custom Space Blend	3	simplebiped	ctrlmasterspaceblend
+parm	Master Rotate	3	simplebiped	masterrotate
+parm	Master Translate	3	simplebiped	mastertranslate
+parm	Master Uniform Scale	3	simplebiped	masteruniformscale
+parm	Missing Frame	3	guidedeform	missingframe
+parm	Neck Rotate	3	simplebiped	neckrotate
+folder	Optimization	3	guidegroom	folder2
+folder	Path Options	3	hlight	folder1_2_2
+parm	Point Samples	3	hlight	pc_samples
+parm	Post-Frame Script Language	3	guidedeform	lpostframe
+parm	Post-Render Script Language	3	guidedeform	lpostrender
+parm	Pre-Frame Script Language	3	guidedeform	lpreframe
+parm	Pre-Render Script Language	3	guidedeform	lprerender
+parm	Pre-fetch Geometry	3	guidedeform	prefetch
+parm	R Eye Lookat Translate	3	simplebiped	eyerightlookattranslate
+parm	R FIKIK Blend Leg	3	simplebiped	fkikrightleg
+parm	R FK Calf Rotate	3	simplebiped	fkcalfrightrotate
+parm	R FK Foot Rotate	3	simplebiped	fkfootrightrotate
+parm	R FK Forearm Rotate	3	simplebiped	forearmrightrotate
+parm	R FK Hand Rotate	3	simplebiped	handrightrotate
+parm	R FK Thigh Rotate	3	simplebiped	fkthighrightrotate
+parm	R FK Toe Rotate	3	simplebiped	fktoerightrotate
+parm	R FK Upperarm Rotate	3	simplebiped	upperarmrightrotate
+parm	R FKIK Blend Arm	3	simplebiped	fkikrightarm
+parm	R Hip Translate	3	simplebiped	righthiptranslate
+parm	R IK Foot Rotate	3	simplebiped	ikfootrightrotate
+parm	R IK Foot Translate	3	simplebiped	ikfootrighttranslate
+parm	R IK Football Rotate	3	simplebiped	ikfootballrightrotate
+parm	R IK Toe Rotate	3	simplebiped	iktoerightrotate
+parm	R IK Toetip Rotate	3	simplebiped	iktoetiprightrotate
+parm	R IK Toetip Translate	3	simplebiped	iktoetiprighttranslate
+parm	R IK Twist Hip Foot Blend	3	simplebiped	iklegrighttwistblend
+parm	R IK Wrist Rotate	3	simplebiped	ikwristrightrotate
+parm	R IK Wrist Translate	3	simplebiped	ikwristrighttranslate
+parm	R Local-World Blend	3	simplebiped	ikwristrightspace
+parm	R Middle 1 Rotate	3	simplebiped	rightmiddle1rotate
+parm	R Middle 2 Rotate	3	simplebiped	rightmiddle2rotate
+parm	R Middle 3 Rotate	3	simplebiped	rightmiddle3rotate
+parm	R Shoulder Translate	3	simplebiped	rightshouldertranslate
+parm	R Thumb 1 Rotate	3	simplebiped	rightthumb2rotate
+parm	R Thumb 2 Rotate	3	simplebiped	rightthumb3rotate
+parm	Relax Iterations	3	guidegroom	scatterrelaxiterations
+parm	Render Light Geometry	3	envlight	light_contribprimary
+parm	Reset Simulation	3	dopnet	resimulate
+folder	Right Arm	3	simplebiped	leftarm_1
+folder	Right Hand	3	simplebiped	leftarm_3
+folder	Right Leg	3	simplebiped	leftleg_1
+parm	Save Retries	3	guidedeform	saveretry
+parm	Save in Background	3	guidedeform	savebackground
+folder	Save to File	3	guidedeform	folder5
+folder	Shadow	3	envlight	folder0_2
+parm	Shadow Intensity	3	envlight	shadow_intensity
+parm	Shadow Mask	3	envlight	shadowmask
+parm	Shadow Type	3	envlight	shadow_type
+folder	Shape	3	fur	folder4_1
+parm	Show Bones	3	simplebiped	showbones
+parm	Show Controls	3	simplebiped	showcontrols
+parm	Show Detail Controls	3	simplebiped	showdetailcontrols
+parm	Show Geometry	3	simplebiped	showgeometry
+folder	Simulation	3	dopnet	stdswitcher
+folder	Skin Attribute Transfer	3	guidegroom	folder3
+folder	Source	3	labs::fire_presets	fd_source
+parm	Speed	3	mocapbiped1	speed
+folder	Spine	3	simplebiped	master_1
+parm	Spine 1 Rotate	3	simplebiped	spinerotate1
+parm	Spine 2 Rotate	3	simplebiped	spinerotate2
+parm	Spine 3 Rotate	3	simplebiped	spinerotate3
+folder	Thickness	3	fur	folder4
+parm	Transparent Shadows	3	envlight	shadow_transparent
+parm	Use Guides	3	fur	useguides
+parm	Use Initial Direction Attribute	3	guidegroom	useinitdirattrib
+parm	Width	3	guidegroom	drawwidth
+parm	light_contribenable#	3	envlight	light_contribenable#
+parm	AA	2	simplefemale	AA
+parm	Active Radius	2	hlight	activeradius
+folder	Adaptive Prune	2	hairgen	folder19
+parm	Adaptive Prune	2	hairgen	aprune
+parm	Adaptive Sampling	2	envlight	env_doadaptive
+folder	Advanced	2	labs::fire_presets	fd_advanced
+parm	Aggressiveness	2	hairgen	aprunescreenagg
+parm	Animation	2	mocapbiped1	animation
+folder	Area Light Options	2	hlight	atten_folder_1_1
+parm	Area Size	2	hlight	areasize
+parm	Assume UV coordinates unchanging	2	blendsticky	stickyuvconstant
+parm	Assume Uniform Segment Count & Length	2	hairgen	uniformguidesegments
+parm	Attenuation	2	hlight	atten_type
+folder	Attenuation Options	2	hlight	atten_folder_1_3
+parm	Attenuation Ramp Multiplier	2	hlight	attenramp
+parm	Attenuation Start	2	hlight	atten_start
+parm	Attribute	2	blendsticky	stickyattrib
+parm	Attributes	2	guidedeform	attribs#
+parm	Attributes to Transform	2	hairgen	xformattribs
+parm	Auto-generate Point Cloud	2	hlight	render_pointcloud
+parm	Auto-generate Shadow Map	2	hlight	render_shadowmap
+folder	Basic	2	fur	folder0
+parm	Blending Method	2	hairgen	guideblendmethod
+parm	Bokeh	2	stereocamrig	vm_bokeh
+parm	Bone Length	2	bone	length
+parm	Bottom	2	simplefemale	display_bottom
+parm	Bottom Crop	2	stereocamrig	cropb
+parm	CEE	2	simplefemale	CEE
+parm	Cache Simulation	2	dopnet	cacheenabled
+parm	Camera	2	hairgen	aprunecam
+parm	Camera Aperture	2	hlight	aperture
+parm	Camera Focal Length	2	hlight	focal
+parm	Camera Projection	2	hlight	projection
+parm	Center	2	hairgen	displaybboxcenter
+parm	Checkpoint Rate	2	topnet	taskgraphsaverate
+parm	Clamp Projected Map To Frustum	2	hlight	clampprojmap
+parm	Class	2	guidedeform	class#
+parm	Clear	2	mcacclaim	clear
+parm	Clear UV Caches	2	blendsticky	stickyclearuv
+folder	Clump	2	fur	folder4_3
+parm	Clump Crossover	2	hairgen	clumpcrossover
+parm	Clump Crossover Attrib	2	hairgen	clumpcrossoverattrib
+parm	Clump Crossover Override	2	hairgen	clumpcrossoveroverride
+parm	Clump Crossover Texture	2	hairgen	clumpcrossovertexture
+parm	Compression Stiffness	2	guidesim	vellumconstraints_compressstiffness
+parm	Compute Radius From Guide Coverage	2	hairgen	computeradius
+parm	Compute Weights Using Skin Coordinates	2	hairgen	skininterp
+parm	Cone Angle	2	hlight	coneangle
+parm	Cone Delta	2	hlight	conedelta
+parm	Cone Rolloff	2	hlight	coneroll
+parm	Cooking In Engine	2	hairgen	cooking_in_engine
+parm	Create Clump Constraints	2	guidesim	createclumpconstraints
+parm	Damping Attribute	2	guidesim	vellumconstraints_stretchdampingattrib
+folder	Deform	2	hairgen	folder16
+parm	Delete Attributes	2	guidedeform	deleteattributes
+parm	Delete Groups	2	guidedeform	deletegroups
+parm	Depth Map Motion Blur	2	hlight	shadowmotionblur
+parm	Dicing Camera	2	hlight	pc_camera
+parm	Diffuse Contribution	2	envlight	light_contribdiff
+parm	Diffuse Range	2	labs::fire_presets	cdrangeoverride
+parm	Directional	2	microphone	direct
+parm	Displace Curves	2	hairgen	displace
+folder	Displacement	2	hairgen	folder0
+folder	Displacement Values	2	hairgen	folder7
+folder	Distant Light Options	2	hlight	atten_folder_1_2
+folder	Distribution	2	hairgen	folder4
+folder	Drag	2	guidesim	std_switcher_2
+parm	Drag	2	guidesim	enabledrag
+parm	Dropoff	2	microphone	dropoff
+parm	Dropoff Rate	2	microphone	droprate
+parm	EE	2	simplefemale	EE
+parm	EFF	2	simplefemale	EFF
+parm	Edge Rolloff	2	hlight	edgerolloff
+parm	Edge Width	2	hlight	edgewidth
+parm	Emission	2	labs::fire_presets	emitpreset
+parm	Emission Color Range	2	labs::fire_presets	emitcdrangeoverride
+parm	Emit Range	2	labs::fire_presets	emitrangeoverride
+parm	Enable Edge Falloff	2	hlight	edgeenable
+parm	Enable Plasticity	2	guidesim	vellumconstraints_stretchplasticity
+parm	Enable Spot Light	2	hlight	coneenable
+parm	Enabled	2	hairgen	skinsubdenabled
+parm	Environment Null	2	hlight	areamapnull
+parm	Environment Space	2	hlight	areamapspace
+parm	Environment/IES Map	2	hlight	areamap
+parm	Expand Radius for Uncaptured Points	2	hairgen	expandradius
+parm	Expansion Factor	2	hairgen	expansionfactor
+parm	Expansion Iterations	2	hairgen	expansioniters
+parm	F-Stop	2	stereocamrig	fstop
+folder	Face	2	simplefemale	master_4
+folder	File Cache	2	guidedeform	filecachegroup
+parm	File Mode	2	guidedeform	filemode
+parm	Fill Interior	2	guidesim	skinvdbfillinterior
+parm	Fit Shadow Map to Shadow Mask	2	hlight	shadow_autofit
+parm	Focal Units	2	stereocamrig	focalunits
+parm	Focus Distance	2	stereocamrig	focus
+parm	Frame Range	2	labs::rendergeo::1.0	custom_frange
+parm	Frames per Second	2	alembicarchive	fps
+parm	Frequency	2	fur	frizzfreq
+parm	Frown	2	simplefemale	frown
+parm	Geometry Object	2	hlight	areageometry
+folder	Gravity	2	guidesim	folder12
+parm	Grow Unguided Hair	2	hairgen	growunguided
+folder	Guide Attribute Transfer	2	hairgen	folder12
+parm	Guide Coverage	2	hairgen	guidecoverage
+parm	Guide Group	2	hairgen	guidegroup
+folder	Guide Interpolation	2	hairgen	folder3
+parm	Hair Generation	2	hairgen	vm_auto_engine_procedural
+parm	Half Distance	2	hlight	atten_dist
+parm	Handle Focus	2	hlight	focus
+parm	Hardening	2	guidesim	vellumconstraints_stretchplastichardening
+parm	Hardening Attribute	2	guidesim	vellumconstraints_stretchplastichardeningattrib
+parm	Has Input Groom	2	guidedeform	hasinputgroom
+parm	Influence Decay	2	hairgen	influencedecay
+parm	Influence Decay Attrib	2	hairgen	influencedecayattrib
+parm	Influence Decay Override	2	hairgen	influencedecayoverride
+parm	Influence Decay Texture	2	hairgen	influencedecaytexture
+parm	Influence Radius	2	hairgen	influenceradius
+parm	Influence Radius Attrib	2	hairgen	influenceradiusattrib
+parm	Influence Radius Override	2	hairgen	influenceradiusoverride
+parm	Influence Radius Texture	2	hairgen	influenceradiustexture
+parm	Initial Dir Attrib	2	hairgen	initdirattrib
+parm	Interior Band	2	guidesim	skinvdbinteriorband
+parm	Jaw	2	simplefemale	jaw
+parm	Jaw IK	2	simplefemale	jaw_IK
+parm	L Eye Open	2	simplefemale	l_eye_open
+parm	L Index 1 Rotate	2	simplefemale	leftindex1rotate
+parm	L Index 2 Rotate	2	simplefemale	leftindex2rotate
+parm	L Index 3 Rotate	2	simplefemale	leftindex3rotate
+parm	L Little 1 Rotate	2	simplefemale	leftlittle1rotate
+parm	L Little 2 Rotate	2	simplefemale	leftlittle2rotate
+parm	L Little 3 Rotate	2	simplefemale	leftlittle3rotate
+parm	L Ring 1 Rotate	2	simplefemale	leftring1rotate
+parm	L Ring 2 Rotate	2	simplefemale	leftring2rotate
+parm	L Ring 3 Rotate	2	simplefemale	leftring3rotate
+parm	L Thumb 3 Rotate	2	simplefemale	leftthumb3rotate
+parm	LOP Path	2	lopimport	loppath
+parm	Layer #	2	alembicarchive	layer#
+parm	Left Brow Down	2	simplefemale	l_brow_down
+parm	Left Brow Up	2	simplefemale	l_brow_up
+parm	Left Crop	2	stereocamrig	cropl
+folder	Length	2	fur	folder3_1
+parm	Length Map	2	fur	lengthmap
+parm	Length Map Blend	2	fur	lengthmapblend
+folder	Light Contributions	2	envlight	light_contrib
+parm	Light Exposure	2	envlight	light_exposure
+parm	Light Selection	2	groommerge	lightcategories
+parm	Limit Segments Per Guide	2	hairgen	limitguidesegs
+parm	Limit To Bounding Box	2	hairgen	limittobbox
+parm	MM	2	simplefemale	MM
+parm	Map Angle Scale	2	hlight	areamapscale
+parm	Map Blur Angle	2	hlight	areamapblur
+parm	Max Guide Angle	2	hairgen	maxguideangle
+parm	Max Guide Angle Attrib	2	hairgen	maxguideangleattrib
+parm	Max Guide Angle Override	2	hairgen	maxguideangleoverride
+parm	Max Guide Angle Texture	2	hairgen	maxguideangletexture
+parm	Max Ray Distance	2	envlight	env_maxdist
+parm	Maximum Guide Count	2	hairgen	maxguidecount
+parm	Maximum Guide Count Attrib	2	hairgen	maxguidecountattrib
+parm	Maximum Guide Count Override	2	hairgen	maxguidecountoverride
+parm	Maximum Guide Count Texture	2	hairgen	maxguidecounttexture
+parm	Maximum Stiffness	2	fur	bendstiffnessmax
+parm	Method	2	hairgen::2.0	deformmethod
+parm	Minimum Length	2	hairgen	unguidedminlength
+parm	Minimum Stiffness	2	fur	bendstiffnessmin
+parm	Move Curves To Subdivision Surface	2	hairgen	skinsubd
+parm	New Class	2	fur	guideattribclass
+folder	Noise	2	guidesim	folder4
+parm	Normal Drag	2	guidesim	normaldrag
+parm	Normalize Light Intensity to Area	2	hlight	normalizearea
+folder	Number of Casts	2	guidedeform	numcasts
+folder	Number of Layers	2	alembicarchive	numlayers
+parm	OH	2	simplefemale	OH
+parm	Object Path	2	alembicarchive	objectPath
+parm	Orient To Surface	2	blendsticky	stickyorient
+parm	Orthographic Width	2	hlight	orthowidth
+parm	Outer Cone	2	microphone	outcone
+folder	Output Attributes	2	hairgen	folder14
+parm	Output File	2	labs::lod_hierarchy	sopoutput
+parm	Override Dicing Camera	2	hlight	pc_camera_override
+parm	Pack Using Expanded/Absolute File Path	2	guidedeform	packexpanded
+parm	Perform Hair Generation and Editing at Rest	2	hairgen	staticgen
+parm	Pixel Aspect Ratio	2	stereocamrig	aspect
+parm	Pixel Samples	2	hlight	shadowmap_samples
+folder	Plasticity	2	guidesim	vellumconstraints_folder4
+parm	Playback	2	simplefemale	playback
+parm	Point Cloud File	2	hlight	pc_file
+parm	Precision	2	guidedeform	precision#
+parm	Primitive Path	2	lopimport	primpath
+parm	Procedural Bounding Box SOP	2	hairgen	vm_auto_engine_boundsop
+parm	Projection	2	vrcam	projection
+parm	Projection Angle	2	hlight	light_fov
+parm	Projection Map	2	hlight	projmap
+parm	Prune	2	hairgen	enablepruning
+parm	Pruning Ratio	2	hairgen	pruneratio
+parm	QW	2	simplefemale	QW
+parm	R Eye Open	2	simplefemale	r_eye_open
+parm	R Index 1 Rotate	2	simplefemale	rightindex1rotate
+parm	R Index 2 Rotate	2	simplefemale	rightindex2rotate
+parm	R Index 3 Rotate	2	simplefemale	rightindex3rotate
+parm	R Little 1 Rotate	2	simplefemale	rightlittle1rotate
+parm	R Little 2 Rotate	2	simplefemale	rightlittle2rotate
+parm	R Little 3 Rotate	2	simplefemale	rightlittle3rotate
+parm	R Ring 1 Rotate	2	simplefemale	rightring1rotate
+parm	R Ring 2 Rotate	2	simplefemale	rightring2rotate
+parm	R Ring 3 Rotate	2	simplefemale	rightring3rotate
+parm	R Thumb 3 Rotate	2	simplefemale	rightthumb3rotate
+parm	Ramp End Distance	2	hlight	atten_rampend
+parm	Ramp Start Distance	2	hlight	atten_rampstart
+parm	Rate	2	guidesim	vellumconstraints_stretchplasticrate
+parm	Rate Attribute	2	guidesim	vellumconstraints_stretchplasticrateattrib
+parm	Ratio	2	fur	whiteratio
+parm	Reference Shader	2	hairgen	displacerefshader
+folder	Referenced Displacement Values	2	hairgen	folder8
+folder	Referenced Subdivision Values	2	hairgen	folder10
+parm	Render As Points	2	fur	vm_renderpoints
+parm	Render Guides	2	hairgen	renderguides
+folder	Rest Cache	2	hairgen	folder17
+parm	Rest Length Scale	2	guidesim	vellumconstraints_stretchrestscale
+parm	Reverse Emission Direction	2	hlight	reverse
+parm	Right Brow Down	2	simplefemale	r_brow_down
+parm	Right Brow Up	2	simplefemale	r_brow_up
+parm	Right Crop	2	stereocamrig	cropr
+parm	Roughness	2	fur	frizzrough
+parm	Sampling Angle	2	envlight	env_angle
+folder	Save Filter	2	guidedeform	folder5_1
+parm	Scale Time	2	dopnet	timescale
+parm	Scene	2	gltf_hierarchy	scene
+parm	Screen Window Size	2	stereocamrig	winsize
+parm	Screen Window X/Y	2	stereocamrig	win
+parm	Segments Per Guide	2	hairgen	maxguidesegs
+parm	Self Collisions	2	guidesim	collideself
+parm	Self Shadow	2	hlight	selfshadow
+parm	Sequence	2	blend	sequence_seq
+parm	Shade Hair	2	hairgen	displayhairshaded
+parm	Shade Open Curves	2	hairgen	vport_shadeopen
+parm	Shadow Bias	2	hlight	shadow_bias
+parm	Shadow Blur	2	hlight	shadow_blur
+parm	Shadow Color	2	hlight	shadow_color
+parm	Shadow Map	2	hlight	shadowmap_file
+parm	Shadow Quality	2	hlight	shadow_quality
+parm	Shadow Softness	2	hlight	shadow_softness
+parm	Sharp Spot Light	2	hlight	sharpspot
+parm	Shutter Time	2	stereocamrig	shutter
+parm	Single Sided	2	hlight	singlesided
+parm	Size	2	hairgen	displaybboxsize
+parm	Size Unit	2	hairgen	aprunescreensizeunit
+parm	Skin Shader	2	hairgen	displaceskinshader
+folder	Skin VDB	2	hairgen	folder6
+parm	Smile	2	simplefemale	smile
+parm	Source Frame	2	hairgen	sourceframe
+parm	Specular Contribution	2	envlight	light_contribspec
+folder	Spot Light Options	2	hlight	atten_folder_1
+parm	Start Frame	2	dopnet	startframe
+folder	Static Generation	2	hairgen	groomsourcefolder_1_1
+folder	Stereo	2	stereocam	stdswitcher_1
+folder	Sticky	2	blendsticky	stdswitcher
+parm	Stiffness Attribute	2	guidesim	vellumconstraints_stretchstiffnessattrib
+folder	Stretch	2	fur	folder2_1
+folder	Subdivision	2	hairgen	folder9
+parm	Sun Angle	2	hlight	vm_envangle
+parm	Tangent Drag	2	guidesim	tangentdrag
+parm	Texture Map	2	hlight	light_texture
+parm	Thicken Remaining Hairs	2	hairgen	prunethicken
+parm	Thickness Attrib	2	hairgen	thicknessattrib
+parm	Thickness Override	2	hairgen	thicknessoverride
+parm	Thickness Texture	2	hairgen	thicknesstexture
+parm	Threshold	2	guidesim	vellumconstraints_stretchplasticthreshold
+parm	Threshold Attribute	2	guidesim	vellumconstraints_stretchplasticthresholdattrib
+parm	Tongue Curl	2	simplefemale	tongue_curl
+parm	Tongue Curl Fade	2	simplefemale	tongue_curl_fade
+parm	Tongue Extend	2	simplefemale	tongue_extend
+parm	Tongue Twist	2	simplefemale	tongue_twist
+parm	Top	2	simplefemale	display_top
+parm	Top Crop	2	stereocamrig	cropt
+parm	Transfer Attributes	2	fur	guidetextureattribs
+parm	Transform	2	guidedeform	xformtype
+parm	Transform Into This Object	2	hlight	intothisobject
+parm	Transform Type	2	lopimport	xformtype
+parm	Turbulence	2	guidesim	windnoisefractaldepth
+parm	Type	2	fur	type
+parm	U Range	2	blendsticky	stickyurange
+parm	UU	2	simplefemale	UU
+folder	Unguided Hairs	2	hairgen	folder13
+parm	Use	2	envlight	skymap_sun_dir_spec
+parm	Use Animation	2	hairgen	useanim
+parm	Use Attenuation Ramp Multiplier	2	hlight	attenrampenable
+parm	Use Delta Mush	2	simplefemale	useDeletaMush
+parm	Use Separate Active Radius	2	hlight	activeradiusenable
+parm	Use cone angle for field of view	2	hlight	light_conefov
+parm	Use full sphere for environment	2	hlight	areafullsphere
+parm	V Range	2	blendsticky	stickyvrange
+parm	Version	2	labs::rendergeo::1.0	decoupled_version
+folder	View	2	stereocamrig	stdswitcher3_2
+parm	Volume SOP	2	guidesim	skinvdbsop
+folder	Weights	2	blendsticky	stdswitcher_1
+parm	Width Scale	2	fur	guardhairwidthscale
+folder	Wind	2	guidesim	folder3
+parm	Window Mask	2	hlight	winmask
+parm	Wrap in U	2	blendsticky	stickywrapu
+parm	Wrap in V	2	blendsticky	stickywrapv
+parm	X Resolution	2	hairgen	aprunecamxres
+parm	domaxdist	2	envlight	env_domaxdist
+parm	enablelayer#	2	alembicarchive	enablelayer#
+parm	#	1	viewportisolator	filter#
+parm	%s	1	blendsticky	blend#
+parm	Acceleration Attribute	1	labs::rendergeo::1.0	geo_accelattribute
+parm	Active Group	1	guidesim	activegroup
+parm	Additional Skin SOPs	1	groommerge	skinsops
+parm	Adjust For Mass	1	guidesim	adjustformass
+parm	Adjust For Segment Length	1	guidesim	adjustforlength
+parm	Agent ID	1	agentcam	agentid#
+parm	Agent Source	1	agentcam	agentsource
+parm	Albedo	1	envlight	skymap_ground_color
+folder	Alembic Loading Parameters	1	alembicarchive	stdswitcher3_2
+parm	Alembic Name #	1	alembicarchive	abcName#
+parm	Allow Caching To Disk	1	dopnet	cachetodisk
+parm	Alpha	1	refimage	alpha
+parm	Ambient Color	1	ambient	light_color
+parm	Amplitude	1	guidesim	amplitude
+parm	Amplitude Map	1	fur	frizzmap
+parm	Amplitude Map Blend	1	fur	frizzmapblend
+parm	Angular Size	1	envlight	skymap_sun_angular_size
+parm	Animated Skin	1	guidedeform	animskin
+parm	Animated Skin Group	1	guidedeform	animskingroup
+folder	Animation	1	mocapbiped3	Animation
+parm	Animation Type	1	mocapbiped3	anim_types
+folder	Appearance	1	fur	folder0_1
+parm	Append	1	viewportisolator	append
+parm	Apply	1	viewportisolator	apply
+parm	Asset Extraction Folder	1	gltf_hierarchy	assetfolder
+folder	Attributes and Checkpointing	1	topnet	taskgraphsection
+parm	Auto Key On Match	1	autobonechaininterface	autokeyonmatch
+parm	Auto-Save	1	topnet	taskgraphautosave
+parm	Auto-generate Photon Map	1	indirectlight	render_photonmap
+parm	Automatically Compute Normals	1	fur	vm_computeN
+parm	Automatically Load Motion Files from Skeleton Folder	1	mcacclaim	autoloadmotions
+parm	Azimuth	1	envlight	skymap_sun_azimuth
+parm	Background Image	1	vrcam	vm_background
+parm	Base Directory	1	labs::rendergeo::1.0	basedir
+parm	Base Name	1	labs::rendergeo::1.0	basename
+parm	Bend	1	fur	bend
+parm	Bend Damping	1	guidesim	dampangular
+parm	Bend Hardening	1	guidesim	plasticbendhardening
+parm	Bend Map	1	fur	bendmap
+parm	Bend Map Blend	1	fur	bendmapblend
+parm	Bend Noise	1	fur	bendnoise
+parm	Bend Noise Map	1	fur	bendnoisemap
+parm	Bend Noise Map Blend	1	fur	bendnoisemapblend
+parm	Bend Range	1	haircardgen	bendrange
+parm	Bend Rate	1	guidesim	plasticbendrate
+parm	Bend Spring	1	guidesim	kangular
+parm	Bend Stiffness Ratio	1	guidesim	vellumconstraints_rootbendstiffnessratio
+parm	Bend Threshold	1	guidesim	plasticbendthreshold
+folder	Blend	1	blend	blendtype
+parm	Blend Bias	1	haircardgen	snaprootsblendbias
+parm	Blend Distance	1	haircardgen	snaprootsblenddist
+parm	Blend in Skin Space	1	hairgen::2.0	skinrelativeinterp
+parm	Blend in Skin Space Attrib	1	hairgen::2.0	skinrelativeinterpattrib
+parm	Blend in Skin Space Override	1	hairgen::2.0	skinrelativeinterpoverride
+parm	Blend in Skin Space Texture	1	hairgen::2.0	skinrelativeinterptexture
+parm	Bokeh Image File	1	vrcam	vm_bokehfile
+parm	Bokeh Rotation	1	vrcam	vm_bokehrotation
+folder	Bone	1	bone	stdswitcher_1
+parm	Bone Capture Pose:	1	bone	captposelabel
+parm	Bounding Box	1	fur	vmproc_boxstyle
+parm	Brightness	1	envlight	skymap_sky_brightness
+parm	Build Hierarchy Using Subnetworks	1	alembicarchive	buildSubnet
+parm	Build Hierarchy With Channel References	1	alembicarchive	channelRef
+parm	Build Scene	1	gltf_hierarchy	buildscene
+parm	Build or Update Hierarchy	1	alembicarchive	buildHierarchy
+parm	COP Path	1	refimage	coppath
+folder	COP Settings	1	refimage	folder1
+parm	Cache Folder	1	labs::rendergeo::1.0	cachedir
+parm	Cache Memory (MB)	1	dopnet	cachemaxsize
+parm	Cache Name	1	labs::rendergeo::1.0	cachename
+parm	Cache Substep Data	1	dopnet	cachesubsteps
+parm	Cache to Disk in Non-Interactive Sessions	1	dopnet	cachetodisknoninteractive
+folder	Caching	1	guidesim	folder6_1_11
+parm	Calculated Rotate	1	envlight	skymap_sun_calc_rotate
+parm	Calculated Vector	1	envlight	skymap_sun_calc_vector
+folder	Cameras	1	agentcam	cameras
+parm	Cancel Cook	1	topnet	cancelbutton
+parm	Capture Bone Length	1	bone	captposelen
+parm	Capture Bone Rotate	1	bone	captposer
+parm	Capture Bone Scale	1	bone	captposes
+parm	Capture Bone Translate	1	bone	captposet
+parm	Capture Bot Cap	1	bone	ccrbotcap
+parm	Capture Bot Height	1	bone	ccrbotheight
+folder	Capture Region	1	bone	captureordeform
+parm	Capture Region Center	1	bone	ccrcenter
+parm	Capture Region Rotates	1	bone	ccrrotate
+parm	Capture Region Scales	1	bone	ccrscale
+parm	Capture Top Cap	1	bone	ccrtopcap
+parm	Capture Top Height	1	bone	ccrtopheight
+parm	Casual	1	mocapbiped3	casual
+parm	Cell Influence	1	labs::fire_presets	voronoiinfluence
+parm	Center Sub-Cam	1	stereocamrig	viewmenu_center
+parm	Checkpoint Enabled	1	topnet	checkpointenabled
+parm	Checkpoint Format	1	topnet	checkpointformat
+parm	Checkpoint Interval	1	dopnet	explicitcachecheckpointspacing
+parm	Checkpoint Trail Length	1	dopnet	explicitcachensteps
+parm	Clip To Positive Y Hemisphere	1	envlight	env_clipy
+parm	Clump Fur	1	fur	clumps
+parm	Clump Map	1	fur	clumpmap
+parm	Clump Map Blend	1	fur	clumpmapblend
+parm	Clump Profile	1	fur	clumpstyle_clumpprofile
+folder	Clumping	1	guidesim	folder6_1_6
+parm	Cluster Points SOP	1	haircardgen	clusterpointsop
+folder	Clustering	1	haircardgen	folder2
+parm	Collide With External Geometry	1	guidesim	extcollisions
+parm	Collide With Skin	1	guidesim	skincollisions
+parm	Collider SOP	1	guidesim	vellum_extcollisionsop
+parm	Collision Handling	1	guidesim	collisionhandling
+parm	Collision Passes	1	guidesim	vellum_collisioniter
+parm	Color Ramp	1	envlight	skymap_sky_ramp
+folder	Comb	1	fur	folder3_2
+parm	Comb Noise	1	fur	combnoise
+parm	Comb Noise Map	1	fur	combnoisemap
+parm	Comb Noise Map Blend	1	fur	combnoisemapblend
+parm	Complete Group	1	fur	group
+parm	Compress .sim Files	1	dopnet	compresssims
+parm	Compute Appropriate Voxel Size	1	guidesim	vellum_hairforcecomputevoxelsize
+parm	Compute Mass	1	guidesim	computemass
+parm	Compute Point Velocity	1	guidedeform	computev
+parm	Constant Alembic Transform	1	alembicxform	abcConstant
+folder	Constrain	1	blend	blendtype_2
+parm	Constraint Iterations	1	guidesim	vellum_niter
+parm	Container Padding	1	labs::fire_presets	boundexpansion
+folder	Contributions	1	hlight::2.0	light_contrib
+folder	Convert Log	1	mcacclaim	folder1__
+folder	Cook Controls	1	topnet	cookcontrolssection
+parm	Cook Output Node	1	topnet	cookbutton
+parm	Create External Simulation	1	guidesim	createexternaldopnet
+parm	Create Groups	1	groommerge	creategroups
+parm	Create Guides	1	guidegroom	createguides
+parm	Create Name Attribute	1	groommerge	createguidenameattrib
+parm	Create Path Attribute	1	groommerge	createguidepathattrib
+parm	Create Root for Subnet	1	labs::lod_hierarchy	createsubnetroot
+parm	Create TOP Mantra	1	labs::rendergeo::1.0	createtopmantra
+parm	Crop Mask	1	vrcam	cropmask
+parm	Cubic Distortion	1	vrcam	vrperspectivedistortcubic
+parm	Curve Cluster Location	1	haircardgen	clustercurveu
+parm	Custom Time	1	topnet	customtime
+parm	Cut Map	1	fur	cutmap
+parm	Cut Map Blend	1	fur	cutmapblend
+parm	DOP Node	1	guidesim	guidesdopobject
+parm	Dampening	1	bone	ikdamp
+parm	Date	1	envlight	skymap_geo_month
+parm	Day	1	envlight	skymap_geo_day
+parm	Day of Year	1	envlight	skymap_geo_doy
+parm	Daylight Saving	1	envlight	skymap_geo_daylight
+parm	Decouple	1	labs::rendergeo::1.0	decouple
+parm	Default Item Label	1	topnet	defaultlabel
+parm	Default Mass	1	guidesim	vellum_mass
+parm	Default Scheduler	1	topnet	topscheduler
+parm	Default Thickness	1	guidesim	vellum_thickness
+parm	Define IK Chains ( More than 2 bones )	1	mcacclaim	ikchains
+parm	Deform Bot Cap	1	bone	crbotcap
+parm	Deform Bot Height	1	bone	crbotheight
+parm	Deform Method	1	mocapbiped3	deformmethod
+folder	Deform Region	1	bone	captureordeform_1
+parm	Deform Region Center	1	bone	crcenter
+parm	Deform Region Rotates	1	bone	crrotate
+parm	Deform Region Scales	1	bone	crscale
+parm	Deform Top Cap	1	bone	crtopcap
+parm	Deform Top Height	1	bone	crtopheight
+folder	Deformation	1	guidedeform	folder2
+parm	Density Bandwidth	1	guidesim	vellum_hairforcedensitybandwidth
+parm	Density Field	1	labs::fire_presets	densityfield
+parm	Density Map	1	fur	densitymap
+parm	Density Map Blend	1	fur	densitymapblend
+parm	Density Ramp	1	labs::fire_presets	densityramp
+parm	Density Scale	1	labs::fire_presets	densityscale
+parm	Density Threshold	1	guidesim	vellum_hairforcedensitythreshold
+parm	Descriptive Label	1	labs::rendergeo::1.0	descriptivelabel
+parm	Diffuse	1	labs::fire_presets	cdpreset
+parm	Diffuse Field	1	labs::fire_presets	cdfield
+parm	Diffuse Ramp	1	labs::fire_presets	cdramp
+parm	Direction	1	envlight	skymap_sun_calc_spec
+parm	Direction Vector	1	envlight	skymap_sun_dir_vector
+parm	Dirty All	1	topnet	dirtybutton
+parm	Displace Direction	1	fur	offset
+parm	Displacement Map	1	fur	displacementmap
+parm	Displacement Scale	1	fur	displacementscale
+parm	Display Capture Region	1	bone	displaycapture
+parm	Display Clump Constraints	1	guidesim	displayclumpconstraints
+parm	Display Data Mask	1	dopnet	displayfilter
+parm	Display Density	1	fur	displaydensity
+parm	Display Link	1	bone	displaylink
+parm	Display Offset	1	fur	displayoffset
+parm	Display Ratio	1	fur	displayratio
+parm	Display Simulation	1	labs::fire_presets	displaysim
+parm	Display Source	1	labs::fire_presets	displaysource
+parm	Dissipation	1	labs::fire_presets	evap
+parm	Distortion	1	vrcam	vrperspectivedistort
+parm	Disturbance	1	labs::fire_presets	dist_scale
+parm	Division Method	1	haircardgen	lengthdivmethod
+parm	Division Size	1	labs::fire_presets	divsize
+parm	Divisions	1	haircardgen	widthdivs
+parm	Do Compress	1	guidesim	vellumconstraints_clumpdocompress
+parm	Dopnet is Player	1	dopnet	isplayer
+parm	Draw Wide Curves	1	guidegroom	drawwidecurves
+parm	Dual bone chains with twist affectors	1	mcacclaim	dualchains
+parm	Dynamic Friction Scale	1	guidesim	dynamicfriction
+folder	Dynamics	1	guidesim	folder6
+parm	Edge Flip Passes	1	hairgen::2.0	edgeflippasses
+folder	Elasticity	1	guidesim	std_switcher_0_3_1
+parm	Element Size	1	labs::fire_presets	elementsize
+parm	Elevation	1	envlight	skymap_sun_elevation
+folder	Emission	1	labs::fire_presets	fd_smoke_1
+parm	Emission Color Field	1	labs::fire_presets	emitcdfield
+parm	Emission Color Ramp	1	labs::fire_presets	emitcdramp
+parm	Emission Cone	1	sound	emitcone
+parm	Emission Field	1	labs::fire_presets	emitfield
+parm	Emission Ramp	1	labs::fire_presets	emitramp
+parm	Emission Scale	1	labs::fire_presets	emitscale
+parm	Enable Automatic Resimulation	1	dopnet	autoresim
+parm	Enable Background Image	1	vrcam	vm_bgenable
+parm	Enable Collisions	1	guidesim	vellum_enablecollisions
+parm	Enable Compression Settings	1	guidesim	vellumconstraints_docompress
+parm	Enable Deformation	1	guidedeform	enabledeformation
+parm	Enable Dynamics	1	guidesim	enabledynamics
+parm	Enable Gravity	1	guidesim	vellum_gravityenable
+parm	Enable Hair Volume Force	1	guidesim	vellum_hairforceenable
+parm	Enable In Viewport	1	hlight::2.0	ogl_enablelight
+parm	Enable Portal	1	envlight	env_portalenable
+parm	Enable Sky Environment Map	1	envlight	skymap_enable
+parm	Enable Toe-In	1	stereocamrig	toe_in
+parm	Enable Version	1	labs::rendergeo::1.0	enableversion
+parm	Enable Wedging	1	labs::rendergeo::1.0	enablewedging
+parm	Enable Wind	1	guidesim	vellum_windenable
+parm	End Affector Color	1	autobonechaininterface	endcolor
+parm	End Affector Path	1	autobonechaininterface	endaffectorpath
+parm	End Bone Path	1	autobonechaininterface	endbonepath
+parm	Environment Map	1	envlight	env_map
+parm	Evaluation Time	1	topnet	evaluationtime
+parm	Exclude	1	viewportisolator	exclude
+parm	Expand Bounds	1	fur	expandbounds
+parm	Expansion Effect	1	lopnet	expansioneffect
+parm	Exponent	1	guidesim	windnoiseattenuation
+folder	Export	1	labs::lod_hierarchy	fd_export
+parm	Export	1	labs::lod_hierarchy	parm
+parm	Export in ASCII Format	1	labs::lod_hierarchy	exportkind
+parm	Exposure	1	hlight::2.0	light_exposure
+parm	Extend Match	1	mocapbiped3	extendMatch
+folder	External	1	guidesim	folder11
+parm	External Collisions	1	guidesim	vellum_collideext
+parm	External Friction	1	guidesim	vellum_friction
+parm	Extra Length	1	haircardgen	extralength
+parm	Extra Parent Group	1	labs::lod_hierarchy	bBranchLeaf
+parm	Eye Separation	1	vrcam	vreyeseparation
+parm	Eye To Neck Distance	1	vrcam	vreyetoneckdistance
+parm	FBX SDK Version	1	labs::lod_hierarchy	sdkversion
+parm	FK Callback	1	autobonechaininterface	callback
+parm	FK Controls Color	1	autobonechaininterface	fkcontrolscolor
+parm	FK Controls Scale	1	autobonechaininterface	fkcontrolsscale
+parm	FK IK Blend	1	autobonechaininterface	fkikblend
+parm	FK/IK Modes	1	mcacclaim	ikmode
+parm	Fallback Selections	1	lopnet	variantselectionvalue#
+parm	Falloff	1	handle	falloff
+parm	Favorite Primitives	1	lopnet	pinnedprims
+parm	Fetch Object	1	fetch	fetchobjpath
+parm	Fetch Subnet Transform	1	fetch	fetchsubnet
+parm	File Method	1	labs::rendergeo::1.0	filemethod
+parm	File Type	1	labs::rendergeo::1.0	filetype
+parm	Filter CHOP	1	microphone	chop_filterpath
+folder	Filter Options	1	gltf_hierarchy	stdswitcher3_4
+parm	Filter Samples	1	indirectlight	photon_count
+parm	Filter#	1	viewportisolator	mask#
+folder	Filters	1	viewportisolator	folder2_1
+parm	Flame Height	1	labs::fire_presets	cooldown_time
+parm	Flatten Hierarchy	1	gltf_hierarchy	flattenhierarchy
+parm	Flatten Visibilty Evaluation	1	alembicarchive	flattenVisibility
+folder	Folder Name	1	autobonechaininterface	folder0
+parm	Force Count	1	hairgen::2.0	forcecount
+parm	Frame Number	1	labs::rendergeo::1.0	mergeframenum
+parm	Frame Offset	1	labs::rendergeo::1.0	foffset
+folder	Frame Range	1	labs::rendergeo::1.0	fd_framerange
+parm	Frame String	1	labs::rendergeo::1.0	framestr
+parm	Framerate	1	mcacclaim	framerate
+parm	Frames to Merge	1	labs::rendergeo::1.0	mergeframes
+parm	Freeze Frame	1	guidesim	freezeframe
+parm	Frequency Map	1	fur	frizzfreqmap
+parm	Frequency Map Blend	1	fur	frizzfreqmapblend
+parm	Friction	1	guidesim	friction
+folder	Friction	1	guidesim	vellum_folder3
+folder	Frizz	1	fur	folder4_2
+parm	Frizz	1	fur	furstyle_frizz
+parm	Frizz Scale	1	fur	guardhairfrizzscale
+parm	Frustum Alpha	1	stereocamrig	frustum_alpha
+folder	General LOD Settings	1	labs::lod_hierarchy	fd_generallodsettings
+parm	Generate Static Work Items	1	topnet	generatestatic
+parm	Generate UVs	1	haircardgen	uvenable
+parm	Geo Time Samples	1	labs::rendergeo::1.0	geo_motionsamples
+parm	Geometry Filter Width	1	fur	vm_geofilterwidth
+parm	Glossy Filter Amount	1	envlight	env_filteramount
+parm	Groom Objects	1	groommerge	sourcegroomobjects
+folder	Ground	1	envlight	folder_sun_dir_2
+folder	Guard	1	fur	folder1_2_1
+parm	Guard Map	1	fur	guardmap
+parm	Guard Map Blend	1	fur	guardmapblend
+folder	Guide	1	fur	folder1_2_2
+folder	Guide Creation	1	guidegroom	folder4
+folder	Guide Properties	1	guidegroom	folder_distribution
+folder	Guides	1	groommerge	folder3
+folder	Hair Volume Force	1	guidesim	folder13
+folder	Hairs	1	fur	folder0_2
+parm	Half Sphere	1	labs::fire_presets	halfsphere
+folder	Handle	1	handle	stdswitcher
+parm	Handle Target	1	handle	obj_targetpath
+parm	Has Input Skin	1	guidedeform	hasinputskin
+parm	Haziness	1	envlight	skymap_sky_turbidity
+folder	History	1	viewportisolator	folder2_1_1
+parm	History Label	1	viewportisolator	label
+parm	Horizon Elevation	1	envlight	skymap_horizon_elevation
+parm	Horizontal FOV	1	vrcam	vrhorizontalfov
+parm	Houdini Name #	1	alembicarchive	hName#
+parm	Hour Spec	1	envlight	skymap_geo_hr_spec
+parm	IK Chains Line Format	1	mcacclaim	ikchainslabel
+parm	IK Chains List	1	mcacclaim	ikchainslist
+parm	IK Controls Scale	1	autobonechaininterface	ikcontrolsscale
+parm	IK Twist	1	autobonechaininterface	iktwist
+parm	Ignore Scales From Inputs	1	blend	ignorescales
+parm	Ignore Short Curves	1	haircardgen	ignoreshortcurves
+parm	Import Custom Attributes	1	gltf_hierarchy	importcustomattributes
+parm	Import Geometry	1	gltf_hierarchy	importgeometry
+parm	Import Materials	1	gltf_hierarchy	importmaterials
+parm	Import Non-Geometry	1	gltf_hierarchy	importnongeo
+parm	Import Unused Materials	1	gltf_hierarchy	importunusedmaterials
+parm	Impostor ROP	1	labs::impostor_camera_rig	impostor_rop
+parm	Impostor ROP Full Path	1	labs::impostor_camera_rig	impostor_rop_full_path
+parm	Incline Clips	1	mocapbiped3	inclines
+parm	Include in View Menu:	1	stereocamrig	viewmenu_label
+folder	Indirect Diffuse Options	1	indirectlight	folder1_1_1
+parm	Inherit Frame Range	1	labs::rendergeo::1.0	inherit_frange
+parm	Initial Direction Attrib	1	guidegroom	initdirattrib
+parm	Initial State	1	dopnet	initialstate
+parm	Initial Twist	1	pathcv	initialtwist
+parm	Injured Clips	1	mocapbiped3	injured
+folder	Input Curves	1	haircardgen	folder3
+parm	Input Skin SOP	1	guidegroom	inputskinsop
+parm	Insertion Point Descriptor	1	lopnet	insertionpointdescriptor
+parm	Instance Mode	1	labs::rendergeo::1.0	instancemode
+parm	Instance Object	1	instance	instancepath
+parm	Intensity	1	hlight::2.0	light_intensity
+parm	Interaxial Distance	1	stereocamrig	interaxial
+parm	Interpolate Display Data	1	dopnet	interpolate
+parm	Invert Fetched Transform	1	fetch	invertfetched
+folder	Invisible Object Parms To Keep	1	hlight	stdswitcher4_3
+parm	Is Input Groom Node	1	guidegroom	isinputgroomnode
+parm	Isolate	1	viewportisolator	isolate
+parm	Isolate Groom Objects	1	groommerge	isolategroomobjects
+folder	Isolation Filters	1	viewportisolator	filters
+folder	Iterations	1	guidesim	vellum_folder0
+parm	Iterations	1	haircardgen	orientsmoothiters
+parm	Keep Temporary Files (.cmd, .txt)	1	mcacclaim	keeptmp
+parm	Kin Solver Path	1	autobonechaininterface	kinsolverpath
+parm	Kinematic Solver	1	bone	solver
+parm	L Eyelid Rotate	1	simplebiped	eyeleftlidrotate
+parm	L Foot Roll	1	simplefemale	l_foot_roll
+parm	L Foot Roll Angle	1	simplefemale	l_foot_roll_angle
+folder	L Foot Roll Settngs	1	simplefemale	l_foot_roll_setings
+parm	L Heel Roll Angle	1	simplefemale	l_heel_roll_angle
+parm	L Roll Blend	1	simplefemale	l_roll_blend
+parm	L Toe Roll Angle	1	simplefemale	l_toe_roll_angle
+parm	Latitude	1	envlight	skymap_geo_latitude
+parm	Layout	1	vrcam	vrlayout
+parm	Left Camera	1	stereocam	leftcam
+parm	Left Interaxial	1	stereocamrig	interaxial_left
+parm	Left Pivot	1	stereocamrig	pivot_left
+parm	Left Rotation	1	stereocamrig	r_left
+parm	Left Sub-Cam	1	stereocamrig	viewmenu_left
+parm	Length Density	1	guidesim	lengthdensity
+parm	Length Scale	1	fur	guardhairlengthscale
+parm	Lens Shader	1	vrcam	vm_lensshader
+parm	Limit X	1	handle	lrx
+parm	Limit Y	1	handle	lry
+parm	Limit Z	1	handle	lrz
+folder	Linked Parameters	1	labs::rendergeo::1.0	fd_linkedparameters
+parm	List of Frames	1	labs::rendergeo::1.0	mergespecificrange
+parm	List of Wedges	1	labs::rendergeo::1.0	mergespecificwedges
+parm	Live Simulation	1	dopnet	continuouscook
+parm	Live Tick	1	dopnet	continuouscook_tick
+parm	Load As	1	alembicarchive	loadmode
+folder	Load From File	1	guidesim	dopio_folder0_1_1
+parm	Load Hierarchy As One Single Geometry Node	1	alembicarchive	buildSingleGeoNode
+parm	Load Motion Files from Skeleton Folder	1	mcacclaim	load_amc
+parm	Load#	1	viewportisolator	recall#
+parm	Lock Geometry	1	gltf_hierarchy	lockgeo
+parm	Longitude	1	envlight	skymap_geo_longitude
+parm	MIS Bias	1	indirectlight	photon_misbias
+folder	Mantra	1	fur	folder0_6
+parm	Mask 1	1	blend	blendm1
+parm	Mask 2	1	blend	blendm2
+parm	Mask 3	1	blend	blendm3
+parm	Mask 4	1	blend	blendm4
+parm	Mass	1	guidesim	mass
+parm	Match Attribute	1	labs::rendergeo::1.0	attrib
+parm	Match FK->IK	1	autobonechaininterface	matchfktoik
+parm	Match IK->FK	1	autobonechaininterface	matchiktofk
+parm	Max Bounds	1	fur	vmproc_maxbound
+parm	Max Collision Resolve Passes	1	guidesim	resolvemaxpasses
+parm	Max Feedback Loops	1	dopnet	maxfeedback
+parm	Max Guides Per Clump	1	guidesim	clumpguidelimit
+parm	Max Substeps	1	labs::fire_presets	substeps
+parm	Max Vis Res	1	labs::fire_presets	maxres
+parm	Maximum Frizz	1	fur	frizzmax
+parm	Maximum Split Passes	1	hairgen::2.0	maxsplitpasses
+parm	Maximum Thickness	1	fur	thicknessmax
+parm	Merge Angle	1	vrcam	vrmergeangle
+parm	Merge Frames	1	labs::rendergeo::1.0	domergeframes
+parm	Merge Mode	1	vrcam	vrmergemode
+parm	Merge Wedges	1	labs::rendergeo::1.0	domergewedges
+parm	Mesh Name	1	labs::lod_hierarchy	sMeshName
+folder	Microphone	1	microphone	stdswitcher_1
+parm	Microphone Active	1	microphone	micactive
+parm	Military	1	mocapbiped3	military
+parm	Min Bounds	1	fur	vmproc_minbound
+parm	Min Substeps	1	labs::fire_presets	minimumsubsteps
+parm	Minimum Frizz	1	fur	frizzmin
+parm	Minimum Substeps	1	guidesim	minsubsteps
+parm	Minimum Thickness	1	fur	thicknessmin
+parm	Minumum Curve Length	1	haircardgen	mincurvelength
+parm	Mocap Clip	1	mcacclaim	animation
+parm	Mode#	1	viewportisolator	mode#
+parm	Modified Prim Count to Start New Layer	1	lopnet	modifiedprimcounttostartnewlayer
+parm	More...	1	viewportisolator	more
+folder	Motion Capture	1	mcacclaim	folder0
+folder	Motion Files	1	mcacclaim	folder2__
+parm	Name Attribute	1	groommerge	guidenameattrib
+folder	Node Generation	1	labs::rendergeo::1.0	fd_nodegeneration
+parm	Normal	1	envlight	skymap_ground_normal
+parm	Normal Offset	1	blend	noffset
+parm	Number Hair Cards	1	haircardgen	numcards
+parm	Number LOD Levels	1	labs::lod_hierarchy	iNumLOD
+parm	Number of Frames	1	mocapbiped3	nFrames
+folder	Number of Motion Files	1	mcacclaim	motionnum
+folder	Number of Resolver Context Strings	1	lopnet	resolvercontextstringcount
+folder	Number of Variant Selection Fallback Rules	1	lopnet	variantselectioncount
+parm	OSD FVar Interp	1	labs::rendergeo::1.0	vm_osd_fvarinterp
+parm	OSD Vtx Interp	1	labs::rendergeo::1.0	vm_osd_vtxinterp
+parm	Octaves	1	fur	frizzoctaves
+parm	Offset Time	1	dopnet	timeoffset
+parm	On Node Recook	1	topnet	regenerationtype
+parm	Open Subdiv Quality	1	labs::rendergeo::1.0	vm_osd_quality
+parm	Orient Axes	1	blend	axesorient
+folder	Orientation	1	haircardgen	folder1
+parm	Orientation Pin Type	1	guidesim	vellumconstraints_rootrotation
+parm	Ortho Width	1	vrcam	orthowidth
+parm	Outer Sensitivity	1	microphone	outsensitive
+parm	Outer Volume	1	sound	outvolume
+parm	Output Folder	1	mcacclaim	outdir
+parm	Override	1	labs::lod_hierarchy	bOverrideNumLODs
+parm	Override Properties	1	instance	shop_propertiespath
+parm	Packing Method	1	haircardgen	uvregpackingmethod
+parm	Padding	1	haircardgen	uvregpadding
+folder	Parents	1	blend	stdswitcher
+parm	Part Fur	1	fur	partinglines
+folder	Parting	1	fur	folder4_4
+parm	Path Attribute	1	groommerge	guidepathattrib
+folder	Path Construction	1	labs::rendergeo::1.0	fd_pathconstruction
+parm	Phantom	1	fur	vm_phantom
+parm	Photon Count	1	indirectlight	photon_generate
+parm	Photon Distance Threshold	1	indirectlight	render_threshold
+parm	Photon File	1	indirectlight	photon_map
+parm	Photon Filter	1	indirectlight	photon_filter
+folder	Photon Map Options	1	indirectlight	folder1_1
+parm	Photon Map Stores Direct Lighting	1	indirectlight	photon_direct
+parm	Photon Target	1	indirectlight	photon_target
+folder	Physical	1	fur	folder0_3
+folder	Physical Parameters	1	guidesim	std_switcher_0_3
+parm	Pick Single Best Guide (Fast)	1	hairgen::2.0	singleguide
+folder	Pin	1	guidesim	folder18
+parm	Playback Simulation	1	dopnet	playfilesname
+parm	Point Group	1	rivet	rivetgroup
+parm	Point Instancing	1	instance	ptinstance
+parm	Point Motion Blur	1	instance	ptmotionblur
+parm	Point Weights	1	rivet	rivetweights
+parm	Points Merge Distance	1	gltf_hierarchy	pointconsolidatedist
+parm	Polygons As Subdivision	1	fur	vm_rendersubd
+parm	Portal Geometry	1	envlight	env_portal
+parm	Poses Clips	1	mocapbiped3	poses
+parm	Post Collision Passes	1	guidesim	vellum_postcollisioniter
+parm	Prefilter File	1	indirectlight	photon_prefiltermap
+parm	Prefilter Photon Map	1	indirectlight	photon_prefilter
+parm	Prefilter Ratio	1	indirectlight	photon_preratio
+parm	Prefilter Samples	1	indirectlight	photon_precount
+parm	Preserve Aspect Ratio	1	vrcam	vrpreserveaspectratio
+parm	Presets	1	labs::fire_presets	presets
+parm	Print Changes	1	labs::fire_presets	printChanges
+folder	Procedural	1	labs::rendergeo::1.0	stdswitcher4_5
+parm	Promote Point Attributes To Vertex	1	gltf_hierarchy	promotepointattrs
+parm	Provide Data Hints	1	dopnet	datahints
+parm	Pulse Duration	1	labs::fire_presets	pulseduration
+parm	Push Parameters to Children	1	alembicarchive	pushChannels
+folder	Pyro Solver	1	labs::fire_presets	fd_pyrosolver
+folder	Python	1	pythonscript	stdswitcher
+parm	Python Code	1	pythonscript	python
+parm	R Eyelid Rotate	1	simplebiped	eyerightlidrotate
+parm	R Foot Roll	1	simplefemale	r_foot_roll
+parm	R Foot Roll Angle	1	simplefemale	r_foot_roll_angle
+folder	R Foot Roll Setings	1	simplefemale	r_foot_roll_setings
+parm	R Heel Roll Angle	1	simplefemale	r_heel_roll_angle
+parm	R Roll Blend	1	simplefemale	r_roll_blend
+parm	R Toe Roll Angle	1	simplefemale	r_toe_roll_angle
+parm	Randomize Length	1	fur	randomizelength
+parm	Ratio of Current Rest Length	1	guidesim	vellumconstraints_stretchplasticthresholdratio
+parm	Ray Shading Quality	1	fur	vm_rayshadingquality
+parm	Read As	1	labs::rendergeo::1.0	loadtype
+parm	Recompute	1	viewportisolator	recompute
+parm	Recording Cone	1	microphone	reccone
+parm	Reference Length	1	guidesim	lengthmatchref
+parm	Reference Matching	1	guidesim	lengthmatch
+parm	Reference Texture	1	haircardgen	uvreffile
+parm	Refinement	1	haircardgen	lengthrefinedivs
+parm	Reload	1	mcacclaim	load
+parm	Reload when Loading Scene.	1	mcacclaim	reload
+folder	Remap Attributes	1	alembicarchive	remapAttributes
+parm	Remove Unclumped Hairs	1	fur	removeunclumpedhairs
+parm	Remove Unguided Hairs	1	fur	removeunguidedhairs
+parm	Render	1	ropnet	execute
+parm	Render Density	1	fur	renderdensity
+parm	Render Gallery Source	1	lopnet	rendergallerysource
+parm	Render Ground As	1	envlight	ground_type
+folder	Render Options	1	envlight	folder1
+parm	Render Points As	1	labs::rendergeo::1.0	vm_renderpointsas
+parm	Render Ratio	1	fur	renderratio
+parm	Render Style	1	fur	renderstyle
+parm	Rendering Mode	1	envlight	env_mode
+parm	Report Network Use	1	guidesim	dopio_reportnetwork
+parm	Reposition FK Controls	1	autobonechaininterface	callback2
+parm	Repulsion	1	guidesim	repulsion
+parm	Resample To Match Fur Segments	1	guidegroom	guideresample
+parm	Reset Frame	1	blend	reset
+parm	Reset Primitive IDs	1	groommerge	reseteids
+parm	Resolver Context Asset Path	1	lopnet	resolvercontextassetpath
+parm	Rest Angle 1	1	blend	blendrest1
+parm	Rest Angle 2	1	blend	blendrest2
+parm	Rest Angle 3	1	blend	blendrest3
+parm	Rest Angle 4	1	blend	blendrest4
+parm	Rest Angle Order 1	1	blend	blendrestord1
+parm	Rest Angle Order 2	1	blend	blendrestord2
+parm	Rest Angle Order 3	1	blend	blendrestord3
+parm	Rest Angle Order 4	1	blend	blendrestord4
+parm	Rest Angle Scale	1	guidesim	vellumconstraints_bendrestscale
+parm	Rest Angles	1	bone	R
+parm	Rest Frame	1	fur	restframe
+parm	Rest Geometry File	1	labs::rendergeo::1.0	restrbdfile
+folder	Rest Skin Source	1	guidegroom	folder11
+folder	Rest Skin VDB	1	guidegroom	folder6
+parm	Reverse Curves	1	guidegroom	guidereverse
+parm	Right Camera	1	stereocam	rightcam
+parm	Right Interaxial	1	stereocamrig	interaxial_right
+parm	Right Pivot	1	stereocamrig	pivot_right
+parm	Right Rotation	1	stereocamrig	r_right
+parm	Right Sub-Cam	1	stereocamrig	viewmenu_right
+folder	Rivet	1	rivet	stdswitcher
+parm	Rivet Geometry	1	rivet	rivetsop
+folder	Root	1	guidesim	folder14
+parm	Root Constraint	1	guidesim	rootconstraint
+parm	Rotation	1	sticky	stickyrot
+parm	Rotation Blending	1	blend	shortrotblend
+parm	Rotation Limits X	1	handle	dorxlimit
+parm	Rotation Limits Y	1	handle	dorylimit
+parm	Rotation Limits Z	1	handle	dorzlimit
+parm	Roughness Map	1	fur	frizzroughmap
+parm	Roughness Map Blend	1	fur	frizzroughmapblend
+parm	Run Clips	1	mocapbiped3	runs
+parm	SOP Bounds	1	fur	vmproc_soppath
+parm	SOP Node	1	guidesim	extsimsop
+parm	Save Checkpoint	1	topnet	savetaskgraph
+parm	Save Checkpoints	1	dopnet	explicitcache
+parm	Save Graph Attributes to .hip	1	topnet	savegraphattribs
+parm	Save History	1	viewportisolator	save
+parm	Save Scene File if Required	1	topnet	savescenefile
+parm	Scale Kinetic	1	guidesim	vellum_kinetic_scale
+parm	Scale Source Volume	1	labs::fire_presets	scale_source
+parm	Scatter Seed	1	guidegroom	scatterseed
+parm	Scattered Guides	1	fur	scatteredguides
+parm	Screen Window Mask	1	vrcam	winmask
+parm	Segment Length	1	haircardgen	lengthseg
+parm	Self Friction	1	guidesim	vellum_selffriction
+parm	Sensitivity	1	microphone	sensitive
+folder	Sequence	1	blend	blendtype_1
+parm	Set Hair ID	1	fur	setid
+parm	Set Initial Channels	1	simplemale	set_initial_channels
+parm	Set Max Res	1	labs::fire_presets	setmaxres
+parm	Set Rest Position	1	fur	setrest
+parm	Set To Defaults	1	simplemale	set_to_default
+parm	Shadow Scale	1	labs::fire_presets	shadowscale
+parm	Shadow Selection	1	hlight::2.0	shadowcategories
+parm	Shortest Path Rotation Blending	1	blend	shortrot
+parm	Show Frustum	1	stereocamrig	view_frustum
+parm	Show Interaxial Control	1	stereocamrig	show_axial
+parm	Show Pivot Control	1	stereocamrig	show_pivot_control
+parm	Show ZPS Marker and Screen Surround	1	stereocamrig	show_ZPS
+parm	Shredding	1	labs::fire_presets	shred_scale
+parm	Simulation Source	1	guidesim	extsimsource
+parm	Skeleton File .asf	1	mcacclaim	asf
+parm	Skin	1	fur	skin
+parm	Skin Collisions	1	guidesim	vellum_collideskin
+parm	Skin Source	1	guidegroom	skinsource
+folder	Sky	1	envlight	folder_sun_dir_1
+parm	Sky Environment Map	1	envlight	env_skymap
+folder	Sky Environment Map	1	envlight	folder1_1
+folder	Smoke	1	labs::fire_presets	fd_smoke
+parm	Smooth Orientation	1	haircardgen	orientsmooth
+parm	Snap Root Points to Skin	1	haircardgen	snaproots
+parm	Snap To Skin	1	guidegroom	guidemovetoskin
+parm	Solve Tolerance	1	guidesim	tol
+parm	Solver	1	guidesim	solver
+folder	Solver	1	guidesim	folder5
+folder	Sound	1	sound	stdswitcher_1
+parm	Sound Active	1	sound	soundactive
+parm	Source CHOP	1	sound	chop_sourcepath
+parm	Source Geometry	1	labs::fire_presets	sourceobject
+parm	Source Node	1	labs::rendergeo::1.0	sourcenode
+folder	Source Size	1	labs::fire_presets	fd_sourcesize
+parm	Source Type	1	labs::rendergeo::1.0	sourcetype
+parm	Spatial Scale	1	guidesim	spatialscale
+parm	Split Clumps	1	hairgen::2.0	splitclumps
+parm	Stable Pruning	1	hairgen::2.0	prunestable
+parm	Stadium Clips	1	mocapbiped3	stadium
+parm	Start Bone Path	1	autobonechaininterface	startbonepath
+parm	Static Threshold	1	guidesim	vellum_static_threshold
+parm	Step Clips	1	mocapbiped3	steps
+parm	Stereo Sub-Cam	1	stereocamrig	viewmenu_stereo
+parm	Sticky Geometry	1	sticky	stickysop
+parm	Strength	1	guidesim	windstrength
+parm	Stretch Damping	1	guidesim	damplinear
+parm	Stretch Hardening	1	guidesim	plasticstretchhardening
+parm	Stretch Rate	1	guidesim	plasticstretchrate
+parm	Stretch Ratio	1	autobonechaininterface	stretch
+parm	Stretch Spring	1	guidesim	klinear
+parm	Stretch Threshold	1	guidesim	plasticstretchthreshold
+parm	Subnetwork Filtering	1	instance	subnet_filter
+parm	Subnetwork Pattern	1	instance	subnet_pattern
+folder	Sun	1	envlight	folder_sun_dir
+parm	Swap Left/Right	1	vrcam	vrswapleftright
+parm	Switch Camera	1	switcher	camswitch
+parm	T-Shirt Color	1	simplefemale	t_shirt_color
+folder	TMP	1	labs::rendergeo::1.0	stdswitcher4_6
+folder	Target	1	guidesim	folder2
+parm	Target	1	guidesim	enabletarget
+parm	Target Damping	1	guidesim	targetdamping
+parm	Target Stiffness	1	guidesim	targetstiffness
+parm	Texture Types	1	mocapbiped3	textures
+parm	Thickness Map	1	fur	thicknessmap
+parm	Thickness Map Blend	1	fur	thicknessmapblend
+parm	Tightness	1	fur	clumptightness
+parm	Time	1	envlight	skymap_geo_time
+parm	Time Dependent Cache	1	labs::rendergeo::1.0	timedependent
+parm	Time Scale	1	guidesim	vellum_timescale
+parm	Time Zone	1	envlight	skymap_geo_time_zone
+parm	Timeless (No History)	1	dopnet	timeless
+parm	Timestep	1	dopnet	timestep
+parm	Top Mantra In	1	labs::rendergeo::1.0	topmantrapath
+parm	Total Bone Length	1	autobonechaininterface	totalbonelength
+parm	Total Count	1	hairgen::2.0	count
+parm	Trace Channel	1	haircardgen	uvrefchannel
+parm	Transform Name	1	agentcam	transform_name#
+parm	Translucent Frustum	1	stereocamrig	translucent_frustum
+parm	Turbulence Swirl Size	1	labs::fire_presets	turbulenceswirlsize
+folder	Twist	1	fur	folder3_4
+parm	Twist	1	fur	twist
+parm	Twist Affector Path	1	autobonechaininterface	twistaffectorpath
+parm	Twist Map	1	fur	twistmap
+parm	Twist Map Blend	1	fur	twistmapblend
+parm	Twist Noise	1	fur	twistnoise
+parm	Twist Noise Map	1	fur	twistnoisemap
+parm	Twist Noise Map Blend	1	fur	twistnoisemapblend
+parm	Twist Only	1	handle	twistonly
+parm	URL Prefix	1	lopnet	resolvercontextstringurlprefix#
+parm	UV	1	sticky	stickyuv
+folder	UV Generation	1	haircardgen	folder0_1
+parm	UV Method	1	haircardgen	uvmethod
+parm	Uniform Divisions	1	haircardgen	lengthuniformdivs
+parm	Use Angular Size Cone Handle	1	envlight	skymap_sun_angular_size_cone_onoff
+parm	Use Closest Clump	1	fur	useclosestclump
+parm	Use Custom Cluster Points	1	haircardgen	usecustomclusterpoints
+parm	Use Default Label	1	topnet	usedefaultlabel
+parm	Use Display Color	1	ambient	use_dcolor
+parm	Use External COP	1	refimage	usecoppath
+parm	Use External Simulation	1	guidesim	useexternaldopnet
+parm	Use Object Transform	1	guidesim	usetransform
+parm	Use OpenCL	1	labs::fire_presets	opencl
+parm	Use Parent Transform of Fetched Object	1	fetch	useinputoffetched
+parm	Use Parent Transform of This Object	1	fetch	useinputofthis
+parm	Use Point Vector Attributes For Rivet Frame	1	rivet	rivetuseattribs
+parm	Use Ramps To Control Stiffness	1	fur	usestiffnessramp
+parm	Use Rest Angles	1	blend	userestangles
+parm	Use Stereo Eye	1	vrcam	vrusestereoeye
+parm	Use Stiffness Ratio	1	guidesim	vellumconstraints_userootbendstiffnessratio
+parm	User Properties	1	alembicarchive	loadUserProps
+folder	VR	1	vrcam	stdswitcher3_4
+parm	Value	1	lopnet	resolvercontextstringvalue#
+parm	Variant Set Name	1	lopnet	variantselectionset#
+folder	Vellum Collisions	1	guidesim	folder6_1_10
+folder	Vellum Constraints	1	guidesim	folder6_1_8
+folder	Vellum Forces	1	guidesim	folder6_1_9
+folder	Vellum Physical	1	guidesim	folder6_1_7
+folder	Vellum Solver	1	guidesim	folder6_1_6
+parm	Velocity	1	guidesim	windvel
+parm	Version String	1	labs::rendergeo::1.0	versionstr
+parm	Vertical FOV	1	vrcam	vrverticalfov
+folder	Viewing Options	1	hlight	folder1_2
+parm	Viewports	1	viewportisolator	viewports
+parm	Visible Group	1	fur	visiblegroup
+parm	Visible Objects	1	viewportisolator	isolatestring
+folder	Visualisation	1	labs::fire_presets	fd_simulation_2
+folder	Volume	1	labs::rendergeo::1.0	fd_volume
+parm	Volume	1	sound	volume
+parm	Volume Force	1	guidesim	vellum_hairforcescale
+parm	Volume Resolution	1	labs::fire_presets	volumeres
+parm	Volume Velocity Names	1	labs::rendergeo::1.0	vm_volumevelocitynames
+parm	Walk and Turn Clips	1	mocapbiped3	walks_and_turns
+parm	Wedge Count	1	labs::rendergeo::1.0	wedgecount
+parm	Wedge Range	1	labs::rendergeo::1.0	mergewedgeidxrange
+parm	Wedge String	1	labs::rendergeo::1.0	wedgestr
+parm	Wedges to Merge	1	labs::rendergeo::1.0	mergewedges
+folder	Wedging	1	labs::rendergeo::1.0	fd_wedging
+parm	Weight	1	handle	weight
+parm	Weight 1	1	blend	blendw1
+parm	Weight 2	1	blend	blendw2
+parm	Weight 3	1	blend	blendw3
+parm	Weight 4	1	blend	blendw4
+folder	White	1	fur	folder1_2
+parm	White Map	1	fur	whitemap
+parm	White Map Blend	1	fur	whitemapblend
+folder	Width	1	haircardgen	folder4
+parm	Width Max	1	haircardgen	widthmax
+parm	Width Method	1	haircardgen	widthmethod
+parm	Width Ramp	1	haircardgen	widthramp
+parm	Wind	1	guidesim	enablewind
+parm	Wind Drag	1	guidesim	vellum_winddrag
+parm	Wind Velocity	1	guidesim	vellum_windv
+folder	Wire Collisions	1	guidesim	folder6_1_5
+folder	Wire Constraints	1	guidesim	folder6_1_3
+folder	Wire Forces	1	guidesim	folder6_1_4
+folder	Wire Plasticity	1	guidesim	folder6_1_2
+folder	Wire Solver	1	guidesim	folder6_1_1
+folder	Wire-Geometry	1	guidesim	folder8
+folder	Wire-Wire	1	guidesim	folder9
+folder	Work Items and Scheduling	1	topnet	schedulersection
+parm	X Angle Range	1	bone	xrange
+parm	X Damping Angle	1	bone	xdamp
+parm	X Damping Rolloff	1	bone	xrolloff
+parm	X-Axis Attribute	1	rivet	rivetxattrib
+parm	Y Angle Range	1	bone	yrange
+parm	Y Damping Angle	1	bone	ydamp
+parm	Y Damping Rolloff	1	bone	yrolloff
+parm	Z Angle Range	1	bone	zrange
+parm	Z Damping Angle	1	bone	zdamp
+parm	Z Damping Rolloff	1	bone	zrolloff
+parm	Z-Axis Attribute	1	rivet	rivetzattrib
+parm	ZPS at Infinity	1	stereocamrig	infinite_ZPS
+parm	Zero Parallax Setting	1	stereocamrig	ZPS
+parm	Zombie	1	mocapbiped3	zombie2
+parm	Zombie Clips	1	mocapbiped3	zombie
+parm	benddampingscalemode	1	guidesim	vellumconstraints_benddampingscalemode
+parm	bendplastichardeningmode	1	guidesim	vellumconstraints_bendplastichardeningscalemode
+parm	bendplasticratescalemode	1	guidesim	vellumconstraints_bendplasticratescalemode
+parm	bendplasticthresholdscalemode	1	guidesim	vellumconstraints_bendplasticthresholdscalemode
+parm	bendstiffnessscalemode	1	guidesim	vellumconstraints_bendstiffnessscalemode
+parm	cmdout	1	mcacclaim	cmdout
+parm	enable	1	viewportisolator	enable
+folder	history	1	viewportisolator	history
+parm	motion#	1	mcacclaim	motion#
+parm	name#	1	mcacclaim	name#
+parm	stretchdampingscalemode	1	guidesim	vellumconstraints_stretchdampingscalemode
+parm	stretchplastichardeningmode	1	guidesim	vellumconstraints_stretchplastichardeningscalemode
+parm	stretchplasticratescalemode	1	guidesim	vellumconstraints_stretchplasticratescalemode
+parm	stretchplasticthresholdscalemode	1	guidesim	vellumconstraints_stretchplasticthresholdscalemode
+parm	stretchstiffnessscalemode	1	guidesim	vellumconstraints_stretchstiffnessscalemode
+parm	useclumpguidelimit	1	guidesim	useclumpguidelimit
+parm	usefeezeframe	1	guidesim	usefreezeframe
