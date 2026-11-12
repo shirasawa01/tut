@@ -16,6 +16,7 @@ tut — 動画を入手して、日本語字幕と吹き替えを付けるまで
             tut mux <NAME>              動画の音声を差し替える
   まとめて  tut run <NAME>              未完了の段階を順に、判断が要る手前で停止
   確認      tut ls / info <NAME> / voices / config
+整理      tut mv <今の名前> <新しい名前>   コースやシリーズを動かす・改名する
 
 フォルダ構成:
   <BASE>/<NAME>/
@@ -322,8 +323,8 @@ SUBDIRS = ("parts", "subs", "audio", "out", "work")
 def course_dir(name):
     """コース名。`シリーズ名/話数` のように区切ると階層になる。
 
-    例: -n "VEXforAlgorismicDesign/E03"
-        → <BASE>/VEXforAlgorismicDesign/E03/
+    例: -n "VEXforAlgorithmicDesign/E03"
+        → <BASE>/VEXforAlgorithmicDesign/E03/
     """
     segs = [sanitize(s) for s in re.split(r"[/\\]", str(name)) if s.strip()]
     if not segs:
@@ -2869,6 +2870,82 @@ def cmd_run(args):
 MARK = {True: "✓", False: "─"}
 
 
+def is_course(d):
+    return (d / "work").is_dir() or (d / "parts").is_dir()
+
+
+def cmd_mv(args):
+    """コースやシリーズのフォルダを動かす。名前が変わるときは中身も合わせる。
+
+    動画と吹き替えの出力はフォルダ名から名前を決めている
+    （<名前>.mp4、out/<名前>.ja-dub.mp4）。フォルダだけ改名すると
+    tut がそれを見つけられなくなるので、一緒に改名する。
+
+    シリーズのフォルダ（コースを束ねているだけのもの）は、そのまま動かす。
+    中のコースの名前は変わらないので、改名は要らない。
+    """
+    src, dst = course_dir(args.src), course_dir(args.dst)
+    if not src.is_dir():
+        die(f"{src} がありません。")
+    if dst.exists():
+        die(f"{dst} は既にあります。別の名前にするか、先に片付けてください。")
+    try:
+        dst.resolve().relative_to(src.resolve())
+        die("自分の中には動かせません。")
+    except ValueError:
+        pass
+
+    old, new = src.name, dst.name
+    renames = []
+    if is_course(src) and old != new:
+        for f in sorted(src.iterdir()):
+            if f.is_file() and f.name.startswith(old + "."):
+                renames.append((f.name, new + f.name[len(old):]))
+        out = src / "out"
+        if out.is_dir():
+            for f in sorted(out.iterdir()):
+                if f.is_file() and f.name.startswith(old + "."):
+                    renames.append(("out/" + f.name,
+                                    "out/" + new + f.name[len(old):]))
+
+    kind = "コース" if is_course(src) else "フォルダ"
+    print(f"{kind}を動かします: {rel_name(src)} → {rel_name(dst)}")
+    for a, b in renames:
+        print(f"  改名: {a} → {b}")
+
+    # 元の場所で効いていたシリーズの層は、動かした先では効かなくなる
+    lost = []
+    for name in ("glossary.txt", "fixes.tsv", "readings.tsv"):
+        before = {p for p in layer_paths(src, name)[1:-1] if p.exists()}
+        after = {p for p in layer_paths(dst, name)[1:-1]}
+        lost += sorted(str(p) for p in before - after)
+    if lost:
+        print("  注意: 次のファイルは動かした先では効かなくなります"
+              "（必要なら新しいシリーズのフォルダへコピー）:")
+        for p in lost:
+            print(f"    {p}")
+
+    if args.dry_run:
+        print("（--dry-run なので、何も変えていません）")
+        return
+
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(src), str(dst))
+    for a, b in renames:
+        (dst / a).rename(dst / b)
+    # 空になったシリーズのフォルダは片付ける（.DS_Store だけ残ったものも）
+    parent = src.parent
+    while parent != BASE and parent.is_dir():
+        rest = [p for p in parent.iterdir() if p.name not in (".DS_Store", "Thumbs.db", "desktop.ini")]
+        if rest:
+            break
+        for p in parent.iterdir():
+            p.unlink()
+        parent.rmdir()
+        parent = parent.parent
+    print("完了")
+
+
 def cmd_ls(args):
     dirs = iter_courses()
     if not dirs:
@@ -3550,6 +3627,12 @@ def main():
     p.add_argument("--batch-sizes", help='例: "[40,30,20,10]"')
     p.add_argument("--temperature", help="推論モデルは 1 のみ可")
     p.set_defaults(func=cmd_translate)
+
+    p = sub.add_parser("mv", help="コースやシリーズのフォルダを動かす・改名する")
+    p.add_argument("src", help="今の名前（例: VEX101）")
+    p.add_argument("dst", help="新しい名前（例: Entagma/VEX101）")
+    p.add_argument("--dry-run", action="store_true", help="何をするかだけ表示する")
+    p.set_defaults(func=cmd_mv)
 
     p = sub.add_parser("check", help="日本語字幕に残った英語を洗い出す")
     p.add_argument("name")

@@ -119,12 +119,19 @@ echo 'export PATH="$HOME/src/tut:$PATH"' >> ~/.zshrc    # 新しいターミナ�
 
 ### Windows
 
-```bat
-git clone https://github.com/shirasawa01/tut %USERPROFILE%\src\tut
+PowerShell で:
+
+```powershell
+git clone https://github.com/shirasawa01/tut $HOME\src\tut
 ```
 
-クローンしたフォルダをユーザー環境変数の `PATH` に追加する。
+クローンしたフォルダ（`C:\Users\<名前>\src\tut`）をユーザー環境変数の `Path` に追加する。
 `tut.cmd` が `python tut ...` を呼ぶので、`tut ls` のように使える。
+
+- 以前の `bin\tut.py` と `bin\tut.cmd` が残っていると、`Path` の順番しだいで古い方が動く。
+  改名するか消しておく。`where.exe tut` で、どれが使われるか確かめられる。
+- `tut.cmd` は ASCII だけで書く（日本語を入れると cmd.exe が文字化けする）。
+  中で `PYTHONUTF8=1` を立てて、日本語のファイル名や出力が化けないようにしている。
 
 ### 外部ツール
 
@@ -135,6 +142,37 @@ git clone https://github.com/shirasawa01/tut %USERPROFILE%\src\tut
 | subs | whisper.cpp と ggml モデル（`ggml-large-v3-turbo.bin` など） |
 | translate | Node.js 20以上、[chatgpt-subtitle-translator](https://github.com/Cerlancism/chatgpt-subtitle-translator)（`.env` にAPIキー） |
 | tts | VOICEVOX（起動しておく） |
+
+## フォルダの構成
+
+コースは `<シリーズ>/<コース>` の2階層に揃える。
+
+```
+Tutorials/
+  Entagma/
+    glossary.txt        ← シリーズ全体に効く用語集（任意）
+    VEX101/
+    Rendering101/
+  HipFlask/
+    GE03/
+  VEXforAlgorithmicDesign/
+    E04/
+```
+
+用語集・置換表・読みはシリーズのフォルダに置くと、その下の全コースに効く。
+
+並べ替えや改名は `tut mv` で行う。動画と吹き替えのファイル名はフォルダ名から
+決まっているので、フォルダだけ手で改名すると tut が見つけられなくなる。
+
+```sh
+tut mv VEX101 Entagma/VEX101 --dry-run
+tut mv VEX101 Entagma/VEX101
+```
+
+`tts` などが動いている最中のコースは動かさない。
+
+Mac と Windows で同じ構成にしておくと、コースのフォルダ（または `subs/` だけ）を
+もう一方の同じ場所に置けば続きから進められる。動画はそれぞれのマシンで `tut get` し直せばよい。
 
 ## 設定はマシンごとに持つ
 
