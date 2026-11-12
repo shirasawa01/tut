@@ -8,6 +8,7 @@
 字幕      tut subs <NAME>             公式字幕、無ければWhisperで文字起こし
           tut prep <NAME>             1エントリ＝1文に整形
           tut translate <NAME>        日本語化
+          tut check <NAME>            日本語字幕に残った英語を洗い出す
 吹き替え  tut tts <NAME>              VOICEVOXで行ごとに音声化
           tut fit <NAME>              尺に収まらない行を洗い出す
           tut assemble <NAME>         1本の音声トラックに組む
@@ -19,6 +20,15 @@
 ほかに `fetch`（get + merge）、`series`（プレイリストを1話ずつ別コースに）、
 `fix`（置換表の当て直し）、`bench`（翻訳モデルの比較）、`init` がある。
 詳細は `tut <コマンド> --help`。
+
+### 訳し残しの検査
+
+`tut check` は `subs/ja.srt` に残った英語のうち、用語集（`glossary.txt`）に無いものを
+`work/untranslated.txt` に書き出す。`translate` の最後にも自動で走る。
+変数（`@P`）、関数呼び出し、略語（VEX, SOP）、1文字の名前は数えない。
+
+- 残したい語（ノード名など）は `glossary.txt` に足すと、次から数えなくなる。
+- `tut bench` の「英語残り」列は同じ検査の結果で、指示やモデルを数十行で比べるときの物差しになる。
 
 ## リポジトリの中身
 

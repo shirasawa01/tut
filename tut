@@ -8,6 +8,7 @@ tut — 動画を入手して、日本語字幕と吹き替えを付けるまで
   字幕      tut subs <NAME>             公式字幕、無ければWhisperで文字起こし
             tut prep <NAME>             1エントリ＝1文に整形
             tut translate <NAME>        日本語化
+            tut check <NAME>            日本語字幕に残った英語を洗い出す
   吹き替え  tut tts <NAME>              VOICEVOXで行ごとに音声化
             tut fit <NAME>              尺に収まらない行を洗い出す
             tut assemble <NAME>         1本の音声トラックに組む
@@ -1470,6 +1471,161 @@ def cmd_translate(args):
         print(f"  区切り記号を {junk} 行から除去しました。")
     if over:
         print(f"  100文字超が {over} 件（{over / max(1, len(lens)) * 100:.0f}%）")
+    report_leftovers(d, out)
+
+
+# ══════════════════════════════════════════════
+#  check — 日本語字幕に残った英語を洗い出す
+# ══════════════════════════════════════════════
+
+# 日本語の中に残った英語の1語。@P や $HIP、high-resolution、geo.hip も1語と数える。
+EN_TOKEN_RE = re.compile(r"[@$]?[A-Za-z][A-Za-z0-9_]*(?:[-'’.][A-Za-z0-9_]+)*")
+ACRONYM_RE = re.compile(r"[A-Z]{2,}s?")
+CAMEL_RE = re.compile(r"[a-z][A-Z]")
+
+
+def _codeish(tok, nxt):
+    """訳しようがない表記か。変数、関数呼び出し、ファイル名、略語、1文字の名前。
+
+    ここに当てはまるものは用語集に無くても数えない。
+    残るのは『ふつうの英単語の形をしたもの』だけになる。
+    """
+    body = tok.lstrip("@$")
+    return bool(tok[0] in "@$" or nxt == "(" or len(body) <= 1
+                or any(c.isdigit() or c in "_." for c in body)
+                or ACRONYM_RE.fullmatch(body)       # VEX, SOP, UVs
+                or CAMEL_RE.search(body))           # primNum, OpenCL
+
+
+def _allowed(tok, allowed):
+    """用語集にある語か。複数形（attributes）は単数形でも照合する。"""
+    w = tok.lower()
+    return (w in allowed
+            or (w.endswith("s") and w[:-1] in allowed)
+            or (w.endswith("es") and w[:-2] in allowed))
+
+
+def find_leftovers(entries, allowed):
+    """日本語字幕に残った英語を、句の単位で拾う。
+
+    空白だけを挟んで並んだ英単語は1つの句にまとめる
+    （default behavior、pieces of geometry）。句の中に1語でも
+    用語集に無いふつうの単語があれば『残っている』と数える。
+
+    判定は形だけ。残すべき語かどうかは人が決める。
+
+    大文字と小文字は区別して数える。「merge すると」（動詞が残った）と
+    「Merge ノード」（名前として残した）は別物なので、混ぜると見分けられない。
+
+    返すのは (統計, {句: 記録})。
+    """
+    allowed = {w.lower() for w in allowed}
+    hits = {}
+    stat = {"lines": len(entries), "hit_lines": 0, "words": 0, "en_words": 0}
+    for e in entries:
+        t = e.text
+        phrases, cur = [], []
+        for m in EN_TOKEN_RE.finditer(t):
+            gap = t[cur[-1].end():m.start()] if cur else None
+            if cur and gap and not gap.strip(" "):
+                cur.append(m)
+            else:
+                if cur:
+                    phrases.append(cur)
+                cur = [m]
+        if cur:
+            phrases.append(cur)
+
+        hit = False
+        for ph in phrases:
+            plain = [m for m in ph
+                     if not _codeish(m.group(0), t[m.end():m.end() + 1])]
+            stat["en_words"] += len(plain)
+            bad = [m for m in plain if not _allowed(m.group(0), allowed)]
+            if not bad:
+                continue
+            hit = True
+            stat["words"] += len(bad)
+            a, b = ph[0].start(), ph[-1].end()
+            rec = hits.get(t[a:b])
+            if rec is None:
+                # 見本は前後だけ切り出す。1行が長いので、全文を載せると
+                # 同じ行が何度も並んで一覧が読めなくなる。
+                lo, hi = max(0, a - 24), min(len(t), b + 24)
+                rec = hits[t[a:b]] = {
+                    "n": 0, "ms": e.start,
+                    "sample": ("…" if lo else "") + t[lo:hi]
+                              + ("…" if hi < len(t) else ""),
+                    # 大文字始まりの語を含む句は、ノード名やUIの文言かもしれない
+                    "cap": any(m.group(0).lstrip("@$")[:1].isupper()
+                               for m in bad)}
+            rec["n"] += 1
+        stat["hit_lines"] += hit
+    return stat, hits
+
+
+def leftover_summary(stat):
+    n = max(1, stat["lines"])
+    return (f"{stat['hit_lines']}/{stat['lines']} 行"
+            f"（{stat['hit_lines'] / n * 100:.0f}%）/ {stat['words']} 語")
+
+
+def report_leftovers(d, entries, top=6):
+    """work/untranslated.txt に書き出し、画面には要約だけ出す。
+
+    用語集に足した語は次から数えなくなるので、一覧は
+    『訳すべきなのに残った語』に近づいていく。
+    """
+    stat, hits = find_leftovers(entries, glossary_terms(d).split())
+    path = d / "work" / "untranslated.txt"
+    if not hits:
+        if path.exists():
+            path.unlink()
+        print("  残った英語: 用語集に無いものはありません")
+        return stat
+
+    rows = sorted(hits.items(), key=lambda kv: (-kv[1]["n"], kv[0].lower()))
+    lower = [(k, r) for k, r in rows if not r["cap"]]
+    upper = [(k, r) for k, r in rows if r["cap"]]
+
+    with path.open("w", encoding="utf-8") as f:
+        f.write("日本語字幕に残っている英語（用語集に無いもの）\n")
+        f.write(f"  {leftover_summary(stat)}"
+                f" / 用語集の語も含めた英単語は {stat['en_words']} 語\n\n")
+        f.write("残したい語なら glossary.txt に足す（次から数えなくなる）。\n")
+        f.write("訳すべき語が並んでいるなら、翻訳の指示かモデルの問題。\n")
+        for title, part in (
+                ("小文字だけ（ふつうの語が訳されずに残った可能性が高い）", lower),
+                ("大文字始まりを含む（ノード名やUIの文言かもしれない）", upper)):
+            if not part:
+                continue
+            f.write(f"\n── {title} {len(part)}種 ──\n\n")
+            for k, r in part:
+                f.write(f"{k}\t{r['n']}回\t{ms_to_tc(r['ms'])}\n")
+                f.write(f"  {r['sample']}\n\n")
+
+    print(f"  残った英語（用語集に無いもの）: {leftover_summary(stat)}")
+    if lower:
+        shown = ", ".join(f"{k} {r['n']}" for k, r in lower[:top])
+        print(f"    小文字だけ {len(lower)}種: {shown}"
+              f"{' …' if len(lower) > top else ''}")
+    if upper:
+        shown = ", ".join(f"{k} {r['n']}" for k, r in upper[:top])
+        print(f"    大文字含む {len(upper)}種: {shown}"
+              f"{' …' if len(upper) > top else ''}")
+    print(f"    → {path}")
+    return stat
+
+
+def cmd_check(args):
+    """翻訳し直さずに、今ある ja.srt を調べる。"""
+    d = course_dir(args.name)
+    src = d / "subs" / "ja.srt"
+    if not src.exists():
+        die(f"{src} がありません。先に `tut translate` を実行してください。")
+    entries = load_srt(src)
+    print(f"検査: {src.name} / {len(entries)} エントリ")
+    report_leftovers(d, entries, top=args.top)
 
 
 # ══════════════════════════════════════════════
@@ -2421,7 +2577,8 @@ def cmd_bench(args):
     # 用語は「原文に出てくるもの」だけを見る。
     # 出てこない語まで数えると、守れていないように見えてしまう。
     src_text = " ".join(e.text for e in slice_).lower()
-    terms = [w for w in glossary_terms(d).split()
+    allowed = glossary_terms(d).split()
+    terms = [w for w in allowed
              if len(w) > 2 and w.lower() in src_text]
 
     slice_sec = (slice_[-1].end - slice_[0].start) / 1000
@@ -2493,6 +2650,8 @@ def cmd_bench(args):
 
         out_text = "\n".join(e.text for e in got).lower()
         kept = sum(1 for w in terms if w.lower() in out_text)
+        left, _ = find_leftovers(got, allowed)
+        left_pct = round(left["hit_lines"] / max(1, left["lines"]) * 100)
         lens = [len(e.text) for e in got]
         u = parse_usage(log)
         cost = estimate_cost(name, u, prices)
@@ -2500,6 +2659,7 @@ def cmd_bench(args):
             "model": name, "n": len(got), "want": len(slice_),
             "chars": sum(lens) // max(1, len(lens)),
             "terms": f"{kept}/{len(terms)}" if terms else "—",
+            "left": left_pct, "left_words": left["words"],
             "sec": elapsed, "wasted": u.get("wasted_pct"),
             "tok_in": u.get("in"), "tok_out": u.get("out"),
             "cached": u.get("cached"), "cost": cost,
@@ -2508,12 +2668,14 @@ def cmd_bench(args):
         w = f" / Wasted {r['wasted']}%" if r["wasted"] is not None else ""
         c = f" / ${cost:.4f}" if cost else ""
         print(f"  {len(got)}/{len(slice_)} 行 / 平均 {r['chars']} 文字"
-              f" / 用語 {r['terms']} / {elapsed:.0f}秒{w}{c}\n")
+              f" / 用語 {r['terms']} / 英語残り {left_pct}%"
+              f"（{left['words']}語）/ {elapsed:.0f}秒{w}{c}\n")
 
-    print("\n" + "=" * 82)
-    print(f"{'MODEL':<24} {'行数':>6} {'文字':>5} {'用語':>6} {'Wasted':>7}"
+    print("\n" + "=" * 90)
+    print(f"{'MODEL':<24} {'行数':>6} {'文字':>5} {'用語':>6} {'英語残り':>5}"
+          f" {'Wasted':>7}"
           f" {'入力tok':>9} {'出力tok':>8} {'秒':>4} {'実費':>9} {'1時間':>8}")
-    print("-" * 82)
+    print("-" * 90)
     for r in results:
         if r.get("error"):
             print(f"{r['model']:<24} {r['error']:>6}")
@@ -2524,20 +2686,31 @@ def cmd_bench(args):
         hourly = (f"${r['cost'] * 3600 / slice_sec:.2f}"
                   if r["cost"] and slice_sec else "-")
         print(f"{r['model']:<24} {ok:>6} {r['chars']:>5} {r['terms']:>6}"
+              f" {str(r['left']) + '%':>9}"
               f" {str(r['wasted'] if r['wasted'] is not None else '-') + '%':>7}"
               f" {r['tok_in'] or '-':>9} {r['tok_out'] or '-':>8}"
               f" {r['sec']:>4.0f} {cost:>9} {hourly:>8}")
-    print("=" * 82)
+    print("=" * 90)
+    print("※ 英語残りは、用語集に無い英単語が残った行の割合。")
     if any(r.get("cost") for r in results):
         print("※ 1時間は抜粋からの概算。本番は履歴が積もるぶん、これより高くなる。")
 
     # 積み上げて後から見返せるようにする
     hist = bench / "history.tsv"
+    head = ("date\tmodel\tstructured\teffort\tlines\tok\tchars"
+            "\tterms\twasted\ttok_in\ttok_out\tsec\tcost"
+            "\tleft_pct\tleft_words")
     new = not hist.exists()
+    if not new:
+        # 列を足す前に作られた履歴は、見出しだけ新しい形に揃える
+        # （古い行は末尾の2列が空のまま残る）
+        old = hist.read_text(encoding="utf-8").split("\n", 1)
+        if old[0] != head:
+            hist.write_text(head + "\n" + (old[1] if len(old) > 1 else ""),
+                            encoding="utf-8")
     with hist.open("a", encoding="utf-8") as f:
         if new:
-            f.write("date\tmodel\tstructured\teffort\tlines\tok\tchars"
-                    "\tterms\twasted\ttok_in\ttok_out\tsec\tcost\n")
+            f.write(head + "\n")
         for r in results:
             if r.get("error"):
                 continue
@@ -2545,7 +2718,7 @@ def cmd_bench(args):
                     f"{args.structured}\t{CFG['reasoning_effort']}\t{r['want']}\t"
                     f"{r['n']}\t{r['chars']}\t{r['terms']}\t{r['wasted']}\t"
                     f"{r['tok_in']}\t{r['tok_out']}\t{r['sec']:.0f}\t"
-                    f"{r['cost'] or ''}\n")
+                    f"{r['cost'] or ''}\t{r['left']}\t{r['left_words']}\n")
 
     ok_models = [r["model"] for r in results if not r.get("error")]
     if not ok_models:
@@ -2713,6 +2886,11 @@ def main():
     p.add_argument("--batch-sizes", help='例: "[40,30,20,10]"')
     p.add_argument("--temperature", help="推論モデルは 1 のみ可")
     p.set_defaults(func=cmd_translate)
+
+    p = sub.add_parser("check", help="日本語字幕に残った英語を洗い出す")
+    p.add_argument("name")
+    p.add_argument("--top", type=int, default=6, help="画面に出す件数（既定6）")
+    p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("tts", help="VOICEVOXで行ごとに音声化")
     p.add_argument("name")
