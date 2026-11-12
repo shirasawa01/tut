@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタ
+.vscode/
+.idea/
+
+# 秘密情報・マシンごとの設定は入れない
+.env
+.tut.json
+.tut-prices.json

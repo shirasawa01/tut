@@ -1,0 +1,86 @@
+# tut
+
+動画を入手して、日本語字幕と吹き替えを付けるまでを一本で扱うスクリプト。
+
+```
+入手      tut get <URL> [-n NAME]     Bilibili / YouTube / その他
+          tut merge <NAME>            分割された動画を1本にまとめる
+字幕      tut subs <NAME>             公式字幕、無ければWhisperで文字起こし
+          tut prep <NAME>             1エントリ＝1文に整形
+          tut translate <NAME>        日本語化
+吹き替え  tut tts <NAME>              VOICEVOXで行ごとに音声化
+          tut fit <NAME>              尺に収まらない行を洗い出す
+          tut assemble <NAME>         1本の音声トラックに組む
+          tut mux <NAME>              動画の音声を差し替える
+まとめて  tut run <NAME>              未完了の段階を順に、判断が要る手前で停止
+確認      tut ls / info <NAME> / voices / config
+```
+
+ほかに `fetch`（get + merge）、`series`（プレイリストを1話ずつ別コースに）、
+`fix`（置換表の当て直し）、`bench`（翻訳モデルの比較）、`init` がある。
+詳細は `tut <コマンド> --help`。
+
+## リポジトリの中身
+
+| ファイル | 役割 |
+| --- | --- |
+| `tut` | 本体。Python標準ライブラリだけで動く単一ファイル |
+| `tut.cmd` | Windows用の起動ラッパー |
+
+## セットアップ（マシンごとに1回）
+
+### Mac
+
+```sh
+git clone https://github.com/shirasawa01/tut ~/src/tut
+echo 'export PATH="$HOME/src/tut:$PATH"' >> ~/.zshrc    # 新しいターミナルから有効
+```
+
+### Windows
+
+```bat
+git clone https://github.com/shirasawa01/tut %USERPROFILE%\src\tut
+```
+
+クローンしたフォルダをユーザー環境変数の `PATH` に追加する。
+`tut.cmd` が `python tut ...` を呼ぶので、`tut ls` のように使える。
+
+### 外部ツール
+
+| 段階 | 必要なもの |
+| --- | --- |
+| 全体 | Python 3.8以上、ffmpeg / ffprobe |
+| get | `pip install -U "yt-dlp[default,curl-cffi]"` |
+| subs | whisper.cpp と ggml モデル（`ggml-large-v3-turbo.bin` など） |
+| translate | Node.js 20以上、[chatgpt-subtitle-translator](https://github.com/Cerlancism/chatgpt-subtitle-translator)（`.env` にAPIキー） |
+| tts | VOICEVOX（起動しておく） |
+
+## 設定はマシンごとに持つ
+
+パスがWindowsとMacで違うので、設定ファイルはリポジトリに入れていない。
+それぞれのマシンで一度だけ設定する。
+
+```sh
+tut config --set base=<動画の保存先>
+tut config --set whisper_bin=<whisper-cli のパス>      # PATHにあれば不要
+tut config --set whisper_model=<ggmlモデルのパス>
+tut config --set translator=<chatgpt-subtitle-translator のフォルダ>
+tut config                                             # 現在の値を確認
+```
+
+優先順位は 環境変数 > `~/.tut.json` > 既定値。
+
+Gitで同期されないもの:
+
+- `~/.tut.json` — 設定
+- `~/.tut_glossary.txt` / `~/.tut_fixes.tsv` — 全コース共通の用語集と置換表
+- `~/.tut-prices.json` — `bench` 用の単価表
+- `<base>/` 以下のコース（動画・字幕・音声）
+
+## 2台で使うときの流れ
+
+```sh
+git pull                 # 作業を始める前に
+# ... tut を編集 ...
+git add -A && git commit -m "変更内容" && git push
+```

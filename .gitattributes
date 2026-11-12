@@ -1,0 +1,5 @@
+# WindowsとMacを行き来しても改行コードが揺れないようにする。
+# tut は shebang 付きなので、CRLF になるとMacで起動できなくなる。
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf

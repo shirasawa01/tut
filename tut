@@ -1,0 +1,2801 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+tut — 動画を入手して、日本語字幕と吹き替えを付けるまでを一本で扱う
+
+  入手      tut get <URL> [-n NAME]     Bilibili / YouTube / その他
+            tut merge <NAME>            分割された動画を1本にまとめる
+  字幕      tut subs <NAME>             公式字幕、無ければWhisperで文字起こし
+            tut prep <NAME>             1エントリ＝1文に整形
+            tut translate <NAME>        日本語化
+  吹き替え  tut tts <NAME>              VOICEVOXで行ごとに音声化
+            tut fit <NAME>              尺に収まらない行を洗い出す
+            tut assemble <NAME>         1本の音声トラックに組む
+            tut mux <NAME>              動画の音声を差し替える
+  まとめて  tut run <NAME>              未完了の段階を順に、判断が要る手前で停止
+  確認      tut ls / info <NAME> / voices / config
+
+フォルダ構成:
+  <BASE>/<NAME>/
+    parts/            分割された元動画
+    <NAME>.mp4        結合済み（チャプター付き）
+    subs/             en.srt → en.prep.srt → ja.srt
+    audio/            lines/NNNN.wav, ja.wav, manifest.json
+    out/              <NAME>.ja-dub.mp4
+    work/             done.txt, titles.tsv, glossary.txt, meta.json
+"""
+
+import argparse
+import array
+import bisect
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+import wave
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+# Windowsのコンソールは日本語環境だと cp932 が既定で、
+# 中国語混じりのタイトルを print した瞬間に落ちる。UTF-8に矯正しておく。
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+IS_WINDOWS = os.name == "nt"
+
+
+# ══════════════════════════════════════════════
+#  設定
+# ══════════════════════════════════════════════
+#
+# 優先順位: 環境変数 > ~/.tut.json > 既定値
+# 確認は `tut config`。
+
+CONFIG_FILE = Path.home() / ".tut.json"
+
+DEFAULTS = {
+    # 保存先
+    "base": str(Path.home() / "Project" / "Tutorials"),
+
+    # ダウンロード
+    "impersonate": "chrome",
+    # Windowsの Chrome 127+ はCookieを外から復号できない。firefox か none を使う。
+    "cookie_browser": "firefox" if IS_WINDOWS else "chrome",
+    "sleep": 3,
+    "passes": 4,
+
+    # 文字起こし（whisper.cpp）
+    "whisper_bin": "",          # 空なら PATH から自動で探す
+    "whisper_model": "",        # ggml-large-v3-turbo.bin などのパス
+    "whisper_lang": "en",
+    # 公式字幕（人が書いたもの）を先に探すか。
+    # 実際に用意されている動画は少なく、Bilibiliならまず無い。
+    # 空振りのたびに待たされるので既定は無効。--official で探せる。
+    "try_official_subs": 0,
+    # whisper.cpp の既定は 4 スレッド。16コアのCPUでも4つしか使わないので、
+    # 0 にして物理コア数を推定して渡す。
+    "whisper_threads": 0,
+    # 音声を分割して並列処理する。モデルを分割数ぶんメモリに持つので、
+    # 1.6GBのモデルなら 2〜4 が現実的。分割の境目で文脈が切れて
+    # わずかに精度が落ちるため、既定は 1（分割しない）。
+    "whisper_processors": 1,
+    # 無音区間を飛ばす。沈黙の多いチュートリアルでは効くが、
+    # 切り出しの精度に依存するので既定は無効。
+    "whisper_vad": 0,
+    # 直前の出力を次の窓の文脈として渡す量。
+    # 既定(-1)のまま全部引き継ぐと、一度おかしな出力が出たときに
+    # それが次の入力になり「1秒1単語」の破綻が延々と伝播する。
+    # かといって 0 にすると文脈が消えて句読点も大文字も打たれなくなり、
+    # 1文が何行にもまたがってしまう（実測: 文末率 4%）。
+    # 64 は直前の1〜2文ぶん。文体は保たれ、破綻は伝播しない。
+    #   実測 -1 → 破綻あり / 0 → 文末率 4% / 64 → 文末率 96%
+    "whisper_max_context": 64,
+
+    # 翻訳（chatgpt-subtitle-translator）
+    "translator": "",           # クローンしたリポジトリのパス
+    "translate_model": "gpt-5.6-terra",
+    "translate_to": "Japanese",
+    # 翻訳ツールの既定は 0 だが、推論モデル（GPT-5.x 等）は 1 しか受け付けず
+    # 400 で弾かれる。空文字にすると指定しない（ツールの既定に任せる）。
+    "temperature": "1",
+    # 推論モデルの思考の深さ。minimal / low / medium / high。
+    # 翻訳では深く考えさせても質が上がりにくく、コストと時間だけ増える。
+    "reasoning_effort": "low",
+    # 履歴に使うトークン予算。翻訳ツールの既定は 2000 と小さく、
+    # 会話が進むほど履歴に食われてバッチが3行まで縮む。
+    # 1行ごとに固定費を払うことになり、コストも時間も跳ね上がる。
+    # 0 にすると上限なし。
+    "translate_context": 24000,
+    # バッチサイズを明示する（JSON配列）。空なら予算から自動決定。
+    # 例: "[40,30,20,10]"
+    "translate_batch_sizes": "",
+
+    # 整形
+    "prep_max_entries": 4,
+    "prep_max_chars": 300,
+    "prep_max_ms": 16000,
+    "prep_max_gap_ms": 2000,
+
+    # 吹き替え（VOICEVOX）
+    "voicevox_url": "http://127.0.0.1:50021",
+    "speaker": 11,              # `tut voices` で一覧。感情スタイルは尺が伸びるので避ける
+    # VOICEVOXの1.0倍は実測で約5.5モーラ/秒（自然な日本語は7.5〜8）。
+    # 数字ほど速く聞こえないので、下限を1.4に置く。
+    "min_speed": 1.4,
+    "max_speed": 2.2,
+    "intonation": 1.2,          # intonationScale。上げると聴いていて疲れにくい
+    "pitch": 0.0,               # pitchScale
+    "volume": 1.0,              # volumeScale
+    "pause_scale": 1.0,         # pauseLengthScale
+    "pre_phoneme": 0.0,         # prePhonemeLength
+    "post_phoneme": 0.05,       # postPhonemeLength
+    "tail_pad": 0.30,           # 発話と発話の間に空ける秒数
+    # 字幕のエントリ境界はWhisperの窓の都合であって、話し言葉の切れ目ではない。
+    # 句点で終わっていない行を次と繋いで1つの発話として合成しないと、
+    # 文の途中に数秒の沈黙が入って聞き取れなくなる。
+    "tts_merge": 1,             # 0 で無効（字幕どおり1行ずつ）
+    # 1発話の上限。実データ（E03/95分）で振ったときの挙動:
+    #   16秒 → 文の途中の沈黙 145件 / 映像とのズレ 中央3.8秒
+    #   45秒 → 30件 / 6.4秒     ← ここが折り合い
+    #   60秒 → 18件 / 最大ズレ30秒（行きすぎ）
+    # 日本語は英語より早く喋り終わるので、長くまとめるほど映像より先行する。
+    "tts_merge_max_ms": 45000,
+    "tts_merge_max_gap_ms": 2500,   # これ以上あいていたら繋がない（間の取り方）
+    "tts_jobs": 4,              # 並列数。8だとエンジンが詰まって落ちる
+    "tts_timeout": 300,         # 長時間まわすと応答が遅くなるので長めに
+    "sample_rate": 24000,
+}
+
+ENV_MAP = {
+    "base": "TUT_BASE",
+    "impersonate": "TUT_IMPERSONATE",
+    "cookie_browser": "TUT_COOKIE_BROWSER",
+    "whisper_bin": "TUT_WHISPER_BIN",
+    "whisper_model": "TUT_WHISPER_MODEL",
+    "translator": "TUT_TRANSLATOR",
+    "translate_model": "TUT_TRANSLATE_MODEL",
+    "voicevox_url": "TUT_VOICEVOX_URL",
+    "speaker": "TUT_SPEAKER",
+}
+
+_INT_KEYS = {"sleep", "passes", "speaker", "sample_rate", "tts_jobs", "tts_timeout",
+             "whisper_threads", "whisper_processors", "whisper_vad",
+             "whisper_max_context", "translate_context", "try_official_subs",
+             "tts_merge", "tts_merge_max_ms", "tts_merge_max_gap_ms",
+             "prep_max_entries", "prep_max_chars", "prep_max_ms", "prep_max_gap_ms"}
+_FLOAT_KEYS = {"min_speed", "max_speed", "intonation", "pitch", "volume",
+               "pause_scale", "pre_phoneme", "post_phoneme", "tail_pad"}
+
+
+def load_config():
+    cfg = dict(DEFAULTS)
+    if CONFIG_FILE.exists():
+        try:
+            cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8")))
+        except Exception as e:
+            print(f"警告: {CONFIG_FILE} を読めませんでした ({e})", file=sys.stderr)
+    for key, env in ENV_MAP.items():
+        if os.environ.get(env):
+            cfg[key] = os.environ[env]
+    for k in _INT_KEYS:
+        try:
+            cfg[k] = int(cfg[k])
+        except (TypeError, ValueError):
+            cfg[k] = DEFAULTS[k]
+    for k in _FLOAT_KEYS:
+        try:
+            cfg[k] = float(cfg[k])
+        except (TypeError, ValueError):
+            cfg[k] = DEFAULTS[k]
+    return cfg
+
+
+CFG = load_config()
+BASE = Path(CFG["base"])
+
+VIDEO_EXTS = (".mp4", ".mkv", ".webm", ".mov")
+# yt-dlpが映像・音声を別々に落としている最中の中間ファイル（06.f30080.mp4 など）。
+# 拡張子は .mp4 なので、弾かないと「完成したパート」と誤認する。
+FRAGMENT_RE = re.compile(r"\.f\d+$")
+
+# 既定の用語集。コース作成時に work/glossary.txt へ複製され、
+# 文字起こしのプロンプトと翻訳の指示の両方で使われる。
+DEFAULT_GLOSSARY = """\
+# 認識・翻訳させたい固有名詞を並べる（# 始まりは無視）
+# 上段: そのまま英語で通したい語
+Houdini SOP DOP VOP LOP HDA VEX VDB OpenCL Vellum pyro wrangle pscale
+Attribute Wrangle Copy to Points Vellum Solver
+atof atoi itoa sprintf chramp chs chi chf chv
+
+# 下段: 訳し分けの指示（そのまま翻訳の指示文に渡る）
+@ point は「ポイント」、vertex は「バーテックス」と訳し分ける（どちらも「点」「頂点」と訳さない）
+@ UI上の文言（Tool Options, Create at Object Level 等）は英語のまま
+@ ノード名や関数名は、ふつうの英単語（append, insert, scatter, merge, sort 等）でも英語のまま残す。動詞として使われている場合だけ訳す
+"""
+
+
+# ══════════════════════════════════════════════
+#  小道具
+# ══════════════════════════════════════════════
+
+def die(msg):
+    print(f"error: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def need(cmd, hint=""):
+    if shutil.which(cmd) is None:
+        die(f"{cmd} が見つかりません。{hint}")
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, check=True, **kw)
+
+
+def _ascii_alnum(ch):
+    """ASCII の英数字か。日本語を単語境界の対象から外すために使う。"""
+    return bool(ch) and ch.isascii() and ch.isalnum()
+
+
+def sanitize(name):
+    name = re.sub(r"[/\\:*?\"<>|]", "_", str(name)).strip()
+    return re.sub(r"\s+", "_", name) or "untitled"
+
+
+def hms(seconds):
+    if seconds is None:
+        return "--:--:--"
+    s = int(seconds)
+    return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
+
+
+def ms_to_tc(ms):
+    ms = max(0, int(ms))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def duration_of(path):
+    """秒。取れなければ None。"""
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "default=nw=1:nk=1", str(path)],
+            capture_output=True, text=True, check=True).stdout.strip()
+        return float(out)
+    except Exception:
+        return None
+
+
+def cookie_args():
+    cb = str(CFG["cookie_browser"]).lower()
+    return [] if cb in ("none", "no", "off", "") else ["--cookies-from-browser", cb]
+
+
+# ══════════════════════════════════════════════
+#  コースと進行状況
+# ══════════════════════════════════════════════
+
+SUBDIRS = ("parts", "subs", "audio", "out", "work")
+
+
+def course_dir(name):
+    """コース名。`シリーズ名/話数` のように区切ると階層になる。
+
+    例: -n "VEXforAlgorismicDesign/E03"
+        → <BASE>/VEXforAlgorismicDesign/E03/
+    """
+    segs = [sanitize(s) for s in re.split(r"[/\\]", str(name)) if s.strip()]
+    if not segs:
+        die("コース名が空です。")
+    return BASE.joinpath(*segs)
+
+
+def rel_name(d):
+    """BASE からの相対パス。ネストしたコースの呼び名になる。"""
+    try:
+        return str(d.relative_to(BASE)).replace(os.sep, "/")
+    except ValueError:
+        return d.name
+
+
+def iter_courses():
+    """BASE以下を掘って、コースらしいフォルダを集める。"""
+    if not BASE.is_dir():
+        return []
+    found = set()
+    for marker in ("work", "parts"):
+        for p in BASE.rglob(marker):
+            if p.is_dir() and p.parent != BASE.parent:
+                found.add(p.parent)
+    return sorted(found, key=lambda p: rel_name(p))
+
+
+def ensure_skeleton(name):
+    d = course_dir(name)
+    for s in SUBDIRS:
+        (d / s).mkdir(parents=True, exist_ok=True)
+    (d / "audio" / "lines").mkdir(parents=True, exist_ok=True)
+    g = d / "work" / "glossary.txt"
+    if not g.exists():
+        src = CONFIG_FILE.parent / ".tut_glossary.txt"
+        g.write_text(src.read_text(encoding="utf-8") if src.exists()
+                     else DEFAULT_GLOSSARY, encoding="utf-8")
+    fx = d / "work" / "fixes.tsv"
+    if not fx.exists():
+        src = CONFIG_FILE.parent / ".tut_fixes.tsv"
+        fx.write_text(src.read_text(encoding="utf-8") if src.exists()
+                      else DEFAULT_FIXES, encoding="utf-8")
+    return d
+
+
+def meta_path(d):
+    return d / "work" / "meta.json"
+
+
+def load_meta(d):
+    p = meta_path(d)
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {}
+
+
+def save_meta(d, **kv):
+    m = load_meta(d)
+    m.update(kv)
+    meta_path(d).parent.mkdir(parents=True, exist_ok=True)
+    meta_path(d).write_text(json.dumps(m, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
+
+
+def parts_of(d):
+    """parts/ の中の『完成した』動画をファイル名順に。
+
+    01.mp4 は採用、06.f30080.mp4（映像だけの中間ファイル）や
+    06.f30080.mp4.part（途中）は除外する。
+    """
+    folder = d / "parts"
+    if not folder.is_dir():
+        return []
+    found = []
+    for p in folder.iterdir():
+        if (p.is_file() and p.suffix.lower() in VIDEO_EXTS
+                and not FRAGMENT_RE.search(p.stem)):
+            found.append(p)
+    return sorted(found)
+
+
+def index_of(path):
+    m = re.match(r"^(\d+)", path.stem)
+    return int(m.group(1)) if m else None
+
+
+def completed_indices(d):
+    return {i for i in (index_of(p) for p in parts_of(d)) if i is not None}
+
+
+def merged_path(d):
+    return d / f"{d.name}.mp4"
+
+
+def video_path(d):
+    """扱う対象の動画。結合済みがあればそれ、無ければ単独パート。"""
+    m = merged_path(d)
+    if m.exists():
+        return m
+    parts = parts_of(d)
+    return parts[0] if len(parts) == 1 else None
+
+
+def out_path(d):
+    return d / "out" / f"{d.name}.ja-dub.mp4"
+
+
+def layer_paths(d, name):
+    """このファイルを、効かせたい順（全体 → シリーズ → コース）に並べる。
+
+      全体     ~/.tut_glossary.txt      ~/.tut_fixes.tsv
+      シリーズ  <BASE>/<シリーズ名>/glossary.txt   fixes.tsv
+      コース    <コース>/work/glossary.txt         fixes.tsv
+    """
+    paths = [CONFIG_FILE.parent / f".tut_{name}"]
+    try:
+        parts = d.relative_to(BASE).parts
+    except ValueError:
+        parts = ()
+    cur = BASE
+    for part in parts[:-1]:     # 最後はコース自身。そこは work/ を見る
+        cur = cur / part
+        paths.append(cur / name)
+    paths.append(d / "work" / name)
+    return paths
+
+
+def read_layers(d, name):
+    """見つかった層をすべて読んで繋げる。無い層は飛ばす。
+
+    複製ではなく参照にしてあるのが肝。シリーズの層に1行足せば、
+    既に作ったコースにも、これから作るコースにも同時に効く。
+    既存の work/ 以下のファイルは一番下の層としてそのまま生きる。
+    """
+    out = []
+    for p in layer_paths(d, name):
+        try:
+            if p.exists():
+                out.append(p.read_text(encoding="utf-8", errors="replace"))
+        except OSError:
+            pass
+    return "\n".join(out)
+
+
+def glossary(d):
+    return read_layers(d, "glossary.txt")
+
+
+def glossary_terms(d):
+    """用語だけを空白区切りで。Whisperのプロンプト用。
+
+    層を重ねると同じ語が何度も出る。プロンプトは枠が限られているので、
+    初出の順を保ったまま重複を落とす。
+    """
+    seen, words = set(), []
+    for line in glossary(d).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or line.startswith("@"):
+            continue
+        for w in line.split():
+            if w.lower() not in seen:
+                seen.add(w.lower())
+                words.append(w)
+    return " ".join(words)
+
+
+def glossary_rules(d):
+    """@ で始まる訳し分けの指示。翻訳の system instruction 用。
+
+    毎リクエスト送られるので、層の重複はここでも落とす。
+    """
+    seen, rules = set(), []
+    for l in glossary(d).splitlines():
+        l = l.strip()
+        if not l.startswith("@"):
+            continue
+        r = l[1:].strip()
+        if r and r not in seen:
+            seen.add(r)
+            rules.append(r)
+    return rules
+
+
+# ── 各段階が終わっているかどうかは、ファイルの有無だけで判断する ──
+
+def stage_state(d):
+    subs = d / "subs"
+    got = completed_indices(d)
+    meta = load_meta(d)
+    items_spec = meta.get("items")
+    # --items で絞ったコースは、その範囲が揃えば「取得済み」。
+    # 全パート数(meta["parts"])は元動画全体の数なので、それを基準にすると
+    # いつまで経っても完了しない。
+    expected = len(parse_items_spec(items_spec)) if items_spec else meta.get("parts")
+    # 自分で用意した動画を置いただけの場合も、入手済みとして扱う
+    has_video = merged_path(d).exists()
+    st = {
+        "get": (bool(got) and (expected is None or len(got) >= expected))
+               or (has_video and not got),
+        "merge": has_video or len(parts_of(d)) == 1,
+        "subs": (subs / "en.srt").exists(),
+        "prep": (subs / "en.prep.srt").exists(),
+        "translate": (subs / "ja.srt").exists(),
+        "tts": False,
+        "assemble": (d / "audio" / "ja.wav").exists(),
+        "mux": out_path(d).exists(),
+    }
+    man = d / "audio" / "manifest.json"
+    if man.exists() and st["translate"]:
+        try:
+            rows = json.loads(man.read_text(encoding="utf-8"))
+            st["tts"] = len(rows) == len(load_srt(subs / "ja.srt"))
+        except Exception:
+            pass
+    return st
+
+
+# ══════════════════════════════════════════════
+#  SRT
+# ══════════════════════════════════════════════
+
+TC_RE = re.compile(
+    r"(\d+):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d+):(\d{2}):(\d{2})[,.](\d{1,3})")
+TAG_RE = re.compile(r"</?[cvbi][^>]*>|<\d{2}:\d{2}:\d{2}[.,]\d{3}>")
+
+
+class Entry:
+    __slots__ = ("start", "end", "text")
+
+    def __init__(self, start, end, text):
+        self.start = start          # ms
+        self.end = end              # ms
+        self.text = text
+
+    @property
+    def dur(self):
+        return self.end - self.start
+
+
+def _tc_ms(h, m, s, ms):
+    ms = ms.ljust(3, "0")
+    return ((int(h) * 60 + int(m)) * 60 + int(s)) * 1000 + int(ms)
+
+
+def load_srt(path):
+    """SRTもVTTも読む。VTTのタグとキュー設定は落とす。"""
+    text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    entries = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = [l for l in block.split("\n") if l.strip()]
+        if not lines:
+            continue
+        tc_i = next((i for i, l in enumerate(lines) if TC_RE.search(l)), None)
+        if tc_i is None:
+            continue
+        g = TC_RE.search(lines[tc_i]).groups()
+        start, end = _tc_ms(*g[:4]), _tc_ms(*g[4:])
+        body = " ".join(lines[tc_i + 1:]).strip()
+        body = TAG_RE.sub("", body)
+        body = re.sub(r"\s+", " ", body).strip()
+        if body:
+            entries.append(Entry(start, end, body))
+    entries.sort(key=lambda e: e.start)
+    return entries
+
+
+def save_srt(path, entries):
+    out = []
+    for i, e in enumerate(entries, 1):
+        out.append(f"{i}\n{ms_to_tc(e.start)} --> {ms_to_tc(e.end)}\n{e.text}\n")
+    Path(path).write_text("\n".join(out), encoding="utf-8")
+
+
+SENT_END_RE = re.compile(r"[.!?。！？][\"'’”\)\]]*$")
+# 文の切れ目。ここで切るのが最良で、吹き替えでも字幕でも都合がいい。
+SPLIT_STRONG = re.compile(r"(?<=[.!?。！？])[\"'’”\)\]]*\s+")
+# 読点。字幕は読みやすくなるが、吹き替えでは文の途中で切れる。最後の手段。
+SPLIT_WEAK = re.compile(r"(?<=[,、])\s*")
+
+
+def ends_sentence(t):
+    return bool(SENT_END_RE.search(t.strip()))
+
+
+def _chunk(pieces, max_chars, total_chars, total_ms, max_ms):
+    """断片を、文字数と再生時間の両方の上限を超えない範囲でまとめ直す。
+
+    文字数だけ見ていると、300文字以内でも30秒あるエントリが
+    1つに戻ってしまう。時間も按分して見る必要がある。
+    """
+    out, buf = [], ""
+    for p in pieces:
+        cand = buf + p
+        too_long = len(cand) > max_chars
+        too_slow = (total_chars and
+                    total_ms * len(cand) / total_chars > max_ms)
+        if buf and (too_long or too_slow):
+            out.append(buf)
+            buf = p
+        else:
+            buf = cand
+    if buf:
+        out.append(buf)
+    return out
+
+
+def split_entry(e, max_chars, max_ms):
+    """長すぎるエントリを、文の切れ目で分ける。
+
+    Whisperが句読点を打てるようになると、1エントリに複数の文が
+    30秒ぶん入ってくることがある。字幕としては画面を覆いすぎるし、
+    吹き替えでも1発話が長いと映像より先行してしまう。
+
+    時刻は文字数で按分する。連続した発話の中では、話している時間は
+    おおむね文字数に比例するので、実用上の誤差に収まる。
+    """
+    if len(e.text) <= max_chars and e.dur <= max_ms:
+        return [e]
+
+    total = len(e.text)
+    parts = [p for p in SPLIT_STRONG.split(e.text) if p.strip()]
+    if len(parts) > 1:
+        parts = _chunk(parts, max_chars, total, e.dur, max_ms)
+    # 1文が長すぎるときだけ読点で切る（吹き替えでは文の途中になるので最後の手段）
+    if len(parts) <= 1:
+        weak = [p for p in SPLIT_WEAK.split(e.text) if p.strip()]
+        if len(weak) > 1:
+            parts = _chunk(weak, max_chars, total, e.dur, max_ms)
+    if len(parts) <= 1:
+        return [e]
+
+    span = sum(len(p) for p in parts)
+    out, cursor = [], e.start
+    for i, p in enumerate(parts):
+        if i == len(parts) - 1:
+            end = e.end
+        else:
+            end = cursor + max(1, int(e.dur * len(p) / span))
+        out.append(Entry(cursor, min(end, e.end), p.strip()))
+        cursor = out[-1].end
+    return out
+
+
+def prep_entries(entries, max_entries, max_chars, max_ms, max_gap, split=True):
+    """Whisperの出力は1文が複数エントリにまたがる。1エントリ＝1文にまとめる。
+
+    逆に、句読点がうまく打てているときは1エントリに複数の文が入るので、
+    長すぎるものは文の切れ目で分ける。
+
+    タイムコードは計算し直さず、先頭の開始と末尾の終了をそのまま使う
+    （分割したときだけ文字数で按分する）。
+    """
+    out, buf = [], []
+
+    def flush():
+        if buf:
+            merged = Entry(buf[0].start, buf[-1].end,
+                           " ".join(x.text for x in buf))
+            out.extend(split_entry(merged, max_chars, max_ms) if split
+                       else [merged])
+
+    for e in entries:
+        if buf:
+            brk = (ends_sentence(buf[-1].text)
+                   or e.start - buf[-1].end >= max_gap
+                   or len(buf) >= max_entries
+                   or sum(len(x.text) for x in buf) + len(e.text) > max_chars
+                   or e.end - buf[0].start > max_ms)
+            if brk:
+                flush()
+                buf = []
+        buf.append(e)
+    flush()
+    return out
+
+
+def verify_prep(src, dst):
+    """整形で本文が欠けていないか、時刻が単調か、区間を被覆しているか。"""
+    problems = []
+    a = re.sub(r"\s+", "", "".join(e.text for e in src))
+    b = re.sub(r"\s+", "", "".join(e.text for e in dst))
+    if a != b:
+        problems.append(f"本文が一致しません（元 {len(a)} 文字 / 後 {len(b)} 文字）")
+    for i in range(1, len(dst)):
+        if dst[i].start < dst[i - 1].end:
+            problems.append(f"時刻が重なっています（エントリ {i + 1}）")
+            break
+    for i, e in enumerate(dst):
+        if e.end < e.start:
+            problems.append(f"開始と終了が逆転しています（エントリ {i + 1}）")
+            break
+    if src and dst:
+        if dst[0].start != src[0].start or dst[-1].end != src[-1].end:
+            problems.append("全体の開始・終了が元と違います")
+    return problems
+
+
+# ══════════════════════════════════════════════
+#  get — ダウンロード
+# ══════════════════════════════════════════════
+
+def yt_base():
+    return ["yt-dlp", "--impersonate", CFG["impersonate"]] + cookie_args()
+
+
+def guess_name(url):
+    for fmt in ("%(playlist_title)s", "%(title)s"):
+        try:
+            out = subprocess.run(
+                yt_base() + ["--flat-playlist", "--playlist-items", "1",
+                             "--print", fmt, url],
+                capture_output=True, text=True, check=True, timeout=180
+            ).stdout.strip().splitlines()
+            if out and out[0] and out[0] != "NA":
+                return sanitize(out[0])[:60]
+        except Exception:
+            continue
+    return None
+
+
+def expected_count(url):
+    try:
+        out = subprocess.run(
+            yt_base() + ["--flat-playlist", "--playlist-items", "1",
+                         "--print", "%(playlist_count)s", url],
+            capture_output=True, text=True, check=True, timeout=180
+        ).stdout.strip().splitlines()
+        for line in out:
+            if line.strip().isdigit():
+                return int(line.strip())
+    except Exception:
+        pass
+
+    # ここまでで取れないサイトがある（Bilibiliのanthologyなど、
+    # 遅延ページネーションでplaylist_countが1件要求だとNAのまま返る）。
+    # 遅いが確実な経路として、全件を軽量列挙してインデックスの最大値を数える。
+    # ダウンロードはしない（--flat-playlistなのでメタデータのみ）。
+    try:
+        out = subprocess.run(
+            yt_base() + ["--flat-playlist", "--print", "%(playlist_index)s", url],
+            capture_output=True, text=True, check=True, timeout=300
+        ).stdout.strip().splitlines()
+        idx = [int(l.strip()) for l in out if l.strip().isdigit()]
+        if idx:
+            return max(idx)
+    except Exception:
+        pass
+    return None
+
+
+def parse_items_spec(spec):
+    """'136-167' や '1,3,5-7' のような指定を昇順のインデックス集合にする。"""
+    items = set()
+    for chunk in spec.split(","):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        if "-" in chunk:
+            a, b = chunk.split("-", 1)
+            a, b = int(a), int(b)
+            if b < a:
+                a, b = b, a
+            items.update(range(a, b + 1))
+        else:
+            items.add(int(chunk))
+    return items
+
+
+def cmd_get(args):
+    need("yt-dlp", "pip install -U \"yt-dlp[default,curl-cffi]\"")
+
+    name = args.name or guess_name(args.url)
+    if not name:
+        die("コース名を判定できませんでした。-n で指定してください。")
+
+    d = ensure_skeleton(name)
+    print(f"→ {d}")
+    print(f"  impersonate: {CFG['impersonate']} / cookies: {CFG['cookie_browser']}")
+
+    # 総パート数。412などで取得に失敗すると None が返る。
+    # ここで黙って 1 にすると、31本あっても「1本中31本で欠けなし」と
+    # 誤判定してしまうので、手元の実数と過去の記録から拾い直す。
+    fetched = expected_count(args.url)
+    known = load_meta(d).get("parts")
+    on_disk = len(completed_indices(d))
+    total = fetched
+    if total is None or total < max(on_disk, known or 0):
+        total = known if (known and known >= on_disk) else (on_disk or 1)
+        if fetched is None:
+            print(f"  総パート数を取得できませんでした（{total} として続行）")
+        else:
+            print(f"  取得した総数 {fetched} は手元の {on_disk} より少ないので"
+                  f" {total} として続行します")
+    save_meta(d, url=args.url, parts=total)
+    print(f"  全 {total} パート")
+
+    # --items 指定時は、その範囲だけを対象にする。
+    # meta.jsonにも覚えさせておく。`tut run`が後で`get`をやり直すとき、
+    # ここを見ないと全パート取りに行ってしまう。
+    items_spec = getattr(args, "items", None)
+    if items_spec:
+        wanted = parse_items_spec(items_spec)
+        if total:
+            over = sorted(i for i in wanted if i > total)
+            if over:
+                die(f"総パート数 {total} を超えています: {over}")
+        print(f"  対象を絞り込み: {len(wanted)} パート（{items_spec}）")
+        save_meta(d, items=items_spec)
+    else:
+        wanted = set(range(1, total + 1))
+
+    sleep = args.sleep if args.sleep is not None else CFG["sleep"]
+    passes = args.passes if args.passes is not None else CFG["passes"]
+    # --items 無指定時は従来どおり初回だけ無制限で叩く。
+    # --items 指定時は初回から範囲を絞る（でないと全パート降ってくる）。
+    missing = sorted(wanted - completed_indices(d)) if items_spec else None
+    before = len(completed_indices(d) & wanted)
+
+    if items_spec and not missing:
+        print(f"\n完了: {len(wanted)}/{len(wanted)} パート、欠けなし（既に取得済み）")
+        return rel_name(d)
+
+    for attempt in range(1, passes + 1):
+        if attempt > 1:
+            sleep = min(sleep + 5, 30)
+            wait = 30 * (attempt - 1)
+            print(f"\n── 再挑戦 {attempt}/{passes}"
+                  f"（残り {len(missing)} パート / {wait}秒待機）──")
+            time.sleep(wait)
+
+        cmd = yt_base() + [
+            # 中断・再開まわり。回線が落ちても同じコマンドで続きから。
+            # retriesを有限にしてあるのは、CDNのURLが期限切れになったとき
+            # 無限リトライで永久に回り続けるのを避けるため。
+            "--continue", "--no-overwrites",
+            "--retries", "10", "--fragment-retries", "10",
+            "--retry-sleep", "5", "--socket-timeout", "30",
+            "--download-archive", str(d / "work" / "done.txt"),
+            "--sleep-interval", str(sleep),
+            # 単独動画では playlist_index が空になり NA.mkv になってしまう。
+            # |1 を付けて、その場合は 1 と扱う。
+            "-o", str(d / "parts" / "%(playlist_index|1)02d.%(ext)s"),
+            "--print-to-file", "%(playlist_index|1)02d\t%(title)s",
+            str(d / "work" / "titles.tsv"),
+        ]
+        if args.format:
+            cmd += ["-f", args.format]
+        if missing:
+            cmd += ["--playlist-items", ",".join(str(i) for i in missing)]
+        cmd.append(args.url)
+
+        try:
+            run(cmd)
+        except subprocess.CalledProcessError:
+            pass    # 欠けは下で数える
+
+        after = len(completed_indices(d) & wanted)
+        missing = sorted(wanted - completed_indices(d))
+        if not missing:
+            break
+        # 1周まわって1本も増えないなら、待っても同じ。粘らず終わる。
+        if after == before:
+            print(f"\n新しく取れたパートがありません。ここで止めます。")
+            print("  時間を置いてから、同じコマンドをもう一度実行してください。")
+            break
+        before = after
+        print(f"\n未完了: {len(missing)} パート → {missing}")
+
+    got = completed_indices(d) & wanted
+    missing = sorted(wanted - got)
+    if missing:
+        print(f"\n{len(got)}/{len(wanted)} パート取得。まだ欠けています: {missing}")
+        print("時間を置いてから、同じコマンドをもう一度実行してください。")
+    else:
+        print(f"\n完了: {len(got)}/{len(wanted)} パート、欠けなし")
+    return rel_name(d)
+
+
+# ══════════════════════════════════════════════
+#  merge — 結合
+# ══════════════════════════════════════════════
+
+def load_titles(d):
+    f = d / "work" / "titles.tsv"
+    titles = {}
+    if f.exists():
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "\t" in line:
+                idx, t = line.split("\t", 1)
+                if idx.strip():
+                    titles[idx.strip()] = t.strip()
+    return titles
+
+
+CHAPTER_STRIP = re.compile(r"^.*?\sp\d+\s+", re.UNICODE)
+
+
+def chapter_title(path, titles, i):
+    raw = titles.get(path.stem.split("_")[0]) or titles.get(f"{i:02d}") or path.stem
+    return CHAPTER_STRIP.sub("", raw).strip() or raw or f"Part {i}"
+
+
+def esc_meta(s):
+    return re.sub(r"([=;#\\\n])", r"\\\1", s)
+
+
+def cmd_merge(args):
+    need("ffmpeg")
+    need("ffprobe")
+    d = course_dir(args.name)
+    if not d.is_dir():
+        die(f"{d} がありません。")
+    ensure_skeleton(args.name)
+
+    parts = [p for p in parts_of(d) if p.name != merged_path(d).name]
+    if not parts:
+        die(f"{d / 'parts'} に動画がありません。")
+
+    if len(parts) == 1:
+        print("パートが1つなので結合は不要です。")
+        return
+
+    # 連番に穴がないか。欠けたまま結合すると、静かに中身が飛ぶのが一番怖い。
+    idx = sorted(i for i in (index_of(p) for p in parts) if i is not None)
+    if idx:
+        gaps = sorted(set(range(idx[0], idx[-1] + 1)) - set(idx))
+        if gaps:
+            msg = (f"パートが欠けています: {gaps}\n"
+                   f"  `tut get <URL> -n {d.name}` で拾い直してください。\n"
+                   f"  欠けたまま結合するなら --allow-gaps。")
+            if not getattr(args, "allow_gaps", False):
+                die(msg)
+            print(f"警告: {msg}")
+
+    out = merged_path(d)
+    if out.exists() and not getattr(args, "force", False):
+        die(f"{out.name} は既にあります。作り直すなら --force。")
+
+    titles = load_titles(d)
+    print(f"{len(parts)} パートを結合します")
+
+    concat = d / "work" / "concat.txt"
+    with concat.open("w", encoding="utf-8") as f:
+        for p in parts:
+            # ffmpegのconcatはバックスラッシュをエスケープ記号として解釈するので、
+            # WindowsのパスもUnix風のスラッシュに直して渡す。
+            safe = str(p.resolve()).replace("\\", "/").replace("'", r"'\''")
+            f.write(f"file '{safe}'\n")
+
+    # 32本を1本にすると頭出しが死ぬので、境目にチャプターを打つ。
+    meta = d / "work" / "chapters.txt"
+    lines, cursor, missing = [";FFMETADATA1"], 0, 0
+    for i, p in enumerate(parts, 1):
+        dur = duration_of(p)
+        if dur is None:
+            missing += 1
+            continue
+        end = cursor + int(dur * 1000)
+        lines += ["[CHAPTER]", "TIMEBASE=1/1000", f"START={cursor}",
+                  f"END={end}", f"title={esc_meta(chapter_title(p, titles, i))}"]
+        cursor = end
+    meta.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if missing:
+        print(f"  警告: {missing} 本の長さを読めず、チャプターから除外しました")
+    print(f"  合計 {hms(cursor / 1000)}")
+
+    base = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stats",
+            "-f", "concat", "-safe", "0", "-i", str(concat),
+            "-i", str(meta), "-map_metadata", "1", "-map", "0"]
+
+    def probe_ok(path, want_sec, tol=2.0):
+        g = duration_of(path)
+        return g, (g is not None and abs(g - want_sec) < tol)
+
+    want = cursor / 1000
+    print("  無劣化で結合中...")
+    broken = False
+    try:
+        run(base + ["-c", "copy", "-movflags", "+faststart", str(out)])
+        got, ok = probe_ok(out, want)
+        broken = not ok
+    except subprocess.CalledProcessError:
+        got, broken = None, True
+
+    if broken:
+        # ffmpegはconcat中の1本が壊れていても、そこまでの出力を書いて
+        # 正常終了(rc=0)することがある。尺のズレで検知するしかない。
+        if getattr(args, "no_reencode", False):
+            if out.exists():
+                out.unlink()
+            die("無劣化結合に失敗しました（--no-reencode 指定のため中止）。\n"
+                "  parts/ のどれかが壊れている可能性があります。")
+        reason = f"尺が合いません（{hms(got)} / {hms(want)}）" if got else "結合コマンドが失敗しました"
+        print(f"  {reason}。再エンコードに切り替えます（時間がかかります）...")
+        run(base + ["-c:v", "libx264", "-crf", "18", "-preset", "medium",
+                    "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", str(out)])
+        got, ok = probe_ok(out, want)
+        if not ok:
+            if out.exists():
+                out.unlink()
+            die(f"再エンコードしても尺が合いません"
+                f"（{hms(got) if got else '不明'} / {hms(want)}）。\n"
+                f"  parts/ のどれかが壊れています。"
+                f"各ファイルを `ffmpeg -v error -i <ファイル> -f null -` で調べてください。")
+
+    print(f"  検証: {hms(got)} / {hms(want)} … ok")
+    print(f"\n完成: {out}  ({out.stat().st_size / 1024**3:.2f} GB)")
+
+
+# ══════════════════════════════════════════════
+#  subs — 公式字幕、無ければ文字起こし
+# ══════════════════════════════════════════════
+
+WHISPER_CANDIDATES = ("whisper-cli", "whisper-cpp", "whisper", "main")
+
+
+def find_whisper():
+    if CFG["whisper_bin"]:
+        return CFG["whisper_bin"]
+    for c in WHISPER_CANDIDATES:
+        if shutil.which(c):
+            return c
+    return None
+
+
+def fetch_official_subs(d, url, lang, timeout=90):
+    """公式字幕があれば取る。自動生成字幕は句読点が無く品質が落ちるので取らない。
+
+    サイトが不調（Bilibiliの412など）だとyt-dlpがリトライで固まるので、
+    必ず時間で打ち切る。字幕が無くても文字起こしに進めればいい。
+    """
+    tmp = d / "work" / "subs_dl"
+    tmp.mkdir(parents=True, exist_ok=True)
+    for f in tmp.glob("*"):
+        f.unlink()
+    try:
+        run(yt_base() + ["--skip-download", "--write-subs",
+                         "--sub-langs", f"{lang}.*,{lang}",
+                         "--sub-format", "vtt/srt/best",
+                         "--retries", "1", "--socket-timeout", "15",
+                         "-o", str(tmp / "sub.%(ext)s"), url],
+            capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        print("  （時間切れ。文字起こしに進みます）")
+        return None
+    except subprocess.CalledProcessError:
+        return None
+    for ext in ("*.srt", "*.vtt"):
+        for f in sorted(tmp.glob(ext)):
+            if load_srt(f):
+                return f
+    return None
+
+
+def transcribe(d, video, lang):
+    """whisper.cpp で文字起こし。用語集をプロンプトに渡して固有名詞を寄せる。"""
+    binary = find_whisper()
+    if not binary:
+        die("whisper.cpp が見つかりません。\n"
+            "  Mac:     brew install whisper-cpp\n"
+            "  Windows: https://github.com/ggml-org/whisper.cpp のリリースから入手\n"
+            "  入れたら `tut config --set whisper_bin=<パス>`")
+    model = CFG["whisper_model"]
+    if not model or not Path(model).exists():
+        die("モデルが指定されていません。\n"
+            "  ggml-large-v3-turbo.bin を入手して\n"
+            "  `tut config --set whisper_model=<パス>` を実行してください。")
+
+    wav = d / "work" / "audio16k.wav"
+    if not wav.exists():
+        print("  音声を抽出中（16kHz mono）...")
+        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stats",
+             "-i", str(video), "-vn", "-ar", "16000", "-ac", "1",
+             "-c:a", "pcm_s16le", str(wav)])
+
+    prefix = d / "work" / "whisper_out"
+    cmd = [binary, "-m", str(model), "-f", str(wav),
+           "-l", lang, "-osrt", "-of", str(prefix)]
+
+    # whisper.cppの既定は4スレッド。16コアあっても4つしか回らないので、
+    # 物理コア数を推定して渡す（論理数の半分。SMTでは伸びにくいため）。
+    threads = CFG["whisper_threads"]
+    if threads <= 0:
+        logical = os.cpu_count() or 4
+        threads = max(1, logical // 2)
+    cmd += ["-t", str(threads)]
+
+    procs = max(1, CFG["whisper_processors"])
+    if procs > 1:
+        cmd += ["-p", str(procs)]
+
+    if CFG["whisper_vad"]:
+        cmd += ["--vad"]
+
+    # 文脈の引き継ぎ。0 なら窓ごとに独立（破綻が伝播しない）。
+    mc = CFG["whisper_max_context"]
+    if mc >= 0:
+        cmd += ["-mc", str(mc)]
+
+    terms = glossary_terms(d)
+    if terms:
+        # 単語を裸で並べると、それ自体が『短い断片の羅列』という文体の
+        # 見本になり、出力まで断片的になることがある。毎回の窓に
+        # 付け直すので、自然な一文に埋め込んでおく。
+        words = terms.split()
+        prompt = (f"The following is a Houdini tutorial discussing "
+                  f"{', '.join(words[:24])}. "
+                  f"Technical terms are written exactly as shown.")
+        cmd += ["--prompt", prompt[:900]]
+        # -mc 0 で文脈を切ると、初期プロンプトも最初の窓にしか効かなくなる。
+        # （用語が冒頭だけ VEX で、途中から vex に崩れる）
+        # これを付けると毎回の窓にプロンプトを付け直すので、
+        # 破綻の伝播を防ぎつつ用語集を全編に効かせられる。
+        cmd += ["--carry-initial-prompt"]
+        print(f"  用語集を適用: {', '.join(words[:8])}...")
+
+    note = f"{threads} スレッド"
+    if procs > 1:
+        note += f" / {procs} 分割並列"
+    if CFG["whisper_vad"]:
+        note += " / VAD有効"
+    note += " / 文脈なし" if mc == 0 else ""
+    print(f"  文字起こし中（{note}）...")
+    run(cmd)
+
+    got = Path(str(prefix) + ".srt")
+    if not got.exists():
+        die(f"文字起こしの出力が見つかりません: {got}")
+    return got
+
+
+def detect_degenerate(entries):
+    """Whisperが崩れていないか調べる。
+
+    崩れると「1秒ごとに1単語」のような出力になり、そのまま翻訳すると
+    金も時間も無駄になる。短すぎるエントリの割合と、最初に崩れた位置を返す。
+    """
+    if not entries:
+        return None
+    bad = [e for e in entries
+           if len(e.text.split()) <= 3 and e.dur <= 1500]
+    ratio = len(bad) / len(entries)
+    first = None
+    run_len = 0
+    for e in entries:
+        if len(e.text.split()) <= 3 and e.dur <= 1500:
+            run_len += 1
+            if run_len >= 10 and first is None:
+                first = e.start
+        else:
+            run_len = 0
+    return {"ratio": ratio, "count": len(bad), "first_ms": first}
+
+
+# 「エー・トゥ・エフ」が A2F になる類。to が 2 に化けるので、
+# 英字+数字+英字 という形はほぼ確実に壊れた関数名。
+# 日本語が隣接しても拾えるよう、境界は ASCII だけで取る
+# （\b は日本語の前後で立たない）。
+SUSPECT_RE = re.compile(
+    r"(?<![A-Za-z0-9])[A-Za-z]{1,8}\d[A-Za-z]{1,8}(?![A-Za-z0-9])")
+
+
+def find_suspects(entries, known=()):
+    """怪しい表記を数える。判定は形だけ。本物かどうかは人が決める。"""
+    known = {w.lower() for w in known}
+    hits = {}
+    for e in entries:
+        for m in SUSPECT_RE.finditer(e.text):
+            tok = m.group(0)
+            if tok.lower() in known:
+                continue
+            rec = hits.setdefault(
+                tok.lower(),
+                {"forms": {}, "n": 0, "sample": e.text, "ms": e.start})
+            rec["n"] += 1
+            rec["forms"][tok] = rec["forms"].get(tok, 0) + 1
+    return hits
+
+
+def report_suspects(d, entries):
+    """work/suspect.txt に書き出し、画面には要約だけ出す。
+
+    動画を観て気づくのではなく、数行の一覧を読んで判断する作業にする。
+    置換表に足せば次回から消えるので、一覧は回を追うごとに短くなる。
+    """
+    hits = find_suspects(entries, set(glossary_terms(d).split()))
+    path = d / "work" / "suspect.txt"
+    if not hits:
+        if path.exists():
+            path.unlink()
+        return
+    rows = sorted(hits.items(), key=lambda kv: -kv[1]["n"])
+    with path.open("w", encoding="utf-8") as f:
+        f.write("英字+数字+英字 の表記（atof が A2F になる類）\n")
+        f.write("本物なら放置。聞き間違いなら fixes.tsv に1行足す:\n")
+        f.write("  A2F<TAB>atof\n\n")
+        for _, r in rows:
+            f.write(f"{' / '.join(sorted(r['forms']))}\t"
+                    f"{r['n']}回\t{ms_to_tc(r['ms'])}\n")
+            f.write(f"  {r['sample']}\n\n")
+    total = sum(r["n"] for _, r in rows)
+    top = ", ".join(sorted(r["forms"])[0] for _, r in rows[:4])
+    print(f"  怪しい表記 {len(rows)}種・{total}箇所: {top}"
+          f"{' …' if len(rows) > 4 else ''}")
+    print(f"    → {path}")
+
+
+def cmd_subs(args):
+    need("ffmpeg")
+    d = course_dir(args.name)
+    if not d.is_dir():
+        die(f"{d} がありません。")
+    ensure_skeleton(args.name)
+
+    dst = d / "subs" / "en.srt"
+    if dst.exists() and not args.force:
+        die(f"{dst.name} は既にあります。作り直すなら --force。")
+
+    video = video_path(d)
+    if not video:
+        die("動画がありません。先に `tut get` と `tut merge` を実行してください。")
+
+    # 結合に失敗した動画をそのまま文字起こしすると、欠けた分に気づけない。
+    # merge は検算するが、古い失敗作が残っているとここまで素通りしてしまう。
+    parts = [p for p in parts_of(d) if p.name != video.name]
+    if len(parts) > 1:
+        want = sum(duration_of(p) or 0 for p in parts)
+        got = duration_of(video) or 0
+        if want and abs(got - want) > 5:
+            die(f"結合済みの動画がパート合計と一致しません。\n"
+                f"  {video.name}: {hms(got)} / パート合計: {hms(want)}"
+                f"（{hms(abs(got - want))} の差）\n"
+                f"  壊れたまま文字起こしすると欠けたぶんに気づけません。\n"
+                f"  `tut merge {rel_name(d)} --force` で作り直してください。")
+
+    lang = args.lang or CFG["whisper_lang"]
+    url = load_meta(d).get("url")
+    src = None
+
+    want_official = args.official or (CFG["try_official_subs"]
+                                      and not args.force_whisper)
+    if url and want_official:
+        print("公式字幕を探しています...")
+        src = fetch_official_subs(d, url, lang)
+        if src:
+            print(f"  見つかりました: {src.name}（文字起こしは不要です）")
+        else:
+            print("  ありません。文字起こしします。")
+
+    if not src:
+        src = transcribe(d, video, lang)
+
+    entries = load_srt(src)
+    if not entries:
+        die(f"字幕を読めませんでした: {src}")
+
+    # 決まった聞き間違いを直す（atof が A2F になる類）
+    fixes = load_fixes(d)
+    if fixes:
+        counts = apply_fixes(entries, fixes)
+        if counts:
+            total = sum(counts.values())
+            top = ", ".join(f"{w}→{next(r for x, r, y in fixes if y == w)}"
+                            for w, _ in sorted(counts.items(),
+                                               key=lambda x: -x[1])[:4])
+            print(f"  置換表で {total} 箇所を修正: {top}")
+
+    # 崩れたまま先に進むと、翻訳で金と時間を捨てることになる
+    deg = detect_degenerate(entries)
+    if deg and deg["ratio"] > 0.25:
+        bad_path = d / "subs" / "en.broken.srt"
+        save_srt(bad_path, entries)
+        print(f"\n文字起こしが破綻しています。", file=sys.stderr)
+        print(f"  {len(entries)} 行中 {deg['count']} 行"
+              f"（{deg['ratio']*100:.0f}%）が1秒以下・3語以下です。", file=sys.stderr)
+        if deg["first_ms"] is not None:
+            print(f"  {ms_to_tc(deg['first_ms'])} あたりから崩れています。",
+                  file=sys.stderr)
+        print(f"  結果は {bad_path.name} に残しました（en.srt は作りません）。\n",
+              file=sys.stderr)
+        if CFG["whisper_max_context"] != 0:
+            print("  対処: 文脈の引き継ぎを切って回し直してください。", file=sys.stderr)
+            print("    tut config --set whisper_max_context=0", file=sys.stderr)
+            print(f"    tut subs {rel_name(d)} --force", file=sys.stderr)
+        else:
+            print("  文脈は既に切ってあります。次に試すこと:", file=sys.stderr)
+            print("    tut config --set whisper_vad=1      無音で区切る", file=sys.stderr)
+            print(f"    tut subs {rel_name(d)} --force", file=sys.stderr)
+        sys.exit(1)
+
+    save_srt(dst, entries)
+    save_meta(d, subs_source="official" if "subs_dl" in str(src) else "whisper")
+
+    total = sum(e.dur for e in entries) / 1000
+    words = sum(len(e.text.split()) for e in entries)
+    print(f"\n完成: {dst}")
+    print(f"  {len(entries)} エントリ / 発話 {hms(total)}"
+          f" / 1エントリ平均 {words / max(1, len(entries)):.1f} 語")
+    if deg and deg["ratio"] > 0.08:
+        print(f"  注意: 短すぎるエントリが {deg['ratio']*100:.0f}% あります。"
+              f" en.srt を一度覗いてみてください。")
+    report_suspects(d, entries)
+
+
+# ══════════════════════════════════════════════
+#  prep — 1エントリ＝1文に整形
+# ══════════════════════════════════════════════
+
+def cmd_prep(args):
+    d = course_dir(args.name)
+    src = d / "subs" / "en.srt"
+    if not src.exists():
+        die(f"{src} がありません。先に `tut subs` を実行してください。")
+    dst = d / "subs" / "en.prep.srt"
+    if dst.exists() and not args.force:
+        die(f"{dst.name} は既にあります。作り直すなら --force。")
+
+    entries = load_srt(src)
+    out = prep_entries(
+        entries,
+        args.max_entries or CFG["prep_max_entries"],
+        args.max_chars or CFG["prep_max_chars"],
+        (args.max_sec * 1000) if args.max_sec else CFG["prep_max_ms"],
+        CFG["prep_max_gap_ms"])
+    save_srt(dst, out)
+
+    ended = sum(1 for e in entries if ends_sentence(e.text))
+    print(f"整形: {len(entries)} → {len(out)} エントリ")
+    print(f"  元の文末率 {ended / max(1, len(entries)) * 100:.0f}%"
+          f" / 1文あたり平均 {len(entries) / max(1, len(out)):.1f} エントリ")
+
+    problems = verify_prep(entries, out)
+    if problems:
+        print("\n検証で問題が見つかりました:")
+        for p in problems:
+            print(f"  - {p}")
+    else:
+        print("  検証: 本文一致・時刻単調・区間被覆 … ok")
+    print(f"\n完成: {dst}")
+
+
+# ══════════════════════════════════════════════
+#  translate — 日本語化
+# ══════════════════════════════════════════════
+
+def build_instruction(d, to_lang):
+    lines = [f"Translate English to {to_lang}."]
+    rules = glossary_rules(d)
+    lines += [f"・{r}" for r in rules[:6]]   # 増やすと1語あたりの追従が落ちる
+    terms = glossary_terms(d)
+    if terms:
+        lines.append(f"・Keep these as-is: {terms[:300]}")
+    return "\n".join(lines)
+
+
+def cmd_translate(args):
+    need("node", "Node.js 20以上が必要です。")
+    d = course_dir(args.name)
+    src = d / "subs" / "en.prep.srt"
+    if not src.exists():
+        src = d / "subs" / "en.srt"
+    if not src.exists():
+        die("英語字幕がありません。先に `tut subs` を実行してください。")
+
+    dst = d / "subs" / "ja.srt"
+    if dst.exists() and not args.force:
+        die(f"{dst.name} は既にあります。作り直すなら --force。")
+
+    repo = CFG["translator"]
+    if not repo or not Path(repo).exists():
+        die("翻訳ツールの場所が未設定です。\n"
+            "  git clone https://github.com/Cerlancism/chatgpt-subtitle-translator\n"
+            "  cd chatgpt-subtitle-translator && npm install\n"
+            "  cp .env.example .env   （APIキーを書く）\n"
+            "  tut config --set translator=<そのフォルダ>")
+    cli = Path(repo) / "cli" / "translator.mjs"
+    if not cli.exists():
+        die(f"{cli} が見つかりません。translator の設定を確認してください。")
+
+    # 翻訳ツールは進捗を <入力>.progress_*.csv に残す。
+    # ja.srt が無いのに進捗だけ残っていると、済んだ分は再翻訳されず
+    # 出力にも書かれないので、前半が丸ごと欠けた ja.srt ができる。
+    # 出力が無い＝最初からやり直しなので、進捗も揃えて消す。
+    stale = sorted(src.parent.glob(f"{src.name}.progress_*.csv"))
+    if stale and not dst.exists():
+        for f in stale:
+            f.unlink()
+        print(f"  前回の進捗を破棄しました（{len(stale)} 件）")
+
+    instruction = build_instruction(d, CFG["translate_to"])
+    print(f"翻訳: {src.name} → {dst.name}")
+    print(f"  モデル {CFG['translate_model']} / {len(load_srt(src))} エントリ")
+    print("  指示:")
+    for line in instruction.splitlines():
+        print(f"    {line}")
+
+    cmd = ["node", str(cli), "--input", str(src), "--output", str(dst),
+           "-m", CFG["translate_model"], "-s", instruction,
+           "--structured", args.structured]
+    # 推論モデルは temperature=0 を受け付けない（400 unsupported_value）。
+    # 翻訳ツールの既定が 0 なので、明示的に渡して上書きする。
+    temp = args.temperature or str(CFG["temperature"]).strip()
+    if temp:
+        cmd += ["-t", temp]
+    effort = str(CFG["reasoning_effort"]).strip()
+    if effort:
+        cmd += ["--reasoning_effort", effort]
+    # 履歴の予算。既定の2000だとバッチが3行まで縮み、
+    # 1行ごとに固定費を払う羽目になる。
+    ctx = args.context if args.context is not None else CFG["translate_context"]
+    if ctx is not None:
+        cmd += ["-c", str(ctx)]
+    batches = args.batch_sizes or str(CFG["translate_batch_sizes"]).strip()
+    if batches:
+        cmd += ["-b", batches]
+
+    try:
+        run(cmd, cwd=repo)
+    except subprocess.CalledProcessError as e:
+        die(f"翻訳が失敗しました (exit {e.returncode})。"
+            f"\n  APIキーと残高を確認してください。"
+            f"\n  同じコマンドで再開できます（CLI版は進捗を保存します）。")
+
+    if not dst.exists():
+        die("出力が見つかりません。翻訳ツールのログを確認してください。")
+
+    # モデルが区切り記号を吐くことがある（】【 など）。字幕にも読み上げにも
+    # 混ざるので、ここで落としておく。
+    out = load_srt(dst)
+    junk = 0
+    for e in out:
+        cleaned = re.sub(r"[】【]+", "", e.text)
+        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+        if cleaned != e.text:
+            junk += 1
+            e.text = cleaned
+    if junk:
+        save_srt(dst, out)
+
+    src_n = len(load_srt(src))
+    lens = [len(e.text) for e in out]
+    over = sum(1 for x in lens if x > 100)
+
+    # 数が合わないまま先に進むと、音声のない区間が丸ごとできる。
+    # 警告では見落とすので、ここで止める。
+    if len(out) != src_n:
+        bad = dst.with_suffix(".partial.srt")
+        dst.rename(bad)
+        print(f"\nエントリ数が合いません（元 {src_n} / 訳 {len(out)}）。",
+              file=sys.stderr)
+        if out:
+            print(f"  訳は {out[0].start // 60000} 分から始まっています。",
+                  file=sys.stderr)
+        print(f"  結果は {bad.name} に退避しました。\n", file=sys.stderr)
+        prog = sorted(src.parent.glob(f"{src.name}.progress_*.csv"))
+        if prog:
+            print(f"  進捗CSVに訳が残っています: {prog[0].name}", file=sys.stderr)
+            print(f"  srt_from_progress.py で復元できます:", file=sys.stderr)
+            print(f"    python3 srt_from_progress.py \\", file=sys.stderr)
+            print(f"      {src} \\", file=sys.stderr)
+            print(f"      {prog[0]} \\", file=sys.stderr)
+            print(f"      {dst}", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"\n完成: {dst}")
+    print(f"  {len(out)} エントリ / 平均 {sum(lens) / max(1, len(lens)):.0f} 文字"
+          f" / 最大 {max(lens) if lens else 0} 文字")
+    if junk:
+        print(f"  区切り記号を {junk} 行から除去しました。")
+    if over:
+        print(f"  100文字超が {over} 件（{over / max(1, len(lens)) * 100:.0f}%）")
+
+
+# ══════════════════════════════════════════════
+#  tts — VOICEVOX で行ごとに音声化
+# ══════════════════════════════════════════════
+
+def vv_post(path, params, body=None, timeout=None, retries=3):
+    """VOICEVOXへPOST。長時間まわすと応答が返らなくなることがあるので、
+    タイムアウトは長めに取ったうえで数回粘る。"""
+    url = f"{CFG['voicevox_url']}{path}?{urllib.parse.urlencode(params)}"
+    data = json.dumps(body).encode("utf-8") if body is not None else b""
+    last = None
+    for attempt in range(retries):
+        req = urllib.request.Request(
+            url, data=data, method="POST",
+            headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(
+                    req, timeout=timeout or CFG["tts_timeout"]) as r:
+                return r.read()
+        except Exception as e:
+            last = e
+            if attempt < retries - 1:
+                time.sleep(2 * (attempt + 1))
+    raise last
+
+
+def vv_get(path, timeout=15):
+    url = f"{CFG['voicevox_url']}{path}"
+    with urllib.request.urlopen(url, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def vv_check():
+    try:
+        vv_get("/speakers")
+        return True
+    except Exception:
+        return False
+
+
+def apply_voice_params(q, speed):
+    """audio_query の戻り値に設定を流し込む。"""
+    q["speedScale"] = speed
+    q["intonationScale"] = CFG["intonation"]
+    q["pitchScale"] = CFG["pitch"]
+    q["volumeScale"] = CFG["volume"]
+    q["pauseLengthScale"] = CFG["pause_scale"]
+    q["prePhonemeLength"] = CFG["pre_phoneme"]
+    q["postPhonemeLength"] = CFG["post_phoneme"]
+    q["outputSamplingRate"] = CFG["sample_rate"]
+    q["outputStereo"] = False
+    return q
+
+
+def query_parts(q):
+    """audio_query の戻り値から、合成前に長さを算出する。
+
+    発話と間を分けて返すのは、間だけ pauseLengthScale で伸縮するため。
+    どちらも最後に speedScale で割られる（＝間も速度の影響を受ける）。
+    speedScale=1.0 のときの秒数。
+    """
+    speech = CFG["pre_phoneme"] + CFG["post_phoneme"]
+    pause = 0.0
+    for ap in q.get("accent_phrases", []):
+        for m in ap.get("moras", []):
+            speech += (m.get("consonant_length") or 0) + (m.get("vowel_length") or 0)
+        pm = ap.get("pause_mora")
+        if pm:
+            pause += (pm.get("consonant_length") or 0) + (pm.get("vowel_length") or 0)
+    return speech, pause
+
+
+def spoken_seconds(speech, pause, speed):
+    return (speech + pause * CFG["pause_scale"]) / speed
+
+
+def voice_signature(speed):
+    """設定を変えたら既存の音声は作り直す必要がある。その判定用。"""
+    return (f"{CFG['speaker']}/{speed:.3f}/{CFG['intonation']}/{CFG['pitch']}"
+            f"/{CFG['volume']}/{CFG['pause_scale']}"
+            f"/{CFG['pre_phoneme']}/{CFG['post_phoneme']}/{CFG['sample_rate']}")
+
+
+def wav_seconds(path):
+    try:
+        with wave.open(str(path), "rb") as w:
+            return w.getnframes() / w.getframerate()
+    except Exception:
+        return None
+
+
+JA_SENT_END = re.compile(r"[。！？!?…」』）\)]\s*$")
+
+
+def merge_utterances(entries):
+    """字幕の行を『発話』の単位にまとめ直す。
+
+    Whisperのエントリ境界は30秒窓の都合ででき上がったもので、
+    話し言葉の切れ目ではない。句点で終わっていない行をそのまま
+    1行ずつ合成すると、1.4倍で喋って枠が余るぶん、文の途中に
+    数秒の沈黙が落ちて聞き取れなくなる。
+
+    句点で終わるまで繋ぐ。ただし間が大きく空いている箇所（話者が
+    実際に間を取っている）と、長くなりすぎる場合は切る。
+
+    返すのは [(開始ms, 終了ms, テキスト, [元のindex...]), ...]。
+    """
+    if not entries:
+        return []
+    cap_ms = CFG["tts_merge_max_ms"]
+    gap_ms = CFG["tts_merge_max_gap_ms"]
+
+    groups, buf = [], []
+
+    def flush():
+        if buf:
+            idxs = [i for i, _ in buf]
+            es = [e for _, e in buf]
+            groups.append((es[0].start, es[-1].end,
+                           "".join(x.text for x in es), idxs))
+
+    for i, e in enumerate(entries, 1):
+        if buf:
+            prev = buf[-1][1]
+            brk = (JA_SENT_END.search(prev.text)              # 文が終わった
+                   or e.start - prev.end >= gap_ms            # 実際に間がある
+                   or e.end - buf[0][1].start > cap_ms)       # 長すぎる
+            if brk:
+                flush()
+                buf = []
+        buf.append((i, e))
+    flush()
+    return groups
+
+
+def plan_speech(entries, queries):
+    """各行の配置時刻と話速を決める。
+
+    予算は「次の字幕が始まるまで」から pad を引いた長さ。
+    自分の表示区間ではなく次の開始までを使うのは、字幕と字幕の
+    あいだの無音も読み上げに充てられるため。
+
+    発話開始は max(字幕の開始, 前の発話の終了)。前が終わっていなければ待たせる。
+    重ねると聞き取れなくなるので、追い越しはさせない。
+    """
+    lo, hi, pad = CFG["min_speed"], CFG["max_speed"], CFG["tail_pad"]
+    rows, cursor = [], 0.0
+    for i, e in enumerate(entries):
+        speech, pause = queries[i]
+        start = max(e.start / 1000.0, cursor)
+        nxt = (entries[i + 1].start / 1000.0) if i + 1 < len(entries) else e.end / 1000.0
+        budget = max(0.001, nxt - start - pad)
+        raw = spoken_seconds(speech, pause, 1.0)
+        need = raw / budget
+        speed = min(hi, max(lo, need))
+        dur = spoken_seconds(speech, pause, speed)
+        rows.append({
+            "index": i + 1,
+            "sub_start_ms": e.start,
+            "start_ms": int(round(start * 1000)),
+            "budget_ms": int(round(budget * 1000)),
+            "raw_ms": int(round(raw * 1000)),
+            "need": round(need, 3),
+            "speed": round(speed, 3),
+            "actual_ms": int(round(dur * 1000)),
+            "over": need > hi + 1e-9,
+            "text": e.text,
+            "wav": f"{i + 1:04d}.wav",
+        })
+        cursor = start + dur + pad
+    return rows
+
+
+def cmd_tts(args):
+    d = course_dir(args.name)
+    src = d / "subs" / "ja.srt"
+    if not src.exists():
+        die(f"{src} がありません。先に `tut translate` を実行してください。")
+    if not vv_check():
+        die(f"VOICEVOXに繋がりません（{CFG['voicevox_url']}）。\n"
+            "  VOICEVOXを起動してから、もう一度実行してください。\n"
+            "  話者一覧は `tut voices`。")
+
+    if args.speaker is not None:
+        CFG["speaker"] = args.speaker
+    if args.max_speed:
+        CFG["max_speed"] = args.max_speed
+
+    entries = load_srt(src)
+    if args.limit:
+        entries = entries[:args.limit]
+        print(f"※ 先頭 {len(entries)} 行だけ試します（試聴用）")
+
+    # 字幕の行を発話の単位にまとめ直す。文の途中で切れている行を
+    # そのまま合成すると、間に数秒の沈黙が落ちて聞き取れなくなる。
+    sub_n = len(entries)
+    merged = None
+    if CFG["tts_merge"] and not args.no_merge:
+        merged = merge_utterances(entries)
+        entries = [Entry(a, b, t) for a, b, t, _ in merged]
+
+    lines_dir = d / "audio" / "lines"
+    lines_dir.mkdir(parents=True, exist_ok=True)
+    jobs = max(1, args.jobs or CFG["tts_jobs"])
+
+    print(f"音声化: {len(entries)} 発話 / 話者 {CFG['speaker']}"
+          f" / 速度 {CFG['min_speed']:.2f}〜{CFG['max_speed']:.2f}倍"
+          f" / 抑揚 {CFG['intonation']} / {jobs} 並列")
+    if merged is not None and len(entries) != sub_n:
+        print(f"  字幕 {sub_n} 行 → {len(entries)} 発話にまとめました"
+              f"（文の途中の沈黙を防ぐため）")
+
+    # ① 長さを測る。合成しないので速い。並列で投げる。
+    print("  長さを測定中...")
+    queries = [None] * len(entries)
+    done = [0]
+
+    def measure(i):
+        raw = vv_post("/audio_query",
+                      {"text": entries[i].text, "speaker": CFG["speaker"]})
+        queries[i] = query_parts(json.loads(raw.decode("utf-8")))
+        done[0] += 1
+        if done[0] % 50 == 0:
+            print(f"    {done[0]}/{len(entries)}", end="\r", flush=True)
+
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        list(ex.map(measure, range(len(entries))))
+    print(" " * 30, end="\r")
+
+    # ② 配置と話速を決める。前から順に積むので直列。
+    rows = plan_speech(entries, queries)
+
+    # ③ 合成。設定が変わっていない既存ファイルは使い回す。
+    todo = []
+    for r in rows:
+        r["sig"] = voice_signature(r["speed"])
+        wav = lines_dir / r["wav"]
+        if wav.exists() and not args.force:
+            old = _old_sig(d, r["index"])
+            if old == r["sig"]:
+                continue
+        todo.append(r)
+
+    print(f"  合成 {len(todo)} 行（{len(rows) - len(todo)} 行は再利用）")
+    made = [0]
+    failed = []
+
+    def synth(r):
+        try:
+            raw = vv_post("/audio_query",
+                          {"text": r["text"], "speaker": CFG["speaker"]})
+            q = apply_voice_params(json.loads(raw.decode("utf-8")), r["speed"])
+            audio = vv_post("/synthesis", {"speaker": CFG["speaker"]}, q)
+            (lines_dir / r["wav"]).write_bytes(audio)
+        except Exception as e:
+            failed.append((r["index"], str(e)[:60]))
+        made[0] += 1
+        if made[0] % 25 == 0:
+            print(f"    {made[0]}/{len(todo)}", end="\r", flush=True)
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=jobs) as ex:
+            list(ex.map(synth, todo))
+    print(" " * 30, end="\r")
+
+    # 実測で補正しておく（予測と1%以上ずれたら実測を採る）
+    for r in rows:
+        real = wav_seconds(lines_dir / r["wav"])
+        if real:
+            r["real_ms"] = int(round(real * 1000))
+
+    (d / "audio" / "manifest.json").write_text(
+        json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    over = sum(1 for r in rows if r["over"])
+    print(f"\n完成: {lines_dir}")
+    print(f"  {len(rows)} 行")
+    if failed:
+        print(f"  失敗 {len(failed)} 行（例: {failed[0]}）")
+        print(f"  VOICEVOXを再起動して `tut tts {d.name}` を再実行すると"
+              f"、成功済みは飛ばして続きから作ります。")
+    if over:
+        print(f"  上限に張り付いた行が {over} 件。`tut fit {d.name}` で確認できます。")
+
+
+def _old_sig(d, index):
+    """前回の manifest から、その行の設定指紋を拾う。"""
+    if not hasattr(_old_sig, "cache"):
+        man = d / "audio" / "manifest.json"
+        rows = []
+        if man.exists():
+            try:
+                rows = json.loads(man.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        _old_sig.cache = {r.get("index"): r.get("sig") for r in rows}
+    return _old_sig.cache.get(index)
+
+
+# ══════════════════════════════════════════════
+#  fit — 尺に収まらない行を洗い出す
+# ══════════════════════════════════════════════
+
+def cmd_fit(args):
+    d = course_dir(args.name)
+    man = d / "audio" / "manifest.json"
+    if not man.exists():
+        die(f"{man} がありません。先に `tut tts` を実行してください。")
+    rows = json.loads(man.read_text(encoding="utf-8"))
+    hi = args.max_speed or CFG["max_speed"]
+    lo = CFG["min_speed"]
+
+    at_min = sum(1 for r in rows if r["speed"] <= lo + 1e-9)
+    sped = sum(1 for r in rows if lo + 1e-9 < r["speed"] < hi - 1e-9)
+    over = [r for r in rows if r.get("over")]
+
+    print(f"下限のまま {at_min}   早口で吸収 {sped}   上限に張り付き {len(over)}"
+          f"   （{lo:.2f}〜{hi:.2f}倍）")
+
+    speeds = [r["speed"] for r in rows]
+    if speeds:
+        s = sorted(speeds)
+        print(f"  話速: 平均 {sum(s)/len(s):.2f}倍 / 中央 {s[len(s)//2]:.2f}倍"
+              f" / 最大 {s[-1]:.2f}倍"
+              f" / 張り付き {len(over)/len(s)*100:.1f}%")
+
+    # 字幕の開始からどれだけ遅れて喋り始めたか
+    lags = [(r["start_ms"] - r["sub_start_ms"]) / 1000 for r in rows]
+    if lags:
+        within1 = sum(1 for x in lags if x <= 1.0) / len(lags) * 100
+        print(f"  ズレ: 1秒以内 {within1:.1f}% / 最大 {max(lags):.2f}秒")
+
+    if rows:
+        last = rows[-1]
+        end = (last["start_ms"] + last.get("real_ms", last["actual_ms"])) / 1000
+        print(f"  読み終わり: {hms(end)}")
+
+    # 発話と発話のあいだの沈黙。ここが長いと文が途切れて聞こえる。
+    sil = []
+    for i in range(len(rows) - 1):
+        e = rows[i]["start_ms"] + rows[i].get("real_ms", rows[i]["actual_ms"])
+        sil.append(max(0, rows[i + 1]["start_ms"] - e) / 1000)
+    if sil:
+        s = sorted(sil)
+        long_n = sum(1 for x in sil if x >= 2)
+        print(f"  沈黙: 中央 {s[len(s)//2]:.1f}s / 平均 {sum(s)/len(s):.1f}s"
+              f" / 合計 {sum(s)/60:.0f}分")
+        print(f"        2秒以上 {long_n} 件 ({long_n/len(sil)*100:.0f}%)")
+        if long_n / len(sil) > 0.4:
+            print("        ※ 沈黙が多すぎます。文の途中で切れている可能性があります。")
+
+    if over:
+        f = d / "work" / "too_long.txt"
+        with f.open("w", encoding="utf-8") as fh:
+            for r in over:
+                fh.write(f"[{r['index']}] {ms_to_tc(r['sub_start_ms'])}"
+                         f"  予算 {r['budget_ms']/1000:.1f}s"
+                         f"  要 {r['raw_ms']/1000:.1f}s"
+                         f"  ({r['need']:.2f}倍必要)\n{r['text']}\n\n")
+        print(f"\n  → {f}")
+        print("  短く言い換えて subs/ja.srt を直し、"
+              f"`tut tts {d.name}` で作り直せます。")
+        print("  そのまま進めると、後ろの発話が少しずつ遅れます。")
+
+
+# ══════════════════════════════════════════════
+#  assemble — 1本の音声トラックに組む
+# ══════════════════════════════════════════════
+
+def read_wav_samples(path, want_rate):
+    """モノラル16bitのサンプル列を返す。想定と違う形式なら None。"""
+    try:
+        with wave.open(str(path), "rb") as w:
+            if w.getsampwidth() != 2 or w.getnchannels() != 1:
+                return None
+            if w.getframerate() != want_rate:
+                return None
+            a = array.array("h")
+            a.frombytes(w.readframes(w.getnframes()))
+            if sys.byteorder == "big":
+                a.byteswap()
+            return a
+    except Exception:
+        return None
+
+
+def cmd_assemble(args):
+    d = course_dir(args.name)
+    man = d / "audio" / "manifest.json"
+    if not man.exists():
+        die(f"{man} がありません。先に `tut tts` を実行してください。")
+    rows = json.loads(man.read_text(encoding="utf-8"))
+    if not rows:
+        die("manifest が空です。")
+
+    out = d / "audio" / "ja.wav"
+    if out.exists() and not args.force:
+        die(f"{out.name} は既にあります。作り直すなら --force。")
+
+    sr = CFG["sample_rate"]
+    lines_dir = d / "audio" / "lines"
+
+    video = video_path(d)
+    vid_sec = duration_of(video) if video else None
+    last_end = max(r["start_ms"] + r.get("real_ms", r.get("actual_ms", 0))
+                   for r in rows) / 1000
+    total_sec = max(vid_sec or 0, last_end) + 0.5
+    total_frames = int(total_sec * sr)
+
+    print(f"組み立て: {len(rows)} 行 / {hms(total_sec)} / {sr}Hz")
+
+    # 各クリップは start_ms の『絶対位置』に置く。
+    # 前のクリップの長さを足していく方式にすると、pad の書き漏れなどで
+    # 誤差が積もり、長尺では数分ぶんずれる。絶対位置なら積もらない。
+    starts = [r["start_ms"] for r in rows]
+    order = sorted(range(len(rows)), key=lambda i: starts[i])
+    sorted_starts = [starts[i] for i in order]
+
+    # 6時間分を一度にメモリへ置くと1GB近くなるので、60秒ずつ書き出す。
+    window_frames = 60 * sr
+    written = 0
+    skipped = []
+
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+
+        while written < total_frames:
+            n = min(window_frames, total_frames - written)
+            buf = array.array("h", bytes(n * 2))
+            win_start_ms = written * 1000 // sr
+            win_end_ms = (written + n) * 1000 // sr
+
+            # この窓に掛かる行だけ拾う（最長の行より前から探せば取りこぼさない）
+            lo = bisect.bisect_left(sorted_starts, win_start_ms - 120000)
+            for k in range(lo, len(order)):
+                r = rows[order[k]]
+                if r["start_ms"] >= win_end_ms:
+                    break
+                samples = read_wav_samples(lines_dir / r["wav"], sr)
+                if samples is None:
+                    if r["wav"] not in skipped:
+                        skipped.append(r["wav"])
+                    continue
+                pos = int(r["start_ms"] * sr / 1000) - written
+                for j, s in enumerate(samples):
+                    p = pos + j
+                    if p < 0:
+                        continue
+                    if p >= n:
+                        break
+                    v = buf[p] + s
+                    buf[p] = 32767 if v > 32767 else (-32768 if v < -32768 else v)
+
+            if sys.byteorder == "big":
+                buf.byteswap()
+            w.writeframes(buf.tobytes())
+            written += n
+            print(f"  {hms(written / sr)} / {hms(total_sec)}", end="\r", flush=True)
+
+    print(" " * 40, end="\r")
+    if skipped:
+        print(f"  警告: 読めなかった音声が {len(skipped)} 件"
+              f"（例: {skipped[0]}）。`tut tts --force` で作り直せます。")
+    print(f"\n完成: {out}  ({out.stat().st_size / 1024**2:.0f} MB)")
+
+
+# ══════════════════════════════════════════════
+#  mux — 動画の音声を差し替える
+# ══════════════════════════════════════════════
+
+def cmd_mux(args):
+    need("ffmpeg")
+    d = course_dir(args.name)
+    video = video_path(d)
+    if not video:
+        die("動画がありません。")
+    audio = d / "audio" / "ja.wav"
+    if not audio.exists():
+        die(f"{audio} がありません。先に `tut assemble` を実行してください。")
+
+    out = out_path(d)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists() and not args.force:
+        die(f"{out.name} は既にあります。作り直すなら --force。")
+
+    print(f"差し替え: {video.name} + {audio.name}")
+    ja = d / "subs" / "ja.srt"
+    want_subs = ja.exists() and not args.no_subs
+
+    def build(with_subs):
+        # ffmpegは入力(-i)を全部先に並べる必要がある。
+        # 出力オプションの後ろに -i を足すとエラーになる。
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stats",
+               "-i", str(video), "-i", str(audio)]
+        if with_subs:
+            cmd += ["-i", str(ja)]
+        cmd += ["-map", "0:v", "-map", "1:a"]
+        if with_subs:
+            # 字幕は焼き込まず、切り替えられるトラックとして入れておく
+            cmd += ["-map", "2:s", "-c:s", "mov_text",
+                    "-metadata:s:s:0", "language=jpn"]
+        # 映像は再エンコードしないので一瞬。チャプターも維持される。
+        cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                "-map_chapters", "0", "-movflags", "+faststart"]
+        # -shortest は使わない。字幕トラックが一番短いと、
+        # そこに合わせて動画ごと切り落とされる（6時間が数秒になる）。
+        # 代わりに映像の長さで明示的に区切る。
+        if vid_sec:
+            cmd += ["-t", f"{vid_sec:.3f}"]
+        cmd.append(str(out))
+        return cmd
+
+    vid_sec = duration_of(video)
+    try:
+        run(build(want_subs))
+    except subprocess.CalledProcessError:
+        if not want_subs:
+            raise
+        print("  字幕トラックの追加に失敗したので、音声だけ差し替えます...")
+        run(build(False))
+
+    # 静かに中身が飛ぶのが一番怖いので、長さを突き合わせる
+    got_sec = duration_of(out)
+    if vid_sec and got_sec:
+        gap = abs(got_sec - vid_sec)
+        if gap > 2:
+            die(f"出力が元動画と一致しません（{hms(got_sec)} / {hms(vid_sec)}）。\n"
+                f"  {out} は信用できないので確認してください。")
+        print(f"  検証: {hms(got_sec)} / {hms(vid_sec)} … ok")
+
+    print(f"\n完成: {out}  ({out.stat().st_size / 1024**3:.2f} GB)")
+
+
+# ══════════════════════════════════════════════
+#  run / ls / info / voices / config
+# ══════════════════════════════════════════════
+
+ORDER = ["get", "merge", "subs", "prep", "translate", "tts", "assemble", "mux"]
+# 金がかかる段階と、人が結果を見るべき段階。ここで必ず止まる。
+COSTLY = {"translate"}
+REVIEW = {"fit"}
+
+
+def cmd_run(args):
+    d = course_dir(args.name)
+    if not d.is_dir():
+        die(f"{d} がありません。")
+    name = rel_name(d)
+
+    class A:
+        pass
+
+    for stage in ORDER:
+        st = stage_state(d)
+        if st.get(stage):
+            continue
+        if stage == "get":
+            url = load_meta(d).get("url")
+            if not url:
+                die("URLが分かりません。`tut get <URL> -n NAME` から始めてください。")
+            a = A(); a.url = url; a.name = name
+            a.sleep = a.passes = a.format = None
+            a.items = load_meta(d).get("items")
+            cmd_get(a)
+            continue
+        if stage in COSTLY and not args.yes:
+            print(f"\n次は `{stage}` です。API課金が発生します。")
+            print(f"  実行するなら: tut {stage} {name}")
+            print(f"  ここから自動で進めるなら: tut run {name} --yes")
+            return
+
+        print(f"\n═══ {stage} ═══")
+        a = A(); a.name = name
+        a.force = False; a.allow_gaps = False; a.no_reencode = False
+        a.lang = None; a.force_whisper = False; a.official = False
+        a.max_entries = a.max_chars = a.max_sec = None
+        a.structured = "array"; a.context = None
+        a.speaker = None; a.max_speed = None; a.no_subs = False
+        a.jobs = None; a.limit = None
+        globals()[f"cmd_{stage}"](a)
+
+        if stage == "tts":
+            print()
+            cmd_fit(a)
+            print("\n収まらない行を確認してから、続きを実行してください。")
+            print(f"  問題なければ: tut run {d.name}")
+            return
+
+    print("\n全段階が完了しています。")
+    print(f"  {out_path(d)}")
+
+
+MARK = {True: "✓", False: "─"}
+
+
+def cmd_ls(args):
+    dirs = iter_courses()
+    if not dirs:
+        print("（コースがありません）")
+        return
+    names = [rel_name(p) for p in dirs]
+    w = max(len(n) for n in names)
+    cols = ["GET", "MRG", "SUB", "PRP", "JA", "TTS", "ASM", "MUX"]
+    print(f"{'COURSE'.ljust(w)}  {'  '.join(c.rjust(3) for c in cols)}")
+    for p, name in zip(dirs, names):
+        st = stage_state(p)
+        n = len(completed_indices(p))
+        cells = [str(n) if st["get"] else f"{n}?"] if n else [MARK[st["get"]]]
+        cells += [MARK[st[s]] for s in ORDER[1:]]
+        print(f"{name.ljust(w)}  {'  '.join(c.rjust(3) for c in cells)}")
+
+
+def cmd_info(args):
+    d = course_dir(args.name)
+    if not d.is_dir():
+        die(f"{d} がありません。")
+    meta = load_meta(d)
+    print(f"名前:   {d.name}")
+    print(f"場所:   {d}")
+    if meta.get("url"):
+        print(f"元URL:  {meta['url']}")
+
+    parts = parts_of(d)
+    titles = load_titles(d)
+    if len(parts) > 1:
+        print(f"\nパート: {len(parts)} / {meta.get('parts', '?')}")
+        total = 0
+        for i, p in enumerate(parts, 1):
+            dur = duration_of(p)
+            total += dur or 0
+            print(f"  {i:>2}. [{hms(dur)}] {chapter_title(p, titles, i)}")
+        print(f"  合計 {hms(total)}")
+
+    m = merged_path(d)
+    print(f"\n動画:   {hms(duration_of(m)) if m.exists() else '結合まだ'}")
+
+    st = stage_state(d)
+    print("\n進行:")
+    for s in ORDER:
+        print(f"  {MARK[st[s]]} {s}")
+
+    for label, f in (("英語字幕", d / "subs" / "en.srt"),
+                     ("整形済み", d / "subs" / "en.prep.srt"),
+                     ("日本語",   d / "subs" / "ja.srt")):
+        if f.exists():
+            e = load_srt(f)
+            lens = [len(x.text) for x in e]
+            print(f"  {label}: {len(e)} エントリ"
+                  f" / 平均 {sum(lens)//max(1,len(lens))} 文字"
+                  f" / 最大 {max(lens) if lens else 0} 文字")
+
+
+def cmd_voices(args):
+    if not vv_check():
+        die(f"VOICEVOXに繋がりません（{CFG['voicevox_url']}）。起動してください。")
+    for sp in vv_get("/speakers"):
+        print(f"\n{sp['name']}")
+        for s in sp.get("styles", []):
+            print(f"  {s['id']:>3}  {s['name']}")
+    print(f"\n選んだら: tut config --set speaker=<番号>")
+
+
+def cmd_config(args):
+    if args.set:
+        data = {}
+        if CONFIG_FILE.exists():
+            try:
+                data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        for pair in args.set:
+            if "=" not in pair:
+                die(f"key=value の形で指定してください: {pair}")
+            k, v = pair.split("=", 1)
+            k = k.strip()
+            if k not in DEFAULTS:
+                die(f"知らない設定です: {k}\n  一覧は `tut config`")
+            data[k] = v.strip()
+        CONFIG_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                               encoding="utf-8")
+        print(f"保存: {CONFIG_FILE}")
+        return
+
+    print(f"設定ファイル: {CONFIG_FILE}"
+          f"{'' if CONFIG_FILE.exists() else '（まだありません）'}")
+    print("環境変数 > 設定ファイル > 既定値 の順に優先\n")
+    for k in DEFAULTS:
+        v = CFG[k]
+        src = ""
+        if ENV_MAP.get(k) and os.environ.get(ENV_MAP[k]):
+            src = f"  ← {ENV_MAP[k]}"
+        elif v != DEFAULTS[k]:
+            src = "  ← 設定ファイル"
+        print(f"  {k:<18} {v}{src}")
+    print("\n変更: tut config --set speaker=11 --set min_speed=1.4")
+
+
+def cmd_init(args):
+    d = ensure_skeleton(args.name)
+    print(f"作成: {d}")
+    print(f"  用語集: {d / 'work' / 'glossary.txt'}")
+
+
+DEFAULT_FIXES = """\
+# 文字起こしの決まった誤りを直す表。<誤り>タブ<正しい表記>
+# 行頭 # は無視。大文字小文字は区別しない。単語の境界で一致する。
+# re: で始めると正規表現（例: re:\\bA(\\d)F\\b	atof）
+#
+# VEXの関数名は英単語の綴りなので「a to f」のように聞かれて数字になりやすい。
+A2F	atof
+A2I	atoi
+I2A	itoa
+F2A	ftoa
+A2V	atov
+S2I	stoi
+# ノード名・用語のよくある崩れ
+Rango	Wrangle
+Wrangler	Wrangle
+Hedini	Houdini
+Hoodini	Houdini
+Velum	Vellum
+p scale	pscale
+"""
+
+
+FIX_LINE = re.compile(r"^([^\t]+)\t+(.*)$")
+
+
+def load_fixes(d):
+    """置換表を (正規表現, 置換後, 元の表記) の並びにする。
+
+    用語集と同じく 全体 → シリーズ → コース の順に集める。
+    """
+    out = []
+    for line in read_layers(d, "fixes.tsv").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        m = FIX_LINE.match(line)
+        if not m:
+            continue
+        wrong, right = m.group(1).strip(), m.group(2).strip()
+        if not wrong:
+            continue
+        if wrong.startswith("re:"):
+            try:
+                rx = re.compile(wrong[3:], re.IGNORECASE)
+            except re.error:
+                continue
+        else:
+            # 単語の途中で一致させない。ただし \b は使えない。
+            # 日本語も \w なので「A2Fを使う」の F と を の間に境界が
+            # 立たず、規則が無言で外れる（「点」なら前後とも立たない）。
+            # ASCII の英数字だけを隣接禁止にする、で両方を満たす。
+            lead = r"(?<![A-Za-z0-9_])" if _ascii_alnum(wrong[:1]) else ""
+            tail = r"(?![A-Za-z0-9_])" if _ascii_alnum(wrong[-1:]) else ""
+            rx = re.compile(lead + re.escape(wrong) + tail, re.IGNORECASE)
+        out.append((rx, right, wrong))
+    return out
+
+
+def apply_fixes(entries, fixes):
+    """置換を適用し、規則ごとの件数を返す。"""
+    counts = {}
+    for e in entries:
+        for rx, right, wrong in fixes:
+            new, n = rx.subn(right, e.text)
+            if n:
+                counts[wrong] = counts.get(wrong, 0) + n
+                e.text = new
+    return counts
+
+
+def cmd_fix(args):
+    """既存の en.srt に置換表を当て直す。
+
+    文字起こしをやり直さずに、決まった誤りだけ直したいとき用。
+    prep から先は作り直しが必要になる。
+    """
+    d = course_dir(args.name)
+    ensure_skeleton(args.name)
+    src = d / "subs" / "en.srt"
+    if not src.exists():
+        die(f"{src} がありません。")
+
+    fixes = load_fixes(d)
+    if not fixes:
+        die(f"{d / 'work' / 'fixes.tsv'} に規則がありません。")
+
+    entries = load_srt(src)
+    before = [e.text for e in entries]
+    counts = apply_fixes(entries, fixes)
+
+    if not counts:
+        print("当てはまる箇所はありませんでした。")
+        return
+
+    total = sum(counts.values())
+    print(f"{total} 箇所を直します（{len(counts)} 種）")
+    for wrong, n in sorted(counts.items(), key=lambda x: -x[1]):
+        right = next(r for rx, r, w in fixes if w == wrong)
+        print(f"  {wrong:<14} → {right:<14} {n:>4} 箇所")
+
+    # 最初の数件を見せる
+    shown = 0
+    for old, e in zip(before, entries):
+        if old != e.text and shown < 3:
+            print(f"\n  変更前: …{old[:70]}")
+            print(f"  変更後: …{e.text[:70]}")
+            shown += 1
+
+    if args.dry_run:
+        print("\n（--dry-run なので書き込みません）")
+        return
+
+    save_srt(src, entries)
+    print(f"\n書き込みました: {src}")
+    stale = [p for p in ((d / "subs" / "en.prep.srt"), (d / "subs" / "ja.srt"))
+             if p.exists()]
+    if stale:
+        print("  この先は作り直しが必要です:")
+        print(f"    tut prep {rel_name(d)} --force")
+        print(f"    tut translate {rel_name(d)} --force")
+
+
+def cmd_fetch(args):
+    name = cmd_get(args)
+    args.name = name
+    args.force = args.allow_gaps = args.no_reencode = False
+    cmd_merge(args)
+
+
+USAGE_TOKENS = re.compile(r"Tokens:\s*([\d,]+)\s*\+\s*([\d,]+)\s*=\s*([\d,]+)")
+USAGE_WASTED = re.compile(r"Wasted:.*?=\s*([\d,]+)\s+(\d+)%")
+USAGE_CACHED = re.compile(r"Cached:.*?=\s*([\d,]+)")
+
+
+def _num(s):
+    return int(s.replace(",", ""))
+
+
+def parse_usage(text):
+    """翻訳ツールの出力から、最後に報告されたトークン使用量を拾う。"""
+    out = {}
+    t = USAGE_TOKENS.findall(text)
+    if t:
+        out["in"], out["out"], out["total"] = (_num(x) for x in t[-1])
+    w = USAGE_WASTED.findall(text)
+    if w:
+        out["wasted"], out["wasted_pct"] = _num(w[-1][0]), int(w[-1][1])
+    c = USAGE_CACHED.findall(text)
+    if c:
+        out["cached"] = _num(c[-1])
+    return out
+
+
+PRICE_FILE = Path.home() / ".tut-prices.json"
+
+PRICE_TEMPLATE = {
+    "_comment": "100万トークンあたりのドル単価。公式の料金ページを見て埋める。"
+                " cached_in は入力キャッシュの単価（省略すると in の1割で計算）。",
+    "gpt-5.6-terra": {"in": 0.0, "out": 0.0},
+}
+
+
+def load_prices():
+    if not PRICE_FILE.exists():
+        return {}
+    try:
+        d = json.loads(PRICE_FILE.read_text(encoding="utf-8"))
+        return {k: v for k, v in d.items()
+                if isinstance(v, dict) and not k.startswith("_")}
+    except Exception as e:
+        print(f"警告: {PRICE_FILE} を読めません ({e})", file=sys.stderr)
+        return {}
+
+
+def estimate_cost(model, usage, prices):
+    """トークン量と単価から、この実行にかかった金額を出す。"""
+    p = prices.get(model)
+    if not p or not usage.get("in"):
+        return None
+    pin, pout = float(p.get("in", 0)), float(p.get("out", 0))
+    pcached = float(p.get("cached_in", pin * 0.1))
+    cached = usage.get("cached", 0) or 0
+    fresh = max(0, usage["in"] - cached)
+    return (fresh * pin + cached * pcached
+            + (usage.get("out", 0)) * pout) / 1_000_000
+
+
+def split_model(spec):
+    """`名前@URL` を分解する。URLを付けるとそのエンドポイントに向ける。
+
+    例: qwen3:14b@http://localhost:11434/v1
+    """
+    if "@http" in spec:
+        name, url = spec.split("@http", 1)
+        return name.strip(), "http" + url.strip()
+    return spec.strip(), None
+
+
+def cmd_bench(args):
+    """同じ抜粋を複数のモデルで訳して比べる。
+
+    1話まるごと試すと1本あたり100円を超えるので、数十行で判断する。
+    見るのは訳の質だけでなく、行数を守れるか（守れないとバッチが
+    丸ごと捨てられてコストが跳ねる）とトークンの無駄。
+    """
+    need("node")
+    d = course_dir(args.name)
+    src = d / "subs" / "en.prep.srt"
+    if not src.exists():
+        src = d / "subs" / "en.srt"
+    if not src.exists():
+        die("英語字幕がありません。先に `tut subs` を実行してください。")
+
+    repo = CFG["translator"]
+    cli = Path(repo) / "cli" / "translator.mjs" if repo else None
+    if not cli or not cli.exists():
+        die("翻訳ツールが未設定です。`tut config --set translator=<パス>`")
+
+    specs = [m.strip() for m in args.models.split(",") if m.strip()]
+    if not specs:
+        die("--models にモデル名をカンマ区切りで指定してください。")
+
+    entries = load_srt(src)
+    start = max(0, args.start)
+    slice_ = entries[start:start + args.lines]
+    if not slice_:
+        die(f"{src.name} に {start}行目以降がありません（全 {len(entries)} 行）。")
+
+    bench = d / "work" / "bench"
+    bench.mkdir(parents=True, exist_ok=True)
+    test_srt = bench / "input.srt"
+    save_srt(test_srt, slice_)
+
+    instruction = build_instruction(d, CFG["translate_to"])
+    prices = load_prices()
+    if not prices and not PRICE_FILE.exists():
+        PRICE_FILE.write_text(
+            json.dumps(PRICE_TEMPLATE, ensure_ascii=False, indent=2),
+            encoding="utf-8")
+        print(f"単価表のひな形を作りました: {PRICE_FILE}")
+        print("  埋めると、実費と1本あたりの見積もりが出ます。\n")
+
+    # 用語は「原文に出てくるもの」だけを見る。
+    # 出てこない語まで数えると、守れていないように見えてしまう。
+    src_text = " ".join(e.text for e in slice_).lower()
+    terms = [w for w in glossary_terms(d).split()
+             if len(w) > 2 and w.lower() in src_text]
+
+    slice_sec = (slice_[-1].end - slice_[0].start) / 1000
+    print(f"{len(slice_)} 行（{start + 1}〜{start + len(slice_)}行目"
+          f" / 映像 {hms(slice_sec)}）を {len(specs)} モデルで比較します")
+    print(f"  原文に出てくる用語 {len(terms)} 語を追跡: "
+          f"{', '.join(terms[:8])}{' …' if len(terms) > 8 else ''}\n")
+
+    results = []
+    for spec in specs:
+        name, url = split_model(spec)
+        out_srt = bench / f"{sanitize(name)}.srt"
+        for f in bench.glob("input.srt.progress_*.csv"):
+            f.unlink()
+        if out_srt.exists():
+            out_srt.unlink()
+
+        cmd = ["node", str(cli), "--input", str(test_srt), "--output", str(out_srt),
+               "-m", name, "-s", instruction, "--structured", args.structured]
+        temp = str(CFG["temperature"]).strip()
+        if temp:
+            cmd += ["-t", temp]
+        eff = str(CFG["reasoning_effort"]).strip()
+        if eff:
+            cmd += ["--reasoning_effort", eff]
+        cmd += ["-c", str(CFG["translate_context"])]
+        batches = str(CFG["translate_batch_sizes"]).strip()
+        if batches:
+            cmd += ["-b", batches]
+
+        env = os.environ.copy()
+        if url:
+            env["OPENAI_BASE_URL"] = url
+            env.setdefault("OPENAI_API_KEY", "local")
+
+        print(f"── {name}{f'  @{url}' if url else ''} ──")
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, cwd=repo, capture_output=True, env=env,
+                               text=True, encoding="utf-8", errors="replace",
+                               timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            print(f"  時間切れ（{args.timeout}秒）\n")
+            results.append({"model": name, "error": "timeout"})
+            continue
+        elapsed = time.time() - t0
+        log = (p.stdout or "") + (p.stderr or "")
+
+        if not out_srt.exists():
+            print("  失敗（出力が作られませんでした）")
+            print(f"  {log.strip()[-300:]}\n")
+            results.append({"model": name, "error": "failed"})
+            continue
+
+        got = load_srt(out_srt)
+        if not got:
+            hint = ""
+            for key in ("BadRequestError", "NotFoundError", "AuthenticationError",
+                        "RateLimitError", "does not exist", "Unsupported value",
+                        "insufficient_quota", "model_not_found", "ECONNREFUSED"):
+                i = log.find(key)
+                if i >= 0:
+                    hint = log[i:i + 220].split("\n")[0]
+                    break
+            print("  0 行（訳文が空です）")
+            print(f"  {hint or log.strip()[-300:] or '出力なし'}\n")
+            results.append({"model": name, "error": "empty"})
+            continue
+
+        out_text = "\n".join(e.text for e in got).lower()
+        kept = sum(1 for w in terms if w.lower() in out_text)
+        lens = [len(e.text) for e in got]
+        u = parse_usage(log)
+        cost = estimate_cost(name, u, prices)
+        r = {
+            "model": name, "n": len(got), "want": len(slice_),
+            "chars": sum(lens) // max(1, len(lens)),
+            "terms": f"{kept}/{len(terms)}" if terms else "—",
+            "sec": elapsed, "wasted": u.get("wasted_pct"),
+            "tok_in": u.get("in"), "tok_out": u.get("out"),
+            "cached": u.get("cached"), "cost": cost,
+        }
+        results.append(r)
+        w = f" / Wasted {r['wasted']}%" if r["wasted"] is not None else ""
+        c = f" / ${cost:.4f}" if cost else ""
+        print(f"  {len(got)}/{len(slice_)} 行 / 平均 {r['chars']} 文字"
+              f" / 用語 {r['terms']} / {elapsed:.0f}秒{w}{c}\n")
+
+    print("\n" + "=" * 82)
+    print(f"{'MODEL':<24} {'行数':>6} {'文字':>5} {'用語':>6} {'Wasted':>7}"
+          f" {'入力tok':>9} {'出力tok':>8} {'秒':>4} {'実費':>9} {'1時間':>8}")
+    print("-" * 82)
+    for r in results:
+        if r.get("error"):
+            print(f"{r['model']:<24} {r['error']:>6}")
+            continue
+        ok = "ok" if r["n"] == r["want"] else f"{r['n']}/{r['want']}"
+        cost = f"${r['cost']:.4f}" if r["cost"] else "-"
+        # 抜粋の映像尺から1時間あたりに引き伸ばす（履歴のぶん実際はもう少し高い）
+        hourly = (f"${r['cost'] * 3600 / slice_sec:.2f}"
+                  if r["cost"] and slice_sec else "-")
+        print(f"{r['model']:<24} {ok:>6} {r['chars']:>5} {r['terms']:>6}"
+              f" {str(r['wasted'] if r['wasted'] is not None else '-') + '%':>7}"
+              f" {r['tok_in'] or '-':>9} {r['tok_out'] or '-':>8}"
+              f" {r['sec']:>4.0f} {cost:>9} {hourly:>8}")
+    print("=" * 82)
+    if any(r.get("cost") for r in results):
+        print("※ 1時間は抜粋からの概算。本番は履歴が積もるぶん、これより高くなる。")
+
+    # 積み上げて後から見返せるようにする
+    hist = bench / "history.tsv"
+    new = not hist.exists()
+    with hist.open("a", encoding="utf-8") as f:
+        if new:
+            f.write("date\tmodel\tstructured\teffort\tlines\tok\tchars"
+                    "\tterms\twasted\ttok_in\ttok_out\tsec\tcost\n")
+        for r in results:
+            if r.get("error"):
+                continue
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{r['model']}\t"
+                    f"{args.structured}\t{CFG['reasoning_effort']}\t{r['want']}\t"
+                    f"{r['n']}\t{r['chars']}\t{r['terms']}\t{r['wasted']}\t"
+                    f"{r['tok_in']}\t{r['tok_out']}\t{r['sec']:.0f}\t"
+                    f"{r['cost'] or ''}\n")
+
+    ok_models = [r["model"] for r in results if not r.get("error")]
+    if not ok_models:
+        print("\n比較できる結果がありません。")
+        return
+
+    loaded = {n: load_srt(bench / f"{sanitize(n)}.srt") for n in ok_models}
+    cmp_path = bench / "compare.txt"
+    with cmp_path.open("w", encoding="utf-8") as f:
+        f.write(f"{len(slice_)} 行 / {', '.join(ok_models)}\n\n")
+        for i, e in enumerate(slice_):
+            f.write(f"[{start + i + 1}] {ms_to_tc(e.start)}\n")
+            f.write(f"  EN      {e.text}\n")
+            for n in ok_models:
+                v = loaded[n]
+                f.write(f"  {n[:14]:<14}"
+                        f"{v[i].text if i < len(v) else '（行が足りません）'}\n")
+            f.write("\n")
+
+    idx = sorted(range(len(slice_)), key=lambda i: -len(slice_[i].text))[:3]
+    print("\n── 訳し比べ（抜粋）──")
+    for i in sorted(idx):
+        print(f"\n[{start + i + 1}] {slice_[i].text[:78]}")
+        for n in ok_models:
+            v = loaded[n]
+            t = v[i].text if i < len(v) else "（行が足りません）"
+            print(f"  {n[:14]:<14}{t[:70]}")
+
+    print(f"\n全文: {cmp_path}")
+    print(f"履歴: {hist}")
+    print("決めたら: tut config --set translate_model=<モデル名>")
+
+
+def playlist_items(url):
+    """プレイリストの各動画を (URL, タイトル) で返す。"""
+    try:
+        out = subprocess.run(
+            yt_base() + ["--flat-playlist", "--print", "%(url)s\t%(title)s", url],
+            capture_output=True, text=True, check=True, timeout=300).stdout
+    except subprocess.CalledProcessError as e:
+        die(f"プレイリストを読めませんでした。\n  {e.stderr[:200] if e.stderr else ''}")
+    items = []
+    for line in out.splitlines():
+        if "\t" in line:
+            u, t = line.split("\t", 1)
+            if u.strip():
+                items.append((u.strip(), t.strip()))
+    return items
+
+
+EP_RE = re.compile(r"\b(?:E|EP|Episode|Part|pt\.?)\s*(\d{1,3})\b", re.IGNORECASE)
+
+
+def episode_label(title, index, prefix):
+    """タイトルから E03 のような話数を拾う。無ければ通し番号。"""
+    m = EP_RE.search(title)
+    n = int(m.group(1)) if m else index
+    return f"{prefix}{n:02d}"
+
+
+def cmd_series(args):
+    """プレイリストを、1話ずつ別コースとして取得する。
+
+    26話を1本に結合しても扱えないので、話ごとに独立した
+    コースにして、シリーズ名のフォルダにまとめる。
+    """
+    need("yt-dlp")
+    items = playlist_items(args.url)
+    if not items:
+        die("プレイリストに動画が見つかりません。")
+
+    if args.items:
+        keep = parse_items_spec(args.items)
+        items = [(u, t) for i, (u, t) in enumerate(items, 1) if i in keep]
+
+    print(f"{len(items)} 本を {BASE / sanitize(args.name)}/ 以下に分けます\n")
+    plan = []
+    for i, (u, t) in enumerate(items, 1):
+        label = episode_label(t, i, args.prefix)
+        plan.append((f"{args.name}/{label}", u, t))
+        print(f"  {label}  {t[:64]}")
+
+    if args.dry_run:
+        print("\n（--dry-run なので取得しません）")
+        return
+
+    class A:
+        pass
+
+    print()
+    for n, (name, u, t) in enumerate(plan, 1):
+        d = course_dir(name)
+        if stage_state(d).get("get") if d.is_dir() else False:
+            print(f"═══ {name}（取得済み・スキップ）═══")
+            continue
+        print(f"\n═══ {name}  ({n}/{len(plan)}) ═══")
+        a = A(); a.url = u; a.name = name
+        a.sleep = args.sleep; a.passes = args.passes; a.format = args.format
+        try:
+            cmd_get(a)
+        except SystemExit:
+            print(f"  {name} で止まりました。あとで再実行できます。")
+
+    print(f"\n完了。`tut ls` で一覧、`tut run <名前>` で先に進めます。")
+
+
+# ══════════════════════════════════════════════
+
+def main():
+    ap = argparse.ArgumentParser(
+        prog="tut",
+        description="動画を入手して、日本語字幕と吹き替えを付けるまで")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def get_args(p):
+        p.add_argument("url")
+        p.add_argument("-n", "--name", help="コース名（省略時はタイトルから推測）")
+        p.add_argument("--items", help="対象パートを絞る（例: 136-167 や 1,3,5-7）")
+        p.add_argument("--sleep", type=int, help="パート間の待機秒")
+        p.add_argument("--passes", type=int, help="欠けを拾い直す最大回数")
+        p.add_argument("-f", "--format", help="yt-dlp のフォーマット指定")
+
+    p = sub.add_parser("get", help="ダウンロード（中断・再開可）")
+    get_args(p); p.set_defaults(func=cmd_get)
+
+    p = sub.add_parser("fetch", help="get + merge")
+    get_args(p); p.set_defaults(func=cmd_fetch)
+
+    p = sub.add_parser("merge", help="分割された動画を1本に")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--no-reencode", action="store_true")
+    p.add_argument("--allow-gaps", action="store_true", help="欠けたまま結合")
+    p.set_defaults(func=cmd_merge)
+
+    p = sub.add_parser("subs", help="文字起こし（必要なら公式字幕も）")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--lang", help="言語コード（既定 en）")
+    p.add_argument("--official", action="store_true",
+                   help="先に公式字幕を探す（見つかれば文字起こし不要）")
+    p.add_argument("--force-whisper", action="store_true",
+                   help="公式字幕を無視して文字起こしする")
+    p.set_defaults(func=cmd_subs)
+
+    p = sub.add_parser("fix", help="置換表で文字起こしの決まった誤りを直す")
+    p.add_argument("name")
+    p.add_argument("--dry-run", action="store_true", help="変更点を見るだけ")
+    p.set_defaults(func=cmd_fix)
+
+    p = sub.add_parser("prep", help="1エントリ＝1文に整形")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--max-entries", type=int)
+    p.add_argument("--max-chars", type=int)
+    p.add_argument("--max-sec", type=int)
+    p.set_defaults(func=cmd_prep)
+
+    p = sub.add_parser("translate", help="日本語化")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--structured", default="array",
+                   choices=["array", "object", "timestamp", "none"])
+    p.add_argument("--context", type=int, help="履歴のトークン予算（0で上限なし）")
+    p.add_argument("--batch-sizes", help='例: "[40,30,20,10]"')
+    p.add_argument("--temperature", help="推論モデルは 1 のみ可")
+    p.set_defaults(func=cmd_translate)
+
+    p = sub.add_parser("tts", help="VOICEVOXで行ごとに音声化")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true", help="既存の音声も作り直す")
+    p.add_argument("--speaker", type=int)
+    p.add_argument("--max-speed", type=float)
+    p.add_argument("--jobs", type=int, help="並列数（既定4、8だとエンジンが落ちる）")
+    p.add_argument("--limit", type=int, help="先頭N行だけ作る（試聴用）")
+    p.add_argument("--no-merge", action="store_true",
+                   help="字幕どおり1行ずつ合成する（発話をまとめない）")
+    p.set_defaults(func=cmd_tts)
+
+    p = sub.add_parser("fit", help="尺に収まらない行を洗い出す")
+    p.add_argument("name")
+    p.add_argument("--max-speed", type=float)
+    p.set_defaults(func=cmd_fit)
+
+    p = sub.add_parser("assemble", help="1本の音声トラックに組む")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=cmd_assemble)
+
+    p = sub.add_parser("mux", help="動画の音声を差し替える")
+    p.add_argument("name")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--no-subs", action="store_true", help="字幕トラックを入れない")
+    p.set_defaults(func=cmd_mux)
+
+    p = sub.add_parser("series", help="プレイリストを1話ずつ別コースに分けて取得")
+    p.add_argument("url")
+    p.add_argument("-n", "--name", required=True, help="シリーズ名（フォルダ名）")
+    p.add_argument("--prefix", default="E", help="話数の接頭辞（既定 E）")
+    p.add_argument("--items", help="対象を絞る（例: 1-5 や 3,7,12）")
+    p.add_argument("--dry-run", action="store_true", help="割り当てだけ見る")
+    p.add_argument("--sleep", type=int)
+    p.add_argument("--passes", type=int)
+    p.add_argument("-f", "--format")
+    p.set_defaults(func=cmd_series)
+
+    p = sub.add_parser("bench", help="同じ抜粋を複数モデルで訳して比べる")
+    p.add_argument("name")
+    p.add_argument("--models", required=True,
+                   help="カンマ区切り。例: gpt-5.6-terra,gpt-5-mini")
+    p.add_argument("--lines", type=int, default=60, help="試す行数（既定60）")
+    p.add_argument("--start", type=int, default=100,
+                   help="何行目から取るか（既定100。冒頭は挨拶で参考にならない）")
+    p.add_argument("--structured", default="array",
+                   choices=["array", "object", "timestamp", "none"])
+    p.add_argument("--timeout", type=int, default=600, help="1モデルの上限秒")
+    p.set_defaults(func=cmd_bench)
+
+    p = sub.add_parser("run", help="未完了の段階を順に実行")
+    p.add_argument("name")
+    p.add_argument("--yes", action="store_true", help="課金の確認を省く")
+    p.set_defaults(func=cmd_run)
+
+    p = sub.add_parser("ls", help="コース一覧と進行状況")
+    p.set_defaults(func=cmd_ls)
+
+    p = sub.add_parser("info", help="1コースの詳細")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_info)
+
+    p = sub.add_parser("voices", help="VOICEVOXの話者一覧")
+    p.set_defaults(func=cmd_voices)
+
+    p = sub.add_parser("config", help="設定の確認と変更")
+    p.add_argument("--set", action="append", metavar="KEY=VALUE")
+    p.set_defaults(func=cmd_config)
+
+    p = sub.add_parser("init", help="フォルダだけ作る")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_init)
+
+    args = ap.parse_args()
+    try:
+        args.func(args)
+    except KeyboardInterrupt:
+        print("\n中断しました。同じコマンドで再開できます。", file=sys.stderr)
+        sys.exit(130)
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()
