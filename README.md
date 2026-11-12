@@ -8,6 +8,7 @@
 字幕      tut subs <NAME>             公式字幕、無ければWhisperで文字起こし
           tut prep <NAME>             1エントリ＝1文に整形
           tut translate <NAME>        日本語化
+          tut check <NAME>            日本語字幕に残った英語を洗い出す
 吹き替え  tut tts <NAME>              VOICEVOXで行ごとに音声化
           tut fit <NAME>              尺に収まらない行を洗い出す
           tut assemble <NAME>         1本の音声トラックに組む
@@ -19,6 +20,37 @@
 ほかに `fetch`（get + merge）、`series`（プレイリストを1話ずつ別コースに）、
 `fix`（置換表の当て直し）、`bench`（翻訳モデルの比較）、`init` がある。
 詳細は `tut <コマンド> --help`。
+
+### 訳し残しの検査
+
+`tut check` は `subs/ja.srt` に残った英語のうち、用語集（`glossary.txt`）に無いものを
+`work/untranslated.txt` に書き出す。`translate` の最後にも自動で走る。
+変数（`@P`）、関数呼び出し、略語（VEX, SOP）、1文字の名前は数えない。
+
+- 残したい語（ノード名など）は `glossary.txt` に足すと、次から数えなくなる。
+- `tut bench` の「英語残り」列は同じ検査の結果で、指示やモデルを数十行で比べるときの物差しになる。
+
+### 翻訳の指示（`translate_style`）
+
+| 値 | 内容 |
+| --- | --- |
+| `legacy`（既定） | 従来どおり。用語集の指示と語をそのまま並べる |
+| `strict` | 語を「名前は英語のまま / 概念語はカタカナ / それ以外は訳す」の3つに分けさせる |
+
+`strict` は、訳すべき語（default behavior など）まで英語で残るのを防ぐためのもの。
+
+- **名前**（ノード・パラメータ・関数・UIの文言・コード）は英語のまま。カタカナにもしない（Scatter、Copy to Points）。
+  用語集の語のうち、その動画の英語字幕に実際に出てくるものだけを指示に載せる。
+- **概念語**はカタカナ。既定は attribute, point, vertex, primitive, geometry, node, parameter, mesh, polygon, viewport。
+  `glossary.txt` に `edge = エッジ` と書けば足せる。`node = -` で外せる。
+- **それ以外**は日本語に訳す。
+
+同じ抜粋を両方の指示で訳して比べる:
+
+```sh
+tut bench <NAME> --models gpt-5.6-terra,gpt-6.1-terra --styles legacy,strict
+tut config --set translate_style=strict      # 決めたら
+```
 
 ## リポジトリの中身
 
