@@ -1,0 +1,3074 @@
+kind	label	node_types	example_type	example_parm
+parm	Output Colorspace	234	additionalrendervars	dooutputcs#
+parm	Precision	160	karmarendersettings	hitPprecision
+parm	Split per LPE Tag	148	additionalrendervars	split#
+parm	Label	122	componentgeometryvariants	labelparm
+parm	Enable	96	additionalrendervars	enable#
+parm	Primitives	89	assetreference	primpattern#
+parm	Value	87	configurestage	resolvercontextstringvalue#
+parm	Pixel Filter	79	karmarendersettings	pixelfilter
+parm	Start/End/Inc	75	attribvop	sample_f
+parm	Primitive Path	73	addvariant	primpath
+parm	Scale	64	assetreference	s
+parm	Color	63	basiscurves	xn__primvarsdisplayColor_control_qmb
+parm	Samples	63	attribvop	sample_count
+parm	Parent Primitive Type	60	addvariant	parentprimtype
+parm	Always Include Frame Sample	59	attribvop	sample_includeframe
+parm	Camera Prim	59	attribvop	sample_cameraprim
+parm	Shutter	59	attribvop	sample_shuttermode
+parm	Shutter Open/Close	59	attribvop	sample_shutterrange
+parm	Subframe Sampling	58	attribvop	sample_subframeenable
+folder	Subframe Sampling	58	attribvop	sample_subframegroup
+folder	Frame Range/Subframes	55	attribvop	sample_group
+parm	Sampling Behavior	55	attribvop	sample_behavior
+parm	Rotate	51	assetreference	r
+parm	Translate	49	assetreference	t
+parm	Primitive Kind	43	addvariant	primkind
+parm	Primitive Type	42	basiscurves	primtype
+parm	Uniform Scale	42	assetreference	scale
+parm	Action	41	basiscurves	createprims
+parm	Pivot Translate	40	assetreference	p
+parm	Shear	40	assetreference	shear
+parm	Pivot Rotate	39	assetreference	pr
+parm	Primitive Specifier	39	basiscurves	specifier
+parm	Rotate Order	39	assetreference	rOrd
+parm	Transform Order	39	assetreference	xOrd
+parm	Initialize Parameters	36	basiscurves	initforedit
+folder	Pivot Transform	35	assetreference	pivotxform
+parm	Class Ancestor	31	basiscurves	classancestor
+parm	Type	31	assignprototypes	instancertype
+parm	Intensity	29	distantlight	intensity_control
+parm	Name	29	additionalrendervars	name#
+parm	Exposure	28	camera	exposure_control
+parm	Primitive Count	27	basiscurves	primcount
+parm	Transform	25	assetreference	xn__xformOptransform_51a
+folder	Create Primitives	24	basiscurves	createprimsgroup2
+parm	Distance	23	componentoutput	dist
+parm	Option Value	20	componentoutput	optionstrvalue#
+parm	Double Sided	18	basiscurves	doubleSided_control
+parm	Sample Blending	18	additionalrendervars	filter#
+folder	Transform	18	assetreference	folder0_1
+parm	Angle	17	distantlight	angle_control
+parm	Normalize	17	distantlight	normalize_control
+parm	Opacity	17	basiscurves	xn__primvarsdisplayOpacity_control_zpb
+parm	Camera	16	autoselectlod	camera
+parm	Omit LPE Tags	16	additionalrendervars	doomitlpes
+parm	Seed	16	copytopoints	seed
+folder	Advanced	15	componentgeometry	folder1_2
+parm	Custom Data Value	15	componentgeometry	customdatastrvalue#
+parm	Diffuse Multiplier	15	distantlight	diffuse
+parm	Mode	15	componentoutput	thumbnailmode
+parm	Show in Viewport Camera Menu	15	camera	xn__houdiniinviewermenu_control_2kb
+parm	Specular Multiplier	15	distantlight	specular
+parm	Make Instanceable	14	assetreference	instanceable
+parm	Method	14	assignmaterial	bindmethod#
+parm	Operator Order	14	distantlight	xn__xformOptransform_control_6fb
+parm	Post-Frame Script	14	componentoutput	tpostframe
+parm	Post-Render Script	14	componentoutput	tpostrender
+parm	Pre-Frame Script	14	componentoutput	tpreframe
+parm	Pre-Render Script	14	componentoutput	tprerender
+parm	Radius	14	capsule	radius
+parm	Reference Type	14	copytopoints	protoreftype
+parm	Resolution	14	componentoutput	res
+folder	Sampling	14	camera	folder1_3
+parm	Format	13	additionalrendervars	format#
+parm	Height	13	capsule	height
+parm	Import as Single Element Array	13	apexsoprigbuilder	constantattribs
+parm	Import as Single Value	13	apexsoprigbuilder	scalarconstantattribs
+parm	Purpose	13	assignmaterial	bindpurpose#
+parm	SOP Path	13	copytopoints	pointsoppath
+parm	Source	13	assetreference	inputsrc
+parm	Texture	13	distantlight	xn__texturefile_control_16a
+parm	USD Custom Attributes	13	apexsoprigbuilder	customattribs
+parm	Attributes	12	apexsoprigbuilder	attribs
+parm	Choose Resolution	12	karmarenderproducts	resolutionMenu
+parm	Color Temperature	12	distantlight	colorTemperature
+parm	Compute Extent Attribute	12	capsule	computeextents
+parm	Diffuse	12	backgroundplate	diffuse
+parm	Enable Color Temperature	12	distantlight	enableColorTemperature
+parm	Enable Import as Single Element Array	12	apexsoprigbuilder	enable_constantattribs
+parm	Enable Import as Single Value	12	apexsoprigbuilder	enable_scalarconstantattribs
+parm	Enable USD Custom Attributes	12	apexsoprigbuilder	enable_customattribs
+parm	File	12	distantlight	xn__shapingiesfile_control_xcbd
+parm	Focus	12	distantlight	focusenable
+parm	Icon	12	collection	seticon
+parm	Indexed Attributes	12	apexsoprigbuilder	indexattribs
+parm	Look Up Axis	12	followpathconstraint	lookupaxisx
+parm	Reference Primitive Path	12	assetreference	filerefprimpath
+parm	Translate UV Attribute to ST	12	apexsoprigbuilder	translateuvtost
+parm	xformOp:transform	12	assetreference	xn__xformOptransform_control_6fb
+parm	Display	11	dopnet	tdisplay
+parm	Enable Attributes	11	apexsoprigbuilder	enable_attribs
+parm	Instances	11	assignprototypes	instances
+parm	Normalize Power	11	distantlight	normalize
+parm	Output Picture	11	karmacryptomatte	cryptopicture
+parm	Scale Guide Geometry	11	camera	xn__houdiniguidescale_s3a
+parm	Width	11	distantlight	width_control
+parm	Beauty	10	karmarendersettings	beauty
+parm	Boolean Attributes	10	apexsoprigbuilder	boolattribs
+parm	Combined Diffuse	10	karmarendersettings	combineddiffuse
+parm	Direct Diffuse	10	karmarendersettings	directdiffuse
+parm	Enable Boolean Attributes	10	apexsoprigbuilder	enable_boolattribs
+parm	Enable Indexed Attributes	10	apexsoprigbuilder	enable_indexattribs
+parm	Enable Translate UV Attribute to ST	10	apexsoprigbuilder	enable_translateuvtost
+parm	Falloff Gamma	10	distantlight	xn__shadowfalloffGamma_control_fjb
+parm	Falloff Start Distance	10	distantlight	xn__shadowfalloff_control_99a
+parm	Indirect Diffuse	10	karmarendersettings	indirectdiffuse
+folder	Karma	10	additionalrendervars	folder0_#_2
+parm	Material Path	10	assignmaterial	matspecpath#
+parm	Multi Sampled	10	additionalrendervars	multisampled#
+folder	Number of Options	10	componentoutput	optioncount
+parm	Option Name	10	componentoutput	optionname#
+parm	Option Type	10	componentoutput	optiontype#
+parm	Planes	10	karmarendersettings	ocio_planes#
+parm	Portals	10	domelight	portals_control
+parm	Prefix Subsets with Attribute Name	10	componentgeometry	prefixpartitionsubsets
+parm	Reference Primitive	10	assetreference	filerefprim
+parm	Source Name	10	additionalrendervars	sourceName#
+parm	Source Type	10	additionalrendervars	sourceType#
+parm	Subset Attributes	10	componentgeometry	partitionattribs
+parm	Subset Groups	10	componentgeometry	subsetgroups
+parm	Up Vector	10	camera	upvec
+parm	houdini:guidescale	10	camera	xn__houdiniguidescale_control_thb
+parm	AOVs	9	imagefilter	aovs
+parm	Albedo	9	karmarendersettings	albedo
+parm	BSDF Labelled 'coat'	9	karmarendersettings	coat
+parm	BSDF Labelled 'sss'	9	karmarendersettings	sss
+folder	Base Properties	9	distantlight	folder_transform_1
+parm	Beauty Unshadowed	9	karmarendersettings	beautyunshadowed
+parm	Combined Diffuse Unshadowed	9	karmarendersettings	combineddiffuseunshadowed
+parm	Combined Emission	9	karmarendersettings	combinedemission
+parm	Combined Glossy Reflection	9	karmarendersettings	combinedglossyreflection
+parm	Combined Volume	9	karmarendersettings	combinedvolume
+parm	Data Window NDC	9	karmarenderproducts	dataWindowNDC
+parm	Depth (Camera Space)	9	karmarendersettings	hitPz
+parm	Direct Diffuse Unshadowed	9	karmarendersettings	directdiffuseunshadowed
+parm	Direct Emission	9	karmarendersettings	directemission
+parm	Direct Glossy Reflection	9	karmarendersettings	directglossyreflection
+parm	Direct Volume	9	karmarendersettings	directvolume
+parm	Element (Raw Id)	9	karmarendersettings	element
+parm	Enable Prefix Subsets with Attribute Name	9	geometrysequence	enable_prefixpartitionsubsets
+parm	Enable Subset Attributes	9	geometrysequence	enable_partitionattribs
+parm	Enable Subset Groups	9	geometrysequence	enable_subsetgroups
+parm	Glossy Transmission	9	karmarendersettings	glossytransmission
+parm	Group	9	followpathconstraint	group
+parm	Indirect Emission	9	karmarendersettings	indirectemission
+parm	Indirect Glossy Reflection	9	karmarendersettings	indirectglossyreflection
+parm	Indirect Volume	9	karmarendersettings	indirectvolume
+parm	N (Smooth Normal)	9	karmarendersettings	hitN
+parm	Ng (Geometric Normal)	9	karmarendersettings	hitNg
+parm	P (World Space)	9	karmarendersettings	hitP
+parm	Pattern Is USD Path Expression	9	assignmaterial	ispathexpression#
+parm	Pixel Aspect Ratio	9	karmarenderproducts	pixelAspectRatio
+parm	Position	9	dopnet	pos
+parm	Prim Id	9	karmarendersettings	primid
+parm	Reload Files	9	componentgeometry	reload
+parm	Set Default Values	9	geometrysequence	staticattribs
+folder	Shadow	9	distantlight	folder_transform_3
+folder	Source	9	blendconstraint	folder0
+parm	Specular	9	distantlight	specular_control
+parm	Strip Layers Above Layer Breaks	9	componentoutput	striplayerbreaks
+parm	Topology Attributes	9	componentgeometry	topologyhandling
+parm	Treat Polygons as Subdivision Surfaces	9	componentgeometry	polygonsassubd
+parm	Use XformCommonAPI	9	bakeapexscene	usexformcommonapi
+parm	Variant Set	9	addvariant	variantset
+parm	Visible Lights	9	karmarendersettings	visiblelights
+parm	Add Exclusions	8	collection	doexclusions
+folder	Ambient Occlusion	8	karmarendersettings	folder2_1_1
+parm	Angle Scale	8	distantlight	xn__shapingiesangleScale_control_pmbd
+parm	Attribute Name	8	assignmaterial	cvexbinding#_attrib#
+parm	Bottom Barndoor	8	distantlight	barndoorbottom_control
+parm	Bottom Barndoor Edge	8	distantlight	barndoorbottomedge_control
+parm	Checkpoint File	8	dopnet	explicitcachename
+parm	Data Type	8	additionalrendervars	dataType#
+parm	Denoiser	8	karmarendersettings	denoiser
+parm	Enable Set Default Values	8	geometrysequence	enable_staticattribs
+parm	Enable Treat Polygons as Subdivision Surfaces	8	geometrysequence	enable_polygonsassubd
+parm	Filters	8	domelight	filters_control
+parm	Focus Tint	8	distantlight	xn__shapingfocusTint_control_6fb
+parm	Import Frame	8	maskfrombounds	importtime
+parm	Left Barndoor	8	distantlight	barndoorleft_control
+parm	Length	8	distantlight	length_control
+parm	Light Filters	8	distantlight::2.0	xn__lightfilters_lva
+folder	Primitive Definition	8	duplicate	primitivedefinitiongroup
+parm	Primitive Pattern	8	collection	primpattern#
+parm	Reverse Polygon Vertex Ordering	8	componentgeometry	reversepolygons
+parm	Right Barndoor	8	distantlight	barndoorright_control
+parm	Right Barndoor Edge	8	distantlight	barndoorrightedge_control
+folder	Scheduling	8	drawmode	folder3
+folder	Shading	8	houdinioceanprocedural	folder1
+parm	Shadow Pivot	8	distantlight	hasshadowpivot
+parm	Shadow Target	8	distantlight	hasshadowtarget
+parm	Snippet	8	followpathconstraint	positionsnippet
+parm	Softness	8	distantlight	xn__shapingconesoftness_control_2kbe
+parm	Top Barndoor	8	distantlight	barndoortop_control
+parm	Top Barndoor Edge	8	distantlight	barndoortopedge_control
+parm	Use Snippet	8	followpathconstraint	usepositionsnippet
+parm	Allow Instance Proxies in Collection	7	collection	allowinstanceproxies
+parm	Aspect Ratio Conform Policy	7	karmarenderproducts	aspectRatioConformPolicy
+parm	Author Time Samples	7	componentgeometry	authortimesamples
+parm	Axis	7	capsule	axis
+folder	Beauty	7	karmarendersettings	folder0
+parm	Bind Materials	7	componentgeometry	bindmaterials
+parm	ColorTemperature	7	distantlight	colorTemperature_control
+parm	Combined Diffuse Shadow	7	karmarendersettings	combineddiffuseshadow
+parm	Comment	7	configurelayer	comment
+parm	Direct Diffuse Shadow	7	karmarendersettings	directdiffuseshadow
+parm	Enable Set Missing Widths	7	componentgeometry	enable_setmissingwidths
+parm	Enable Topology Attributes	7	geometrysequence	enable_topologyhandling
+parm	EnableColorTemperature	7	distantlight	enableColorTemperature_control
+parm	Expansion Rule	7	collection	expansionrule
+parm	Frame	7	extractinstances	frame
+parm	Geometry	7	componentoutput	variantdefaultgeo
+folder	Geometry	7	hdadynamicpayload	payload_geometry_group_1
+folder	Geometry Handling	7	geometrysequence	folder3
+parm	Handle Missing Files	7	assetreference	handlemissingfiles
+folder	Import Data	7	geometrysequence	folder4
+parm	Import Path Prefix	7	geometrysequence	pathprefix
+parm	Indirect Diffuse Unshadowed	7	karmarendersettings	indirectdiffuseunshadowed
+parm	Initialize Simulation OPs	7	componentoutput	initsim
+parm	Kind Authoring	7	geometrysequence	kindschema
+parm	LPE Tag	7	karmaphysicalsky	sun_lpetag_control
+parm	LPE Tag AOV Limit	7	karmarendersettings	lpeaovlimit
+parm	Manifest File	7	additionalrendervars	cryptomattesidecar#
+parm	Motion Vectors	7	karmarendersettings	motionvectors
+parm	NURBS Curves	7	geometrysequence	nurbscurvehandling
+parm	Offset	7	houdinioceanprocedural	streakoffset
+parm	Packed Primitives	7	componentgeometry	packedhandling
+parm	Post-Frame Script Language	7	componentoutput	lpostframe
+parm	Post-Render Script Language	7	componentoutput	lpostrender
+parm	Pre-Frame Script Language	7	componentoutput	lpreframe
+parm	Pre-Render Script Language	7	componentoutput	lprerender
+parm	Primvar	7	retimeinstances	frameoffsetprimvar
+folder	Rendering	7	karmarendersettings	folder2_1_1_1
+parm	Set Default Primitive	7	configurelayer	setdefaultprim
+parm	Set Missing Widths	7	componentgeometry	setmissingwidths
+parm	Shadow	7	karmarendersettings	shadow
+parm	Target	7	blendconstraint	target
+parm	Time	7	extractinstances	time
+parm	Variant Name	7	assetreference	variantname#
+parm	Velocity	7	karmarendersettings	velocity
+parm	primvars:displayColor	7	capsule	xn__primvarsdisplayColor_control_qmb
+parm	primvars:displayOpacity	7	capsule	xn__primvarsdisplayOpacity_control_zpb
+folder	Albedo	6	karmarendersettings	folder10
+parm	Alfred Style Progress	6	componentoutput	alfprogress
+parm	Allowed Primitive Types	6	editproperties	allowedprimtypes
+parm	Artist	6	karmacryptomatte	xn__driverparametersartist_wcbk
+parm	Asset Info Value	6	configureprimitive	assetinfostrvalue#
+parm	Asset Path Attributes	6	apexsoprigbuilder	assetpathattribs
+parm	Clear Value	6	additionalrendervars	clearvalue#
+parm	Clipping Range	6	camera	clippingRange_control
+parm	Collection Name	6	collection	collectionname
+parm	Color Space	6	configureproperty	colorspace
+parm	Controls...	6	labs::ml_cv_synthetics_karma_rop::1.0	renderdialog
+parm	Cryptomatte	6	additionalrendervars	cryptomatte#
+parm	DWA Compression Level	6	karmacryptomatte	xn__driverparametersOpenEXRdwa_compression_y2bkh
+folder	Dicing	6	houdinioceanprocedural	folder4
+parm	Dicing Camera	6	karmarendersettings	dicingcamera
+folder	Diffuse	6	karmarendersettings	folder1
+parm	Distribution	6	karmaphysicalsky	rayleighdist
+parm	EXR Compression	6	karmacryptomatte	xn__driverparametersOpenEXRcompression_gwbkh
+parm	Enable Asset Path Attributes	6	apexsoprigbuilder	enable_assetpathattribs
+parm	Enable Kind Authoring	6	geometrysequence	enable_kindschema
+parm	Enable NURBS Curves	6	geometrysequence	enable_nurbscurvehandling
+parm	Enable NURBS Surfaces	6	geometrysequence	enable_nurbssurfhandling
+parm	Enable Reverse Polygon Vertex Ordering	6	geometrysequence	enable_reversepolygons
+parm	Enable Set Default Primitive	6	geometrysequence	enable_setdefaultprim
+parm	Enable Subdivision Group	6	geometrysequence	enable_subdgroup
+parm	Enable Unsigned 32-bit Attributes	6	apexsoprigbuilder	enable_uintattribs
+parm	Enable Unsigned 64-bit Attributes	6	apexsoprigbuilder	enable_uint64attribs
+parm	Exclude Primitives	6	collection::2.0	excludepattern#
+parm	Flatten Hierarchy	6	explorevariants::2.0	flatten
+parm	Geometry Path	6	copnet	udimlistgeo
+parm	Ground Albedo	6	karmaphysicalsky	ground_albedo_control
+parm	Hostname	6	karmacryptomatte	xn__driverparametershostname_5fbk
+parm	Import Height Fields as Mesh	6	componentgeometry	heightfieldconvert
+parm	Import Time	6	blendconstraint	importtime
+parm	Invert	6	karmablockerlightfilter	xn__inputsinvert_mva
+parm	Keep Position	6	camera	keepposition
+parm	Kind	6	componentoutput	kind
+folder	Lights and Emission	6	karmarendersettings	folder5
+folder	Limits	6	karmarendersettings	folder9_1
+folder	Materials	6	karmacryptomatte	folder2
+parm	NURBS Surfaces	6	geometrysequence	nurbssurfhandling
+parm	Offscreen Quality	6	houdinicrowdprocedural	offscreenquality
+parm	Open Directory	6	filecache	openfiledir
+parm	Other Primitives	6	geometrysequence	otherprimhandling
+parm	Overlap Limit	6	additionalrendervars	cryptomatterank#
+parm	Override Frame	6	filecache	useframeoverride
+parm	Path Attributes	6	geometrysequence	pathattr
+parm	Prefix Absolute Paths	6	sceneimport::2.0	enable_prefixabsolutepaths
+folder	Reflections and Refractions	6	karmarendersettings	folder2
+parm	Render to MPlay	6	labs::karma::1.0	renderpreview
+parm	Rendersettings Primitive Path	6	backgroundplate	primpath
+parm	Report Network Use	6	componentoutput	reportnetwork
+parm	Resolution Scale	6	liverender	res_scale
+parm	Roll	6	dopnet	roll
+folder	SSS	6	karmarendersettings	folder7
+parm	Save to Disk	6	componentoutput	execute
+parm	Shoulder	6	karmarendersettings	tonemap_shoulder
+parm	Stage Variable Value	6	configurelayer	stagevariablesstrvalue#
+folder	Standard	6	geometrylight	folder0
+parm	Subdivision Group	6	geometrysequence	subdgroup
+parm	Target Source	6	followpathconstraint	targetsource
+parm	Texture Map	6	scatterinstances	scattercountmap
+parm	Time Limit	6	labs::karma::1.0	timelimit
+parm	Toe	6	karmarendersettings	tonemap_toe
+parm	Track Primitive Existence to Set Visibility	6	cache	trackprimexistence
+parm	Twist	6	camera	twist
+parm	Unsigned 32-bit Attributes	6	apexsoprigbuilder	uintattribs
+parm	Unsigned 64-bit Attributes	6	apexsoprigbuilder	uint64attribs
+parm	Vexpression	6	assignmaterial	matspecvexpr#
+folder	Volume	6	karmarendersettings	folder6
+parm	doubleSided	6	capsule	doubleSided_control
+parm	treatAsPoint	6	distantlight	treatAsPoint_control
+parm	Add Distance Fog	5	karmarendersettings	head_addfog
+parm	Ambient Occlusion	5	karmarendersettings	ambientocclusion
+folder	Aspect Ratio	5	karmarendersettings	__imageoutput_4
+parm	Bucket Order	5	karmarendersettings	bucketorder
+parm	Bucket Size	5	karmarendersettings	bucketsize
+parm	Cache Behavior	5	cache	behavior
+parm	Cache Limit	5	karmarendersettings	usecacheratio
+parm	Cache Memory Ratio	5	karmarendersettings	cacheratio
+parm	Cache Size (MB)	5	karmarendersettings	cachesize
+folder	Camera	5	coordsys	folder2_1
+parm	Cancel Render if Missing Texture is Discovered	5	karmarendersettings	abortmissingtexture
+folder	Checkpointing	5	karmarendersettings	rendering8_1_1
+folder	Collection Options	5	karmablockerlightfilter	xn__collectionfilterLink_options_smb
+parm	Color Limit	5	karmarendersettings	colorlimit
+folder	Component Labels	5	karmarendersettings	rendering8_1_4
+parm	Constrain by Maximum Roughness	5	karmarendersettings	constrainmaxrough
+folder	Constraints	5	camera	folder0
+folder	Context Options	5	componentoutput	contextoptions_group2
+parm	Convergence Mode	5	karmarendersettings	convergence_mode
+parm	Create Intermediate Directories	5	filecache	mkpath
+parm	Cull Backface	5	karmarendersettings	cull_backface
+parm	Custom Data Name	5	componentgeometry	customdataname#
+parm	Custom Data Type	5	componentgeometry	customdatatype#
+parm	Custom Data Value is True	5	componentgeometry	customdataboolvalue#
+parm	DCM Render Vars	5	karmarendersettings	dcmvars
+folder	Deep Camera Map	5	karmarendersettings	folder8
+folder	Deep Output	5	karmarendersettings	__imageoutput_3
+parm	Define Only Leaf Primitives	5	geometrysequence	defineonlyleafprims
+parm	Destination Path	5	sceneimport	objdestpath
+parm	Dicing Quality Scale	5	karmarendersettings	dicingqualityscale
+parm	Diffuse Components	5	karmarendersettings	diffusecomponents
+parm	Diffuse Limit	5	karmarendersettings	diffuselimit
+folder	Driver	5	karmarendersettings	rendering8_1_3
+parm	Emission	5	backgroundplate	emission
+parm	Enable Caustics	5	karmarendersettings	causticsenable
+parm	Enable Define Only Leaf Primitives	5	geometrysequence	enable_defineonlyleafprims
+parm	Enable Depth of Field	5	karmarendersettings	enabledof
+parm	Enable Import Height Fields as Mesh	5	geometrysequence	enable_heightfieldconvert
+parm	Enable Indirect Guiding	5	karmarendersettings	guiding_enable
+parm	Enable Look At	5	camera	lookatenable
+parm	Enable Other Primitives	5	geometrysequence	enable_otherprimhandling
+parm	Enable Packed Primitives	5	geometrysequence	enable_packedhandling
+parm	Enable Packed USD Primitives	5	geometrysequence	enable_packedusdhandling
+parm	Enable Path Attributes	5	geometrysequence	enable_pathattr
+parm	Error Message	5	error	errormsg#
+parm	Export Components	5	karmarendersettings	exportcomponents
+parm	Facing Ratio (N.I)	5	karmarendersettings	hitN_facingratio
+parm	Fog Alpha	5	karmarendersettings	head_depthcue_alpha
+parm	Fog Color	5	karmarendersettings	head_depthcue_color
+parm	Fog Distance	5	karmarendersettings	head_depthcue_z
+parm	Frequency	5	houdinioceanprocedural	streakfreq
+parm	Geometric Facing Ratio (Ng.I)	5	karmarendersettings	hitNg_facingratio
+parm	Handle Mismatched Types	5	editproperties	handledisallowedtypes
+parm	Hide Target	5	followpathconstraint	hidetarget
+parm	Image Mode	5	karmarendersettings	imagemode
+parm	Import Group	5	geometrysequence	group
+parm	Import Group Type	5	geometrysequence	grouptype
+parm	Import Render Products From Second Input	5	karmarendersettings	importsecondaryproducts
+parm	Import Render Vars From Second Input	5	karmarendersettings	importsecondaryinputvars
+parm	Indirect Color Limit	5	karmarendersettings	colorlimitindirect
+parm	Indirect Diffuse Shadow	5	karmarendersettings	indirectdiffuseshadow
+parm	Input Space	5	karmarendersettings	ocio_inputspace#
+parm	Instance Velocity Blur	5	karmarendersettings	instance_vblur
+parm	Layer Save Path	5	geometrysequence	savepath
+parm	Light Sampling Mode	5	karmarendersettings	light_sampling_mode
+parm	Light Sampling Quality	5	karmarendersettings	light_sampling_quality
+parm	Look At Position	5	camera	lookatposition
+parm	Look At Primitive	5	camera	lookatprim
+parm	Look At Primitive Position	5	camera	lookatprimpos
+parm	Look At Primitive Rotation	5	camera	lookatprimrot
+parm	Looks	5	karmarendersettings	ocio_looks#
+folder	Meta Data	5	karmacryptomatte	settings3
+parm	Minimum Samples	5	karmarendersettings	oracle_minsamples
+parm	Noise Level	5	karmarendersettings	varianceaa_thresh
+folder	Number of Bindings	5	assignmaterial	cvexbindings#
+folder	Number of Materials	5	assignmaterial	nummaterials
+parm	OCIO Transform	5	karmarendersettings	oracle_ociomode
+parm	Ordered Render Vars	5	karmarenderproducts	doorderedVars_#
+folder	Output	5	explorevariants::2.0	folder1
+parm	Output Checkpoint Files	5	karmarendersettings	outputcheckpoint
+parm	Output Space	5	karmarendersettings	ocio_outputspace#
+parm	Override Camera	5	labs::ml_cv_synthetics_karma_rop::1.0	override_camera
+parm	Override Curves Basis	5	karmarendersettings	curve_basis
+parm	Override Output Image	5	labs::ml_cv_synthetics_karma_rop::1.0	outputimage
+parm	P (Camera Space)	5	karmarendersettings	hitP_camera
+parm	Packed USD Primitives	5	geometrysequence	packedusdhandling
+parm	Parent Primitive Kind	5	duplicate	primkind
+parm	Parent Primitive Path	5	additionalrendervars	parentprimpath
+parm	Per-Object Motion Blur	5	karmarendersettings	mblur
+parm	Pixel Filter Size	5	karmarendersettings	pixelfiltersize
+parm	Pixel Oracle	5	karmarendersettings	oracle
+parm	Preroll/Postroll/Inc	5	labs::ml_cv_synthetics_karma_rop::1.0	foffset
+parm	Primary Samples	5	karmarendersettings	samplesperpixel
+parm	Primitive Purpose	5	collection	primpurpose#
+parm	Progressive Passes	5	karmarendersettings	progressivepasses
+parm	Prototype Index	5	assignprototypes	prototypeindex
+parm	Ray Bias	5	karmarendersettings	raybias
+parm	Ray Distance	5	karmarendersettings	head_ao_distance
+parm	Reflection Limit	5	karmarendersettings	reflectionlimit
+parm	Refract Components	5	karmarendersettings	refractcomponents
+parm	Refraction Limit	5	karmarendersettings	refractionlimit
+parm	Render Light Geometry	5	karmaphysicalsky	renderlightgeo
+parm	Render Points as	5	karmarendersettings	point_style
+parm	Render Settings	5	configurelayer	rendersettings
+parm	Render to Disk	5	labs::karma::1.0	execute
+parm	Reset	5	drawmode	dirtyall
+parm	Resolution Mode	5	karmarendersettings	res_mode
+parm	Resolver Context Asset Path	5	configurestage	resolvercontextassetpath
+parm	Resume From Checkpoint	5	karmarendersettings	resume
+parm	Roughness	5	backgroundplate	rough
+parm	Russian Roulette Cutoff Depth	5	karmarendersettings	russianroulette_cutoff
+parm	SSS Components	5	karmarendersettings	ssscomponents
+parm	SSS Limit	5	karmarendersettings	ssslimit
+parm	Save Frequency	5	karmarendersettings	savefrequency
+parm	Save Style	5	componentoutput	savestyle
+parm	Screendoor Samples	5	karmarendersettings	screendoorlimit
+folder	Scripts	5	filecache	folder9
+parm	Select Input	5	paintinstances	input
+parm	Set Extents	5	configureprimitive	setextents
+parm	Shared Color Limit	5	karmarendersettings	colorlimitindlinked
+parm	Show LOP Stage in SOPs	5	copytopoints	showlopstage
+parm	Simplified Shading	5	karmarendersettings	force_headlight
+parm	Size	5	copnet	plane_size
+parm	Source Instances	5	blendconstraint	sourceinstances
+parm	Spacer	5	backgroundplate	spacer
+parm	Sublayer Style	5	geometrysequence	copycontents
+parm	Texture Coordinates (st)	5	karmarendersettings	hituv
+parm	Time Scale	5	assetreference	timescale
+parm	UV	5	labs::karma::1.0	hituv
+parm	Up Vector Method	5	camera	upvecmethod
+parm	Use Albedo	5	karmarendersettings	denoise_usealbedo
+parm	Use N Input	5	karmarendersettings	denoise_useN
+parm	Valid Frame Range	5	labs::ml_cv_synthetics_karma_rop::1.0	trange
+parm	Variance Threshold	5	karmarendersettings	oracle_variance
+parm	Variant Set Name	5	configurestage	variantselectionset#
+parm	Velocity Blur	5	karmarendersettings	vblur
+parm	View	5	karmarendersettings	oracle_ocioview
+parm	Volume Components	5	karmarendersettings	volumecomponents
+parm	Volume Limit	5	karmarendersettings	volumelimit
+parm	Volume Step Rate	5	karmarendersettings	volumesteprate
+parm	axis	5	capsule	axis_control
+parm	height	5	capsule	height_control
+parm	light:filters	5	distantlight::2.0	xn__lightfilters_control_m8a
+parm	usedicingcamera	5	karmarendersettings	usedicingcamera
+parm	AOV Name	4	shotoutput	husk_sc_in#_aov#
+parm	Absorption	4	karmaphysicalsky	mieabsorpcol
+parm	Adjust Transforms for Input Hierarchy	4	geometrysequence	adjustxformsforinput
+parm	Animation Save Path	4	apexanimate	animsavepath
+parm	Append to Log Instead of Overwriting	4	labs::karma::1.0	logappend
+parm	Apply	4	edit	apply
+parm	Apply Transform from Parameters	4	edit	applyparmxform
+parm	Asset Dependencies	4	componentoutput	setassetdependencies
+parm	Asset Identifier	4	componentoutput	setassetidentifier
+parm	Asset Name	4	componentoutput	setassetname
+parm	Asset Version	4	componentoutput	setassetversion
+parm	Attribute	4	retimeinstances	frameoffsetattrib
+parm	Auto-fill Materials	4	Labs::biome_plant_scatter_import::1.0	fillmaterials
+parm	Autobind by Name	4	assignmaterial	cvexautobind#
+parm	Automatic Headlight Creation	4	labs::karma::1.0	autoheadlight
+folder	Background	4	backgroundplate	folder0
+parm	Base Name	4	filecache	basename
+parm	Bias	4	houdinioceanprocedural	streakbias
+parm	Bottom Radius	4	capsule::2.0	radiusBottom_control
+parm	Bounding Box Center	4	collection	bboxcenter#
+parm	Bounding Box Rule	4	collection	bboxcontainment#
+parm	Bounding Box Size	4	collection	bboxsize#
+parm	Bypass Primitives	4	edit	bypassprimpattern
+parm	Clear Houdini-Specific Custom Data	4	componentoutput	clearhoudinicustomdata
+folder	Collections	4	duplicate	collectionsgroup
+folder	Color Limits	4	labs::karma::1.0	folder4
+parm	Complexity	4	labs::karma::1.0	complexity
+folder	Constraint Options	4	followpathconstraint	folder1
+parm	Contributions	4	karmaphysicalsky	sun_contribs_control
+parm	Core Count	4	labs::karma::1.0	corecount
+parm	Default Primitive	4	configurelayer	defaultprim
+parm	Delta	4	edit	delta
+folder	Destination Primitive	4	assetreference	destinationprim_group
+parm	Enable Import Path Prefix	4	geometrysequence	enable_pathprefix
+parm	Enable Motion Blur	4	karmarendersettings	enablemblur
+parm	Enable Use XformCommonAPI for Transforms	4	sceneimport::2.0	enable_usexformcommonapi
+parm	Enabled	4	materiallinker	enabled_#
+parm	Ensure Basic Metrics Are Set on All Layers	4	componentoutput	ensuremetricsset
+parm	Error Log	4	labs::karma::1.0	stderr
+parm	Error Saving Layer with No Default Primitive	4	componentoutput	requiredefaultprim
+parm	Error Saving Layers with Implicit Paths	4	filecache	errorsavingimplicitpaths
+parm	Error Severity	4	renderproduct	errorseverity
+parm	Evaluate As	4	filecache	trange
+parm	Fallback Selections	4	configurestage	variantselectionvalue#
+parm	Frame Range	4	configureapexrig	framerange
+parm	Generate Thumbnail	4	componentoutput	executegl
+parm	Glossy Reflection	4	backgroundplate	reflection
+parm	Ground Color	4	karmaphysicalsky	ground_color_control
+parm	Handle Focus	4	distantlight	handlefocus
+parm	Hit	4	distantlight	hit
+parm	Hit normal	4	distantlight	hitnormal
+parm	Hit position	4	distantlight	hitpos
+parm	Horizon Blur Falloff	4	karmaphysicalsky	horizon_blur_control
+parm	Husk Post-Frame	4	shotoutput	husk_tpostframe
+parm	Husk Post-Render	4	shotoutput	husk_tpostrender
+parm	Husk Post-Snapshot	4	shotoutput	husk_tpostsnapshot
+parm	Husk Pre-Frame	4	shotoutput	husk_tpreframe
+parm	Husk Pre-Render	4	shotoutput	husk_tprerender
+parm	Husk Pre-Snapshot	4	shotoutput	husk_tpresnapshot
+parm	IES	4	distantlight	iesenable
+parm	IOR	4	backgroundplate	ior
+folder	Image Output	4	karmarendersettings	folder2_1_1_2
+parm	Index	4	copytopoints	index
+parm	Instantaneous Shutter	4	karmarenderproducts	instantaneousShutter
+parm	Integer Frames	4	extractinstances	integerframes
+parm	Key	4	huskimagemetadata	metadata_key_#
+folder	Layer Metadata	4	componentoutput	layermetadata_group2
+parm	Layout	4	explorevariants	duplicate_layout
+parm	Left Barndoor Edge	4	distantlight	barndoorleftedge
+parm	Left Edge	4	distantlight	barndoorleftedge_control
+parm	Limit	4	labs::karma::1.0	colorlimit_limit#
+parm	Load As Reference	4	geometrysequence	asreference
+parm	Local Transform	4	edit	localxform
+parm	Log Output	4	labs::karma::1.0	log
+parm	Look At Axis	4	followpathconstraint	lookataxis
+parm	MIS Bias	4	karmaphysicalsky	sun_misbias_control
+parm	Maintain Local Offset	4	followpathconstraint	keepoffset
+parm	Match By ID	4	materialvariation	matchbyid#
+parm	Max Overlap	4	karmacryptomatte	primcryptomaxoverlap
+parm	Maximum Threads	4	shotoutput	domaxthreads
+parm	Metallic	4	backgroundplate	metallic
+parm	Modify Source Primitives	4	assignprototypes	modifysource
+parm	Monitor Zoom	4	shotoutput	husk_mplayzoom
+folder	Motion Blur	4	karmarendersettings	folder16
+folder	Number of Resolver Context Strings	4	configurestage	resolvercontextstringcount
+folder	Number of Variant Selection Fallback Rules	4	configurestage	variantselectioncount
+parm	Offscreen Color	4	backgroundplate	offscreen_col
+parm	Offscreen Texture	4	backgroundplate	offscreentex
+parm	Open Files	4	shotoutput	husk_tex_files
+parm	Orientation	4	copnet	plane_orient
+folder	Orientation	4	followpathconstraint	folder4
+parm	Output File	4	filecache	lopoutput
+parm	Output Log	4	labs::karma::1.0	stdout
+folder	Output Processing	4	filecache	folder4
+parm	Physics Primitives	4	edit	physprimpattern
+parm	Plane	4	labs::karma::1.0	oracle_plane
+folder	Plane #	4	labs::karma::1.0	folder25_#
+parm	Plate	4	backgroundplate	plate
+parm	Population Mask	4	shotoutput	husk_dopopulationmask
+parm	Prim Pattern	4	scatterinstances	scattertargetgeometry
+folder	Properties	4	karmablockerlightfilter	folder1_1
+parm	Quick Setup	4	labs::ml_cv_synthetics_karma_rop::1.0	quicksetup
+parm	Random Seed	4	labs::karma::1.0	randomseed
+parm	Reference File	4	assetreference	filepath
+parm	Reflection Occlusion	4	backgroundplate	reflectionocclusion
+parm	Reflectivity	4	backgroundplate	reflect
+parm	Render Delegate	4	componentoutput	renderer
+folder	Render Options	4	karmacryptomatte	folder0
+folder	Render Products	4	karmarenderproducts	folder0
+folder	Render Var	4	additionalrendervars	folder0_#
+folder	Render Vars	4	additionalrendervars	rendervars
+parm	Render to Disk in Background	4	labs::karma::1.0	cookoutputnode
+parm	Rendering Engine	4	labs::karma::1.0	engine
+parm	Root Prim	4	componentoutput	rootprim
+parm	Rotation	4	followpathconstraint	dorotation
+parm	Sampling Mode	4	karmaphysicalsky	sun_samplingmode_control
+parm	Sampling Quality	4	karmaphysicalsky	sun_samplingquality_control
+parm	Save ROP's Time Information to Output	4	componentoutput	savetimeinfo
+parm	Scatter	4	karmaphysicalsky	rayleighcol
+parm	Shader Parameters	4	backgroundplate	labelparm
+parm	Shadows	4	backgroundplate	shadows
+folder	Shaping	4	distantlight	folder_transform_2
+parm	Sidecar File	4	karmacryptomatte	primcryptosidecar
+folder	Slap Comp	4	shotoutput	_husk_tabs_7
+parm	Solar Altitude	4	karmaphysicalsky	solar_altitude_control
+parm	Solar Azimuth	4	karmaphysicalsky	solar_azimuth_control
+parm	Source Primitive	4	addvariant	sourceprim
+parm	Spotlight	4	distantlight	spotlightenable
+parm	Spotlight Distance	4	distantlight	spotlightdist
+parm	Strength	4	assignmaterial	bindstrength#
+parm	Subframe Samples	4	houdinihairprocedural	subframesamples
+parm	Substeps	4	dopnet	substep
+parm	Target Instance	4	lookatconstraint	targetinstance
+parm	Target Method	4	collection	targetmethod#
+parm	Time Offset (in Frames)	4	assetreference	timeoffset
+parm	Top Radius	4	capsule::2.0	radiusTop_control
+parm	Transform Description (x)	4	edit	xformdescription
+parm	Turbidity	4	karmaphysicalsky	turbidity_control
+parm	URL Prefix	4	configurestage	resolvercontextstringurlprefix#
+parm	USD Output Directory	4	labs::karma::1.0	savetodirectory
+parm	USD Trace	4	labs::karma::1.0	usdtrace
+parm	Up Axis	4	componentoutput	upaxis
+parm	Up Vector Source	4	followpathconstraint	upvectorsource
+parm	Up Vector Xform	4	followpathconstraint	upvectorxform
+parm	Use Offscreen Texture	4	backgroundplate	useoffscreentex
+parm	Use XformCommonAPI for Transforms	4	sceneimport::2.0	usexformcommonapi
+parm	VEX Parameter	4	assignmaterial	cvexbinding#_parm#
+parm	VEX Profiling	4	labs::karma::1.0	vexprofiling
+parm	Verbose Level	4	labs::karma::1.0	verbose
+parm	Version String	4	filecache	versionstr
+parm	Viewer State Delta	4	edit	viewerstatedelta
+parm	Visibility	4	configureprimitive	visibility
+parm	Wait for Render to Complete	4	labs::karma::1.0	soho_foreground
+parm	Windows Console	4	labs::karma::1.0	windowsconsole
+parm	ineditblocklabel	4	foreach	ineditblocklabel
+parm	radius	4	capsule	radius_control
+folder	AOVs (Render Vars)	3	karmarendersettings	__imageoutput
+parm	APEX Scene Primitive	3	apexanimate	sceneprim
+parm	Allow Shader Parameter Animation	3	backgroundplate	allowparmanim
+parm	Auto-Bank factor	3	dopnet	bank
+parm	Automatic Ray Bias	3	karmarendersettings	autoraybias
+folder	Base	3	karmaphysicalsky	folder3
+parm	Base Folder	3	filecache	basedir
+folder	Buckets and Caching	3	karmarendersettings	rendering8_1_2
+parm	COP Filter List	3	imagefilter	filterlist
+parm	Cache Object Transform	3	dopnet	caching
+folder	Caching	3	componentoutput	folder2
+folder	Camera Effects	3	karmarendersettings	folder9_2
+parm	Cancel	3	drawmode	cancelcook
+parm	Cancel Cook	3	filecache	dirtyall
+parm	Capture Weights	3	sceneimport::2.0	captureweighthandling
+parm	Caustics Roughness Clamp	3	karmarendersettings	causticsroughnessclamp
+parm	Center	3	copnet	plane_t
+parm	Child Compensation	3	dopnet	childcomp
+parm	Clear Source Layer	3	shotlayeredit	clearsourcelayer
+folder	Component Level Output	3	karmarendersettings	__lpe
+folder	Composition	3	reference	composition_group
+parm	Constraints	3	dopnet	constraints_path
+folder	Custom Data	3	componentgeometry	customdatacount
+folder	Custom Data Count	3	configurelayer	customdatacount
+parm	DCM	3	karmarendersettings	dcm
+parm	DCM Compression	3	karmarendersettings	dcmcompression
+parm	DCM Filename	3	karmarendersettings	dcmfilename
+parm	DCM Of Size	3	karmarendersettings	dcmofsize
+parm	DCM Z-Bias	3	karmarendersettings	dcmzbias
+parm	Default UDIM	3	copnet	udim
+parm	Descriptive Label	3	filecache	descriptivelabel
+folder	Destination	3	copytopoints	destinationgroup
+parm	Destination Primitives	3	copyproperty	separatedestprimpattern
+parm	Diffuse Quality	3	karmarendersettings	diffusequality
+parm	Direction Attribute	3	followpathconstraint	dirattribute
+parm	Disable Motion Blur	3	rendersettings	disableMotionBlur
+parm	Draw Mode	3	componentgeometry	drawmode
+parm	Draw Mode Color	3	componentgeometry	drawmodecolor
+parm	Enable Capture Weights	3	sceneimport::2.0	enable_captureweighthandling
+folder	Enable Caustics	3	karmarendersettings	folder11
+parm	Enable Constraints	3	dopnet	constraints_on
+parm	Enable Import Group	3	geometrysequence	enable_group
+parm	Enable Import Group Type	3	geometrysequence	enable_grouptype
+parm	Enable Layer Save Path	3	geometrysequence	enable_savepath
+parm	Enable Version	3	filecache	enableversion
+parm	Evaluation Node Path	3	attribvop	vex_cwdpath
+folder	Extra AOVs	3	karmatexturebaker	aov_extra
+folder	Extra Files	3	shotoutput	extrafiles_group2
+folder	Extra Render Vars	3	karmarendersettings	__extrarendervars
+parm	F Menu	3	filecache	fmenu
+parm	Falloff	3	karmablockerlightfilter	xn__inputsfalloff_8wa
+parm	File Name	3	componentoutput	filename
+parm	File Path	3	filecache	filemethod
+parm	File Type	3	filecache	filetype
+parm	Files to Save	3	shotoutput	savepattern
+folder	Filters	3	karmarendersettings	__imageoutput_2
+parm	Flatten File Layers	3	shotoutput	flattenfilelayers
+parm	Flatten Node Input Layers	3	explorevariants::2.0	flatteninputlayers
+parm	Flatten SOP Layers	3	shotoutput	flattensoplayers
+parm	Flush Data After Each Frame	3	componentoutput	fileperframe
+parm	Focal Length	3	camera	focalLength_control
+folder	General	3	copytopoints	generalgroup
+parm	Geometry Time Samples	3	karmarendersettings	geosamples
+folder	Geometry and Shading	3	karmarendersettings	folder9_4
+parm	Handle Missing Prototypes	3	copytopoints	handlemissingprototypes
+folder	Holdout AOVs	3	backgroundplate	outputs
+parm	Houdini Icon	3	componentgeometry	icon
+folder	Husk	3	additionalrendervars	folder0_#_3
+parm	Import Materials	3	sceneimport	importmats
+parm	Include Descendant Primitives in Collection	3	assignmaterial	bindcollectionexpand#
+parm	Indirect Samples	3	karmarendersettings	outline_secondary_samples
+folder	Indirect Samples Quality	3	karmarendersettings	folder12
+parm	Instance Motion Samples	3	karmarendersettings	instance_samples
+parm	Instanceable	3	configureprimitive	instanceable
+parm	Interpolation	3	configureproperty	interpolation
+parm	Justify	3	explorevariants	justify
+parm	Keep Position When Parenting	3	dopnet	keeppos
+parm	LOP Path	3	fetch	loppath
+folder	Lights Quality	3	karmarendersettings	folder13
+parm	Linear	3	karmarendersettings	tonemap_linear
+parm	Linear Angle	3	karmarendersettings	tonemap_linearangle
+parm	List of Frames	3	filecache	specificrange
+parm	Load Checkpoint	3	topnet	loadtaskgraph
+parm	Load from Disk	3	componentoutput	loadfromdisk
+parm	Look At	3	dopnet	lookatpath
+parm	Look At Mode	3	followpathconstraint	lookatmode
+parm	Look At Source	3	followpathconstraint	lookatsource
+parm	Look At Up Vector	3	dopnet	lookup
+parm	Look At Xform	3	followpathconstraint	lookatxform
+parm	Look Up Mode	3	followpathconstraint	lookupmode
+parm	Look Up Object	3	dopnet	lookupobjpath
+parm	Make Prototype Instanceable	3	copytopoints	makeinstanceable
+parm	Make Prototype Source Primitives Invisible	3	copytopoints	hideprotosourceprims
+parm	Material Path Prefix	3	backgroundplate::2.0	matpathprefix
+parm	Material Sync Mode	3	geometrylight	lightAPI_materialSyncMode
+parm	Material VOP	3	editmaterial	matnode#
+parm	Max Secondary Samples	3	karmarendersettings	varianceaa_maxsamples
+parm	Message	3	componentoutput	labelparm2
+parm	Min Secondary Samples	3	karmarendersettings	varianceaa_minsamples
+parm	Modify Pre-Transform	3	dopnet	pre_xform
+folder	Number of Collections	3	collection::2.0	collectioncount
+folder	Number of References	3	materiallinker	num_files
+folder	Number of Variants	3	assetreference	num_variants
+folder	OCIO	3	karmarendersettings	ocio
+parm	Offset by	3	matchsize	offset_x
+parm	Orient Along Path	3	dopnet	pathorient
+parm	Orient Up Vector	3	dopnet	up
+parm	Output Processors	3	shotoutput	outputprocessors
+parm	Override Resolution	3	liverender	override_res
+parm	Parameterization	3	dopnet	uparmtype
+parm	Path Attribute	3	copytopoints	nameattrib
+folder	Path Construction	3	filecache	folder12
+parm	Path Object	3	dopnet	pathobjpath
+parm	Path Traced Samples	3	karmarendersettings	pathtracedsamples
+parm	Point Attributes to Copy	3	copytopoints	attribs
+parm	Point Group	3	copytopoints	pointsopgroup
+folder	Primary Samples	3	karmarendersettings	__variance
+folder	Primitives	3	componentgeometry	folder2
+folder	Primvar	3	karmacryptomatte	folder6
+parm	Procedural Prim	3	houdinicrowdprocedural	procprim
+parm	Product Name	3	karmarenderproducts	productName_#
+parm	Projection	3	camera	projection_control
+parm	Properties	3	configureproperty	proppattern
+folder	Prototypes	3	copytopoints	protogroup
+folder	Python	3	scenedoctor	python_group
+parm	Python Code	3	modifypaths	pythoncode#
+parm	Range	3	karmatexturebaker	range_Nt
+folder	Reference	3	assetreference	folder0
+parm	Reference Operation	3	labs::ml_cv_directory_variant::1.0	refop
+parm	Reflection Quality	3	karmarendersettings	reflectquality
+parm	Refraction Quality	3	karmarendersettings	refractquality
+parm	Reload Geometry	3	filecache	reload
+parm	Remove Houdini Install Directory from Asset Paths	3	shotoutput	outputprocessor_removehfs
+parm	Remove Unused Transforms	3	edit	removeunusedtransforms
+parm	Render Curves as	3	karmarendersettings	curve_style
+parm	Render Pass	3	liverender	renderpass
+parm	Render with Take	3	shotoutput	take
+parm	Rig Save Path	3	apexsoprigbuilder	rigsavepath
+parm	Root Prim Kind	3	copytopoints	protorootkind
+parm	Run Command	3	labs::karma::1.0	runcommand
+parm	SSS Quality	3	karmarendersettings	sssquality
+parm	Save Path	3	configurelayer	savepath
+parm	Save Updates to Modified Files From Disk	3	shotoutput	savefilesfromdisk
+parm	Save to Disk in Background	3	componentoutput	executebackground
+folder	Secondary	3	karmarendersettings	__indirectsampling
+folder	Secondary Samples	3	karmarendersettings	folder14
+parm	Select Script	3	dopnet	pickscript
+parm	Set Animation Save Path	3	apexanimate	setanimsavepath
+parm	Set ROP Cook Context Option	3	shotoutput	setropcook
+parm	Set Rig Save Path	3	apexsoprigbuilder	setrigsavepath
+parm	Set Wireframe Color	3	dopnet	use_dcolor
+parm	Set as Default Render Settings Prim	3	karmarendersettings	setlayerrendersettings
+parm	Shape	3	configureapexrig	control_shape
+parm	Shoulder Angle	3	karmarendersettings	tonemap_shoulderangle
+parm	Shoulder Length	3	karmarendersettings	tonemap_shoulderlength
+parm	Slope	3	karmarendersettings	tonemap_slope
+parm	Start Frame	3	dopnet	startframe
+parm	Strip Post-Layers	3	shotoutput	strippostlayers
+folder	Target Primitives	3	collection	target_prims
+parm	Toe Length	3	karmarendersettings	tonemap_toelength
+parm	Tone Map	3	karmarendersettings	tonemap
+parm	Tonemap Curve	3	karmarendersettings	tonemapcurve
+parm	Top Network	3	drawmode	targettopnetwork
+parm	Transform Time Samples	3	karmarendersettings	xformsamples
+folder	Transforms	3	lightmixer	transformgroup
+folder	USD	3	filecache	folder1_2
+parm	UV Attribute	3	karmatexturebaker	bake_uv
+parm	Up Attribute	3	followpathconstraint	upattribute
+parm	Use Entire Stage as Only Prototype	3	copytopoints	protouseroot
+parm	Use Frame Offset	3	retimeinstances	useframeoffsetattrib
+parm	Use Network Drive Safe Save (Windows Only)	3	shotoutput	usenetworksafesave
+parm	Use Time Scale	3	retimeinstances	usetimescaleprimvar
+parm	VEXpression	3	attribwrangle	snippet
+parm	Version	3	filecache	version
+parm	Viewport Selecting Enabled	3	dopnet	picking
+parm	Volume Quality	3	karmarendersettings	volumequality
+parm	Volume Velocity Blur Scale	3	karmarendersettings	volumevblurscale
+folder	Volumes and Opacity	3	karmarendersettings	folder15
+parm	Wireframe Color	3	dopnet	dcolor
+parm	Wrap	3	basiscurves	wrap_control
+parm	rayleighcoeff	3	karmaphysicalsky	rayleighcoeff_control
+parm	rayleighdist	3	karmaphysicalsky	xn__primvarsrayleighdist_control_qmb
+parm	to	3	matchsize	goal_x
+parm	+X Texture	2	configureprimitive	cardtexturexpos
+parm	+Y Texture	2	configureprimitive	cardtextureypos
+parm	+Z Texture	2	configureprimitive	cardtexturezpos
+parm	-X Texture	2	configureprimitive	cardtexturexneg
+parm	-Y Texture	2	configureprimitive	cardtextureyneg
+parm	-Z Texture	2	configureprimitive	cardtexturezneg
+parm	AOV List	2	karmarendersettings	denoise_aovs
+folder	AOVs	2	labs::karma::1.0	__imageoutput
+parm	Absorption Scale	2	karmaphysicalsky	mieabsorpscale
+parm	Add Message Time Stamps	2	labs::karma::1.0	timestamps
+parm	Add Time Limit	2	labs::karma::1.0	addtimelimit
+parm	Additional Materials	2	sceneimport	materials
+parm	Agents	2	sceneimport::2.0	agenthandling
+parm	Allow Instance Proxy Primitives	2	attribvop	allowinstanceproxies
+parm	Allow LOPs to Edit This Primitive	2	configureprimitive	seteditable
+parm	Allow Viewport Selecton of This Primitive	2	configureprimitive	setselectable
+parm	Alpha	2	houdinioceanprocedural	foamalpha
+parm	Altitude	2	karmaphysicalsky	extraaltitude
+parm	Amplitude	2	karmafogbox	amplitude
+parm	Angular Size	2	karmaphysicalsky	angle_control
+parm	Apply API Schemas	2	configureprimitive	setapischemas
+parm	Apply Draw Mode On This Primitive	2	configureprimitive	applydrawmode
+parm	Array Length	2	attribvop	lengthhint
+parm	Aspect Ratio	2	camera	aspectratio
+folder	Asset Info Count	2	configureprimitive	assetinfocount
+parm	Asset Info Name	2	configureprimitive	assetinfoname#
+parm	Asset Info Type	2	configureprimitive	assetinfotype#
+parm	Asset Info Value is True	2	configureprimitive	assetinfoboolvalue#
+parm	Asset Thumbnail	2	configureprimitive	setassetthumbnail
+parm	Assign to Geometry	2	materiallibrary	assign#
+folder	Attribute #	2	labs::karma::1.0	folder4_#
+folder	Attribute Bindings	2	attribvop	stdswitcher_1
+parm	Attribute Type	2	attribvop	bindattribtype#
+parm	Attributes to Copy	2	houdinihairprocedural	guideAttribsToCopy
+parm	Background Image	2	camera	xn__houdinibackgroundimage_control_ypb
+folder	Background Plate	2	labs::ml_cv_synthetics_karma_rop::1.0	fd_rendersettings_2
+parm	Batch Size	2	labs::karma::1.0	batchsize#
+parm	Blue Min/Max	2	geometrycolor	randblue
+parm	Blur Type	2	labs::karma::2.0	vblur
+parm	COP Input	2	shotoutput	husk_sc_in#_cop#
+parm	COP Node	2	shotoutput	husk_sc_cop#
+parm	COP Output	2	shotoutput	husk_sc_out#_cop#
+parm	CPU Count	2	labs::karma::2.0	corecount
+folder	Cache	2	dopnet	stdswitcher_1
+parm	Cache Frames	2	filecache	cachesize
+parm	Cache Memory	2	shotoutput	husk_tex_mempct
+parm	Cache Memory MB	2	shotoutput	husk_tex_mem
+folder	Canvas	2	copnet	folder1
+parm	Card Geometry	2	configureprimitive	cardgeometry
+parm	Catalog Parent Path	2	configureprimitive	setcatalogparentpath
+folder	Caustics	2	labs::karma::1.0	folder13
+parm	Checkpoint Name	2	labs::karma::1.0	checkpointname
+parm	Checkpoint Rate	2	topnet	taskgraphsaverate
+parm	Choose Aspect Ratio	2	camera	resMenu
+parm	Choose Overscan	2	karmarendersettings	dataWindowNDCmenu
+parm	Chrome File	2	shotoutput	husk_chromefile
+parm	Clean Version	2	labs::karma::1.0	cleanversion
+parm	Clip Primitive Path	2	geoclipsequence	clipprimpath
+parm	Clip Set	2	geoclipsequence	clipset
+parm	Clip Time Scale	2	valueclip	setcliptimescale
+parm	Collection # Excludes	2	lightlinker	collection_excludes_#
+parm	Collection # Includes	2	lightlinker	collection_includes_#
+parm	Collection # Name	2	lightlinker	collection_name_#
+parm	Collection # Prim	2	lightlinker	collection_prim_#
+parm	Collection Primitive	2	duplicate	collectionpath
+parm	Color Configuration	2	configurelayer	setcolorconfig
+folder	Color Management	2	labs::karma::1.0	folder11
+parm	Color Management System	2	configurelayer	setcolormanagementsystem
+parm	Command	2	renderpass	command_control
+folder	Common Settings	2	karmarenderproducts	common
+parm	Compiler	2	attribvop	vop_compiler
+folder	Component Level Outputs	2	karmastandardrendervars	folder0
+parm	Conform Policy	2	labs::karma::1.0	aspectRatioConformPolicy
+parm	Container Path	2	lightfilterlibrary	containerpath
+folder	Context	2	labs::karma::1.0	folder26
+parm	Contribution	2	labs::karma::1.0	contrib
+parm	Copy Layer Metadata to Stage Root Layer	2	loadlayer	setstagemetadata
+parm	Count	2	shotoutput	husk_tilecount
+parm	Create New Layer	2	shotlayeredit	createnewlayer
+parm	Create Options Block	2	addvariant	createoptionsblock
+parm	Create Primitive if Required	2	collection	createprimitive
+parm	Create Prototypes Area	2	copytopoints	createprotoarea
+parm	Create References	2	explorevariants	createreferences
+parm	Create TOP File Cache	2	labs::karma::1.0	createtopfilecache
+parm	Curve Basis	2	basiscurves	basis_control
+parm	Curve Type	2	basiscurves	type_control
+folder	Custom Metadata	2	huskimagemetadata	custom_metadata
+parm	Custom TOP Scheduler	2	filecache	topscheduler
+parm	DCM File	2	labs::karma::1.0	dcmfile
+parm	DCM Name	2	labs::karma::1.0	dcmname
+parm	Default Border	2	copnet	border
+parm	Default Camera	2	karmarenderproducts	camera
+parm	Default Canvas	2	copnet	canvassource
+parm	Default Color	2	houdinicrowdprocedural	defaultcolor
+parm	Default Ordered Render Vars	2	karmarenderproducts	orderedVars
+parm	Default Pixel Scale	2	copnet	pixelscale
+parm	Default Precision	2	copnet	precision
+parm	Default Resolution	2	copnet	res
+parm	Default UDIM List	2	copnet	udimlistsource
+parm	Default Value	2	labs::karma::1.0	valuesdefault#
+parm	Default/Render	2	componentgeometry	source
+parm	Delegate Products	2	shotoutput	husk_delegateprod
+parm	Delete Files	2	shotoutput	deletefiles
+parm	Delete Pieces	2	houdinirbdprocedural	deletepieces
+parm	Denoise	2	renderpass	xn__denoiseenable_control_bbb
+folder	Denoiser	2	labs::karma::1.0	folder3
+parm	Density	2	karmafogbox	density
+folder	Depth of Field	2	labs::karma::1.0	folder17
+parm	Destination Prim	2	explorevariants	primpath
+parm	Dicing Quality	2	houdinioceanprocedural	dicingquality
+parm	Diffuse Samples	2	labs::karma::1.0	diffusesamples
+parm	Disable Image Blur	2	labs::ml_cv_synthetics_karma_rop::1.0	disableimageblur
+parm	Displacement Style	2	karmarendersettings	truedisplace
+parm	Display Color	2	geometrycolor	color#
+parm	Display Opacity	2	geometrycolor	opacity#
+parm	Down Version	2	labs::karma::1.0	versiondown
+folder	Draw Mode	2	configureprimitive	DrawMode
+folder	EXR Image	2	labs::karma::1.0	folder25
+parm	Edit Layer Full Path	2	edittargetlayer	enableeditlayerfullpath
+parm	Enable Agents	2	sceneimport::2.0	enable_agenthandling
+parm	Enable Background Plate	2	labs::ml_cv_synthetics_karma_rop::1.0	enablegbplate
+parm	Enable Depth	2	labs::ml_cv_synthetics_karma_rop::1.0	enablez
+parm	Enable GPU Delegates	2	shotoutput	husk_gpu
+parm	Enable Headlight	2	shotoutput	husk_enable_headlight
+parm	Enable ID	2	labs::ml_cv_synthetics_karma_rop::1.0	enableid
+parm	Enable Legacy EXR Mode	2	shotoutput	husk_legacyexr
+parm	Enable MPlay Monitor	2	labs::karma::1.0	enablemplaymonitor
+parm	Enable Texture Mask	2	labs::ml_cv_synthetics_karma_rop::1.0	enabletm
+parm	Enable Wedging	2	labs::karma::1.0	enablewedging
+parm	End Frame	2	geoclipsequence	setendframe
+folder	Exclude Primitives	2	collection	exclude_prims
+folder	Exclude Rules	2	collection	exclude_rules
+folder	Existing PointInstancers	2	pointinstancer	existinginstancersgroup
+parm	Export Parameters	2	attribvop	vex_outputmask
+parm	Exposure F-Stop	2	camera	exposure_fstop_control
+parm	Exposure ISO	2	camera	exposure_iso_control
+parm	Exposure Responsivity	2	camera	exposure_responsivity_control
+parm	Exposure Time	2	camera	exposure_time_control
+parm	Extra Frames	2	usd_rop	filtertimesamplespadding
+folder	Extra Metadata	2	shotoutput	_husk_tabs_1
+parm	F-Stop	2	camera	fStop_control
+parm	Face Interpolation	2	mesh	faceVaryingLinearInterpolation_control
+parm	Factor	2	distantlight	xn__shapingconefactor_s3ae
+parm	Fallback Input	2	switch	fallback
+parm	Far (Max Distance)	2	labs::karma::1.0	far
+parm	File Method	2	labs::karma::1.0	filemethod
+parm	File Pattern	2	labs::ml_cv_directory_variant::1.0	filepath
+parm	File Sequence Count	2	valueclip	setloopcount#
+folder	File and Internal References	2	materiallinker	files_group
+folder	Fill	2	lightfilterlibrary	fillgroup
+parm	Filter	2	sceneimport	filter
+parm	Filter Time Samples	2	usd_rop	filtertimesamples
+parm	First Clip Start Frame	2	valueclip	setclipstarttime
+parm	Fix Kind Hierarchy	2	configureprimitive	fixkindhierarchy
+parm	Flags	2	labs::karma::1.0	flags
+parm	Focus Distance	2	camera	focusDistance_control
+parm	Force Compile	2	attribvop	vop_forcecompile
+parm	Foreground Image	2	camera	xn__houdiniforegroundimage_control_ypb
+parm	Frame Offset	2	assignprototypes	frameoffset
+parm	Frame String	2	labs::karma::1.0	framestr
+parm	Frames per Batch	2	labs::karma::1.0	framesperbatch
+parm	Frustum Padding	2	isolatescene	camerapad
+parm	Geo Time Samples	2	labs::karma::1.0	geosamples
+parm	Geometry File	2	geometrysequence	file
+parm	Geometry Save Path	2	kinefx::sopcharacterimport	geosavepath
+parm	Green Min/Max	2	geometrycolor	randgreen
+folder	Ground	2	karmaphysicalsky	folder8
+parm	Ground Offset	2	karmaphysicalsky	xn__primvarsgroundoffset_p8a
+parm	Ground Receives Shadows	2	karmaphysicalsky	xn__primvarsgroundreceiveshadow_3kb
+parm	Ground Visibility	2	karmaphysicalsky	xn__primvarsgroundvisibility_7fb
+parm	Harden Base Name on Save	2	filecache	hardenbasename
+parm	Headlight Mode	2	shotoutput	husk_headlight
+parm	Help Label	2	layerbreak	helplabel
+parm	Hide Primitive In Scene Graph Trees	2	configureprimitive	sethideinui
+parm	Hit Dist	2	labs::karma::1.0	hitdist
+parm	Hit Stack	2	labs::karma::1.0	hitstack
+parm	Horizontal Aperture	2	camera	horizontalAperture_control
+parm	Horizontal Aperture Offset	2	camera	horizontalApertureOffset_control
+parm	Hue Min/Max	2	geometrycolor	randhue
+parm	Husk Post-Load	2	usdrender_rop	husk_tpostload
+parm	Id	2	lightlinker	link_id_#
+parm	Ignore Camera Far Clip	2	karmaphysicalsky	xn__primvarsignorecameraclip_7fb
+parm	Ignore Inputs	2	sceneimport	ignoreinputs
+parm	Image File	2	labs::karma::1.0	file
+folder	Image Filters	2	labs::ml_cv_synthetics_karma_rop::1.0	folder8
+parm	Image Folder	2	labs::karma::1.0	cachedir
+parm	Image Name	2	labs::karma::1.0	cachename
+parm	Import All Time Samples	2	sceneimport	importalltimesamples
+folder	Import Animation Data	2	kinefx::sopcharacterimport	importanimdatagroup
+folder	Import Geometry Data	2	apexsoprigbuilder	folder_geo
+parm	Import Objects	2	sceneimport	importobjects
+folder	Import Rest Geometry Data	2	kinefx::sopcharacterimport	importrestgeodatagroup
+parm	Import SOP Geometry	2	sceneimport	importgeo
+folder	Import from SOPs	2	sopcreate	folder1_1
+folder	Imports	2	labs::karma::1.0	folder24
+parm	In Edit Layer Block	2	sopcreate	ineditlayerblock
+parm	Include Only VOPs with Material Flag Set	2	lightfilterlibrary	matflag#
+parm	Include Original Samples	2	motionblur	includeoriginal
+parm	Include Render Settings and Cameras	2	shotoutput	husk_rendersettingsandcams
+parm	Inirect Diffuse Shadow	2	karmastandardrendervars	indirectdiffuseshadowfilter
+parm	Inirect Diffuse Unshadowed	2	karmastandardrendervars	indirectdiffuseunshadowedfilter
+folder	Input	2	explorevariants::2.0	folder2
+parm	Instancer Path	2	paintinstances	primpath
+parm	Integer Attribute	2	pointinstancer	newintattr
+parm	Internal Color Space	2	karmaphysicalsky	xn__primvarsociofrom_61a
+parm	Interpolate Boundary	2	mesh	interpolateBoundary_control
+parm	Iterations	2	configureguidedeform	preserveshape_iterations
+folder	LPE tags	2	labs::karma::1.0	folder23
+parm	LUT Resolution	2	karmaphysicalsky	xn__primvarslutdim_xya
+parm	Layer	2	usdrender_rop	husk_domutelayer#
+folder	Light	2	karmaphysicalsky	Light
+folder	Light Quality	2	labs::karma::1.0	__lightsindirect
+parm	List of Values	2	labs::karma::1.0	values#
+parm	List of Wedges	2	labs::karma::1.0	specificwedges
+parm	Load Payloads	2	loadlayer	loadpayloads
+parm	Location Source	2	copytopoints	transformsourcemode
+parm	Loop Until Frame	2	valueclip	setloopendtime
+parm	MB	2	labs::karma::1.0	local_minfreemem
+folder	MPlay	2	labs::karma::1.0	__advanced_8
+parm	MPlay Monitor	2	shotoutput	husk_mplay
+parm	MPlay Session Name	2	shotoutput	husk_mplayname
+parm	Make Conflicting Paths Unique	2	sceneimport	fixpathconflicts
+parm	Make Destination Primitive Paths Unique	2	graftbranches	makeuniquepaths
+folder	Map Input	2	shotoutput	husk_sc_mapinput#
+folder	Map Output	2	shotoutput	husk_sc_mapoutput#
+parm	Mask (Intersection Mask)	2	labs::karma::1.0	mask
+parm	Material	2	componentoutput	variantdefaultmtl
+folder	Material Binding	2	assignmaterial	matbindingfolder#
+parm	Materials	2	sopimportapexscene	materialpaths
+parm	Materials Assigned to Objects	2	sceneimport	importobjmats
+parm	Materials Assigned to SOP Geometry	2	sceneimport	importsopmats
+parm	Max Distance	2	karmatexturebaker	cu_sdist
+parm	Max Ray Samples	2	labs::karma::1.0	varianceaa_maxsamples
+parm	Max Tile Resolution	2	shotoutput	husk_tilemaxres
+parm	Max Value	2	labs::karma::1.0	maxvalue#
+parm	Maximum	2	karmafogbox	max
+parm	Maximum Open Files	2	shotoutput	husk_tex_filemode
+parm	Maximum Resolution	2	shotoutput	husk_tex_res
+parm	Maximum Stepsize	2	karmaphysicalsky	stepsizemax
+parm	Memory	2	labs::karma::1.0	local_useminfreemem
+folder	Metadata	2	componentoutput	folder6
+parm	Meters per Unit	2	componentoutput	metersperunit
+folder	Mie	2	karmaphysicalsky	folder6
+parm	Min Ray Samples	2	labs::karma::1.0	varianceaa_minsamples
+parm	Min Value	2	labs::karma::1.0	minvalue#
+parm	Min/Max	2	retimeinstances	offset_range
+parm	Minimum	2	karmafogbox	min
+parm	Minimum Stepsize	2	karmaphysicalsky	stepsizemin
+parm	Missing Frame	2	componentgeometry	missingframe
+parm	Modify Using	2	modifypointinstances	sourcemode
+folder	Monitor	2	shotoutput	_husk_tabs_2
+parm	Motion Blur	2	houdinirbdprocedural	motionblur
+parm	Multi Scatter Limit	2	karmaphysicalsky	xn__primvarskarmaobjectvolumelimit_zpbfg
+parm	Name Attribute	2	copytopoints	nameattr
+parm	Near (Near Bias)	2	labs::karma::1.0	near
+parm	Nested Variants	2	explorevariants	donested
+parm	New Layer	2	shotlayeredit	newlayer
+parm	New Layer Index	2	shotlayeredit	newlayerindex
+parm	New Name	2	restructurescenegraph	primnewname
+folder	New PointInstancers	2	pointinstancer	newpointinstancersgroup
+folder	Node Generation	2	labs::karma::1.0	folder19
+parm	Node Path	2	attribvop	vexshoppath
+folder	Noise	2	karmafogbox	folder0
+folder	Number of AOVs	2	labs::karma::1.0	extrarendervars
+folder	Number of Attributes	2	labs::karma::1.0	nwedgeattribs
+folder	Number of LODs	2	autoselectlod	numoflods
+folder	Number of Limits	2	labs::karma::1.0	colorlimits
+folder	Number of Links	2	lightlinker	num_links
+folder	Number of Option Sets	2	editcontextoptions	tbsetcount
+folder	Number of Planes	2	labs::karma::1.0	ocio
+folder	Objects	2	sceneimport	objectsgroup
+parm	Objects	2	sceneimport	objects
+parm	Offline Optimization	2	labs::karma::1.0	offlineoptimization
+parm	Old Name	2	restructurescenegraph	primoldname
+parm	One Batch at a Time	2	labs::karma::1.0	local_single
+parm	Only Copy Specified Prototype Primitives	2	copytopoints	onlycopyprotoprims
+parm	Open Sequence	2	labs::karma::1.0	opensequence
+parm	Operation	2	followpathconstraint	optype
+folder	Options	2	assetreference	referencefile_group3
+parm	Ouput Deep Camera Map	2	labs::karma::1.0	dcm
+parm	Output Checkpoint	2	labs::karma::1.0	productName
+parm	Output DCM	2	labs::karma::1.0	dcmfilename
+parm	Output Image	2	labs::karma::1.0	picture
+parm	Output Image Show Warning	2	shotoutput	outputimageshowwarning
+parm	Output Image Warning	2	shotoutput	outputimagewarning
+parm	Override Clipping	2	maskfrombounds	useclipping
+folder	Ozone	2	karmaphysicalsky	folder7
+folder	Parent Layer	2	loadlayer	parentlayer_group
+parm	Parent Layer	2	shotlayeredit	parentlayer
+parm	Pass Type	2	renderpass	passType_control
+parm	Path	2	assignmaterial	bindpath#
+parm	Payload Layer	2	componentoutput	payloadlayer
+parm	Percent	2	labs::karma::1.0	local_minfreemempct
+parm	Perform Layer Break	2	begincontextoptionsblock	layerbreak
+parm	Phase	2	karmaphysicalsky	xn__primvarsmiephase_61a
+parm	Piece Attribute	2	houdinirbdprocedural	dopieceattribute
+folder	Pixel Filter	2	labs::karma::1.0	folder0
+folder	Pixel Oracle	2	labs::karma::1.0	__variance
+parm	Pixel Samples	2	labs::karma::1.0	samplesperpixel
+parm	Planet Center	2	karmaphysicalsky	planetcenter
+parm	Point Cache	2	houdinirbdprocedural	pointcache
+folder	Point Deform	2	configureguidedeform	folder_pointcapture
+parm	Point Instances	2	modifypointinstances	instances
+parm	Point Primitive	2	houdinirbdprocedural	pointprimitive
+parm	Points Location	2	houdinirbdprocedural	pointlocation
+parm	Portal MIS Bias	2	karmaphysicalsky	sky_portalmisbias_control
+folder	Position	2	karmatexturebaker	folder_P
+parm	Post Percent to Keep	2	simulationproxy	vdbpercenttokeep
+parm	Pre Rotate	2	light	prer
+parm	Pre Translate	2	light	pret
+parm	Pre-Operation	2	reference	preop
+parm	Pre-fetch Geometry	2	filecache	prefetch
+parm	Prefix	2	componentgeometryvariants	variantprefix
+parm	Preview Channels	2	labs::karma::1.0	previewchannels
+parm	Preview Procedural	2	houdinirbdprocedural	previewprocedural
+parm	Preview Scale	2	labs::karma::1.0	previewscale
+parm	Print Command Line to Console	2	shotoutput	husk_debug
+folder	Profiling	2	labs::karma::1.0	__advanced_5
+parm	Prototype Source	2	copytopoints	protosourcemode
+parm	Proxy	2	componentgeometry	sourceproxy
+parm	ProxyPrim	2	karmablockerlightfilter	proxyPrim_control
+parm	Prune	2	modifypointinstances	prune
+parm	Quick Materials	2	componentmaterial	quickmaterials
+folder	Random Primvars	2	scatterinstances	folder15
+parm	Ray Direction (D)	2	labs::karma::1.0	D
+folder	Ray Level	2	labs::karma::1.0	__ray
+folder	Ray Level Output	2	labs::ml_cv_synthetics_karma_rop::1.0	__ray
+parm	Ray Origin (P)	2	labs::karma::1.0	P
+folder	Rayleigh	2	karmaphysicalsky	folder5
+parm	Re-load VEX Functions	2	attribvop	vexclear
+parm	Red Min/Max	2	geometrycolor	randred
+parm	Reference Material Render Vars into Render Products	2	editmaterial	referencerendervars
+parm	Reflection Samples	2	labs::karma::1.0	reflectionsamples
+parm	Refraction Samples	2	labs::karma::1.0	refractionsamples
+parm	Relax Iterations	2	houdinihairprocedural	hairRelaxIterations
+parm	Reload	2	componentoutput	reload
+parm	Reload File	2	assetreference	reload
+parm	Remove Agent Layers	2	sopcrowdimport	removeagentlayers
+parm	Remove Agent Shapes	2	sopcrowdimport	removeagentshapes
+parm	Render All Frames With a Single Process	2	labs::ml_cv_synthetics_karma_rop::1.0	allframesatonce
+parm	Render All Frames with a Single Process	2	shotoutput	allframesatonce
+parm	Render All Tiles and Stitch Final Image	2	shotoutput	husk_autotile
+parm	Render Backside Atmosphere	2	karmaphysicalsky	xn__primvarsrenderbackside_ycb
+parm	Render Command	2	shotoutput	rendercommand
+parm	Render Curves As	2	labs::karma::1.0	curve_style
+parm	Render Existing File	2	usdrender_rop	dorenderexisting
+folder	Render Mode	2	labs::karma::1.0	folder27
+folder	Render ROP	2	labs::ml_cv_synthetics_karma_rop::1.0	fd_rendersettings_1
+folder	Render Settings	2	labs::ml_cv_synthetics_karma_rop::1.0	fd_rendersettings
+parm	Render Source	2	renderpass	renderSource_control
+folder	Render Variable #	2	labs::karma::1.0	folder0_#
+parm	Reserve Files	2	shotoutput	husk_tex_filesreserve
+parm	Reset Simulation	2	dopnet	resimulate
+parm	Resolution Menu	2	copnet	resmenu
+folder	Resolution and Properties	2	copnet	folder0
+parm	Restart Delegate	2	shotoutput	husk_restartdelegate
+parm	Restart Frame Interval	2	shotoutput	husk_restartdelegateframes
+parm	Root Object	2	sceneimport	rootobject
+parm	Roughness Clamp	2	labs::karma::1.0	causticsroughnessclamp
+parm	Run on Elements of Array Attributes	2	attribvop	runonarrays
+parm	SSS Samples	2	labs::karma::1.0	ssssamples
+parm	Sample Behavior	2	houdinirbdprocedural	behavior
+folder	Sample Filters	2	labs::ml_cv_synthetics_karma_rop::1.0	folder19
+parm	Saturation Min/Max	2	geometrycolor	randsaturation
+folder	Save	2	filecache	folder5
+folder	Save All Files to a Specific Directory	2	shotoutput	savetodirectory_group
+parm	Scatter Scale	2	karmaphysicalsky	miescatterscale
+parm	Script	2	attribvop	vexscript
+parm	Sea Level	2	karmaphysicalsky	sealevel
+folder	Sequence	2	labs::karma::1.0	folder14
+parm	Session Name	2	labs::karma::1.0	mplayname
+parm	Set +X Texture	2	configureprimitive	setcardtexturexpos
+parm	Set +Y Texture	2	configureprimitive	setcardtextureypos
+parm	Set +Z Texture	2	configureprimitive	setcardtexturezpos
+parm	Set -X Texture	2	configureprimitive	setcardtexturexneg
+parm	Set -Y Texture	2	configureprimitive	setcardtextureyneg
+parm	Set -Z Texture	2	configureprimitive	setcardtexturezneg
+parm	Set Apply Draw Mode On This Primitive	2	configureprimitive	setapplydrawmode
+parm	Set Card Geometry	2	configureprimitive	setcardgeometry
+parm	Set Default Border	2	copnet	setborder
+parm	Set Default Canvas	2	copnet	setcanvas
+parm	Set Default Pixel Scale	2	copnet	setpixelscale
+parm	Set Default Precision	2	copnet	setprecision
+parm	Set Default Resolution	2	copnet	setres
+parm	Set Default UDIM	2	copnet	setudim
+parm	Set Default UDIM List	2	copnet	setudimlist
+parm	Set Draw Mode	2	configureprimitive	setdrawmode
+parm	Set Draw Mode Color	2	configureprimitive	setdrawmodecolor
+parm	Set Kind	2	configureprimitive	setkind
+parm	Set Subdivision Scheme to Match Object Parameters	2	sceneimport	setsubdscheme
+parm	Set Tile Visualization	2	copnet	setvistile
+parm	Shading Normal	2	karmatexturebaker	aov_N
+parm	Shading Quality Multiplier	2	labs::ml_cv_synthetics_karma_rop::1.0	shadingqualitymult
+parm	Sharpness	2	houdinioceanprocedural	streaksharpness
+parm	Shutter Close	2	camera	xn__shutterclose_control_o8a
+parm	Shutter Open	2	camera	xn__shutteropen_control_16a
+parm	SimProxy	2	componentgeometry	sourcesimproxy
+folder	Simulation	2	dopnet	stdswitcher
+parm	Snapshot	2	shotoutput	dosnapshot
+parm	Snapshot Interval	2	shotoutput	snapshotinterval
+parm	Solid Alpha in IPR	2	karmaphysicalsky	xn__primvarssolidalphainipr_leb
+parm	Source Prims	2	explorevariants	primpattern
+parm	Spacing	2	explorevariants	spacing
+parm	Spin	2	componentoutput	spin
+folder	Stage Variable Count	2	configurelayer	stagevariablescount
+parm	Stage Variable Name	2	configurelayer	stagevariablesname#
+parm	Stage Variable Type	2	configurelayer	stagevariablestype#
+parm	Stage Variable Value is True	2	configurelayer	stagevariablesboolvalue#
+parm	Static Save Path	2	rbddestruction	dosavepath
+folder	Statistics	2	shotoutput	_husk_tabs_6
+parm	String Attribute	2	pointinstancer	newstrattr
+parm	Subdivision Scheme	2	mesh	subdivisionScheme_control
+parm	Suffix	2	shotoutput	husk_tilesuffix
+parm	TOP Network	2	labs::karma::1.0	targettopnetwork
+folder	Target	2	blendconstraint	folder2
+folder	Target Layer	2	shotlayeredit	folder0
+parm	Target Layer	2	shotlayeredit	targetlayer
+parm	Target Position	2	lookatconstraint	targetpos
+folder	Target Rules	2	collection	num_rules
+parm	Target Type	2	coordsys	targettype
+parm	Temporary Directory	2	shotoutput	husk_tiletempdir
+folder	Texture	2	shotoutput	_husk_tabs_3
+parm	Texture Cache Memory	2	shotoutput	husk_tex_memmode
+parm	Threads	2	labs::karma::1.0	threads
+parm	Tile Visualization	2	copnet	vistile
+parm	Tiled Render	2	shotoutput	husk_tile
+folder	Tiles	2	shotoutput	_husk_tabs_5
+folder	Tiles and Caching	2	labs::karma::1.0	__advanced_2
+parm	Time (Shutter Time)	2	labs::karma::1.0	time
+parm	Time Dependent Render	2	labs::karma::1.0	timedependent
+parm	Time Limit Per-Image	2	shotoutput	husk_timelimitperimage
+parm	Time Sample Spacing	2	motionblur	dt
+parm	Top Karma In	2	labs::karma::1.0	topkarmapath
+parm	Traversal	2	simulationproxy	importtraversal
+parm	Triangle Subdivision Rule	2	mesh	triangleSubdivisionRule_control
+folder	UDIM	2	copnet	folder2
+parm	UDIM List Attribute	2	copnet	udimlistattrib
+parm	UDIM List Parameter	2	copnet	udimlist
+parm	UI Configuration	2	lightlinker	uiconfig
+folder	USD Export	2	shotoutput	usdexport_group2
+parm	Unit Scale	2	karmaphysicalsky	unitscale
+parm	Up Version	2	labs::karma::1.0	versionup
+parm	Use Bounds	2	explorevariants	usebounds
+parm	Use Gl Output	2	labs::karma::1.0	denoise_useGl
+folder	Use RelativePaths	2	shotoutput	simplerelativepaths_group
+folder	Utility	2	karmarendersettings	__ray
+parm	Value Min/Max	2	geometrycolor	randvalue
+parm	Variant Selection	2	explorevariants	variantselection
+parm	Variant Set Filter	2	explorevariants	variantsetfilter
+parm	Variation	2	scatterinstances	spinvariation
+parm	Variations	2	retimeinstances	offset_variations
+folder	Velocity Blur	2	labs::karma::2.0	folder28
+parm	Vertical Aperture	2	camera	verticalAperture_control
+parm	Vertical Aperture Offset	2	camera	verticalApertureOffset_control
+folder	Vex Setup	2	attribvop	stdswitcher
+parm	Vex Source	2	attribvop	vexsrc
+parm	Volume Samples	2	labs::karma::1.0	volumesamples
+parm	Volume Velocity Scale	2	labs::karma::1.0	volumevblurscale
+folder	Volume and Opacity	2	labs::karma::1.0	__opacity
+parm	Warn on Skipped Instances	2	copytopoints	warnonskipped
+parm	Wedge Count	2	labs::karma::1.0	wedgecount
+parm	Wedge String	2	labs::karma::1.0	wedgestr
+parm	Wedge Type	2	labs::karma::1.0	wedgetype#
+folder	Wedging	2	labs::karma::1.0	folder22
+parm	Weight	2	scatterinstances	protogroupweight#
+parm	Xform Time Samples	2	labs::karma::1.0	xformsamples
+parm	aspectRatioConformPolicy	2	renderproduct	aspectRatioConformPolicy_control
+parm	camera	2	renderproduct	camera_control
+parm	collection:filterLink	2	karmablockerlightfilter	xn__collectionfilterLink_control_smb
+parm	dPdz	2	labs::karma::1.0	dPdz
+parm	dataType	2	rendervar	dataType_control
+parm	dataWindowNDC	2	renderproduct	dataWindowNDC_control
+parm	ineditlayerblockwarning	2	sopcreate	ineditlayerblockwarning
+parm	inputs:height	2	karmablockerlightfilter	xn__inputsheight_control_n8a
+parm	inputs:width	2	karmablockerlightfilter	xn__inputswidth_control_06a
+parm	instantaneousShutter	2	renderproduct	instantaneousShutter_control
+parm	kma:lightFilter:shaderId	2	karmablockerlightfilter	xn__kmalightFiltershaderId_control_upbl
+parm	labelparm	2	labs::karma::1.0	labelparm
+parm	labelparm10	2	labs::karma::1.0	labelparm10
+parm	labelparm11	2	labs::karma::1.0	labelparm11
+parm	labelparm12	2	labs::karma::1.0	labelparm12
+parm	labelparm13	2	labs::karma::1.0	labelparm13
+parm	labelparm14	2	labs::karma::1.0	labelparm14
+parm	labelparm15	2	labs::karma::1.0	labelparm15
+parm	labelparm16	2	labs::karma::1.0	labelparm16
+parm	labelparm17	2	labs::karma::1.0	labelparm17
+parm	labelparm18	2	labs::karma::1.0	labelparm18
+parm	labelparm19	2	labs::karma::1.0	labelparm19
+parm	labelparm2	2	labs::karma::1.0	labelparm2
+parm	labelparm20	2	labs::karma::1.0	labelparm20
+parm	labelparm21	2	labs::karma::1.0	labelparm21
+parm	labelparm22	2	labs::karma::1.0	labelparm22
+parm	labelparm23	2	labs::karma::1.0	labelparm23
+parm	labelparm24	2	labs::karma::1.0	labelparm24
+parm	labelparm25	2	labs::karma::1.0	labelparm25
+parm	labelparm26	2	labs::karma::1.0	labelparm26
+parm	labelparm27	2	labs::karma::1.0	labelparm27
+parm	labelparm28	2	labs::karma::1.0	labelparm28
+parm	labelparm29	2	labs::karma::1.0	labelparm29
+parm	labelparm3	2	labs::karma::1.0	labelparm3
+parm	labelparm30	2	labs::karma::1.0	labelparm30
+parm	labelparm31	2	labs::karma::1.0	labelparm31
+parm	labelparm32	2	labs::karma::1.0	labelparm32
+parm	labelparm33	2	labs::karma::1.0	labelparm33
+parm	labelparm34	2	labs::karma::1.0	labelparm34
+parm	labelparm35	2	labs::karma::1.0	labelparm35
+parm	labelparm36	2	labs::karma::1.0	labelparm36
+parm	labelparm37	2	labs::karma::1.0	labelparm37
+parm	labelparm38	2	labs::karma::1.0	labelparm38
+parm	labelparm39	2	labs::karma::1.0	labelparm39
+parm	labelparm4	2	labs::karma::1.0	labelparm4
+parm	labelparm40	2	labs::karma::1.0	labelparm40
+parm	labelparm5	2	labs::karma::1.0	labelparm5
+parm	labelparm6	2	labs::karma::1.0	labelparm6
+parm	labelparm7	2	labs::karma::1.0	labelparm7
+parm	labelparm8	2	labs::karma::1.0	labelparm8
+parm	labelparm9	2	labs::karma::1.0	labelparm9
+parm	lightFilter:shaderId	2	karmablockerlightfilter	xn__lightFiltershaderId_control_6kb
+parm	local_is_CPU_number_set	2	labs::karma::1.0	local_is_CPU_number_set
+folder	optiongroup#	2	componentoutput	optiongroup#
+parm	override_hairResampleSegments	2	houdinihairprocedural	override_hairUseDensityAttrib
+parm	pixelAspectRatio	2	renderproduct	pixelAspectRatio_control
+parm	primvars:extraabsorption	2	karmaphysicalsky	xn__primvarsextraabsorption_control_mrb
+parm	primvars:extraaltitude	2	karmaphysicalsky	xn__primvarsextraaltitude_control_dob
+parm	primvars:extrawidth	2	karmaphysicalsky	xn__primvarsextrawidth_control_hjb
+parm	primvars:groundalbedo	2	karmaphysicalsky	xn__primvarsgroundalbedo_control_qmb
+parm	primvars:groundoffset	2	karmaphysicalsky	xn__primvarsgroundoffset_control_qmb
+parm	primvars:groundreceiveshadow	2	karmaphysicalsky	xn__primvarsgroundreceiveshadow_control_4xb
+parm	primvars:groundvisibility	2	karmaphysicalsky	xn__primvarsgroundvisibility_control_8sb
+parm	primvars:ignorecameraclip	2	karmaphysicalsky	xn__primvarsignorecameraclip_control_8sb
+parm	primvars:karma:object:lpetag	2	karmaphysicalsky	xn__primvarskarmaobjectlpetag_control_vubfg
+parm	primvars:karma:object:volumelimit	2	karmaphysicalsky	xn__primvarskarmaobjectvolumelimit_control_02bfg
+parm	primvars:lutdim	2	karmaphysicalsky	xn__primvarslutdim_control_ycb
+parm	primvars:mieabsorpcoeff	2	karmaphysicalsky	xn__primvarsmieabsorpcoeff_control_zpb
+parm	primvars:miecoeff	2	karmaphysicalsky	xn__primvarsmiecoeff_control_7fb
+parm	primvars:miedist	2	karmaphysicalsky	xn__primvarsmiedist_control_leb
+parm	primvars:miephase	2	karmaphysicalsky	xn__primvarsmiephase_control_7fb
+parm	primvars:ociofrom	2	karmaphysicalsky	xn__primvarsociofrom_control_7fb
+parm	primvars:planetcenter	2	karmaphysicalsky	xn__primvarsplanetcenter_control_qmb
+parm	primvars:renderbackside	2	karmaphysicalsky	xn__primvarsrenderbackside_control_zpb
+parm	primvars:sealevel	2	karmaphysicalsky	xn__primvarssealevel_control_7fb
+parm	primvars:solidalphainipr	2	karmaphysicalsky	xn__primvarssolidalphainipr_control_mrb
+parm	primvars:stepsizemax	2	karmaphysicalsky	xn__primvarsstepsizemax_control_3kb
+parm	primvars:stepsizemin	2	karmaphysicalsky	xn__primvarsstepsizemin_control_3kb
+parm	resolution	2	renderproduct	resolution_control
+parm	sourceName	2	rendervar	sourceName_control
+parm	sourceType	2	rendervar	sourceType_control
+parm	stepsizemin	2	karmaskyatmosphere	xn__primvarsstepsizemin_26a
+parm	AOV Pattern	1	imagefilter	aovlist
+parm	APEX Scene Primitives	1	bakeapexscene	primpattern
+parm	API Schema	1	geometrylight	apischema
+parm	Acceleration Samples	1	houdinihairprocedural	karmaaccelsamples
+parm	Accelerations	1	pointinstancer	importaccelerations
+parm	Activation	1	configureprimitive	activation
+parm	Active	1	stagemanager	active#
+parm	Active Geo Representation	1	drop	georep
+parm	Active Points	1	followpathconstraint	activepoints
+parm	Active Prim	1	followpathconstraint	activeprim
+parm	Active Primitives	1	drop	primpattern
+parm	Active Shots	1	shotload	activeshots
+parm	Active Shots Pattern	1	shotlayeredit	lop_activeshots
+parm	Add Collection	1	maskfrombounds	addcollection
+parm	Add Dome Light	1	drawmode	domelight
+parm	Add Duplicates	1	modifypointinstances	addduplicates
+parm	Add GeomModelAPI	1	componentgeometry	dogeommodelapi
+folder	Add GeomModelAPI	1	componentgeometry	folder4
+parm	Add Holdout Shadows To Beauty	1	karmarendersettings	holdout_shadows
+parm	Add Material Library	1	componentmaterial	addmateriallibrary
+parm	Add Name Attribute	1	sopmodify	addnameattrib
+parm	Add Noise	1	karmafogbox	addnoise
+parm	Add Path Attribute	1	sopmodify	addpathattrib
+parm	Add Primvar	1	maskfrombounds	addprimvar
+parm	Add Prototypes from Second Input	1	scatterinstances	addprototypesfromsecondinput
+parm	Add Root	1	configureapexrig	cameraaddroot
+parm	Add Segment Between Selected Endpoints	1	followpathconstraint	join
+parm	Add Selection Rule	1	maskfrombounds	addselectionrule
+parm	Add Top Light	1	drawmode	toplight
+parm	Add Weights	1	maskfrombounds	addweights
+parm	Add to Asset Catalog	1	componentoutput	addtogallery
+parm	Add to Collection	1	scenedoctor	collectionname
+parm	Add to Last Modified Primitives	1	collection::2.0	addtolastmodified#
+parm	Additional Geometry Prims	1	lpetag	addedgeometryprims
+parm	Af Name	1	karmatexturebaker	aov_Af_name
+parm	Agent Geometry	1	sopcrowdimport	agentgeometry
+parm	Albedo AOV Name	1	imagefilter	albedoscope
+parm	Align To Up Axis	1	assetreference	aligntoupaxis
+parm	Align with Curve Tangent	1	followpathconstraint	aligntangent
+parm	All Clip Files Have Matching Scene Graph Structure	1	geoclipsequence	clipssharestructure
+parm	Allow Caching To Disk	1	dopnet	cachetodisk
+parm	Allow Chained Modifications	1	modifypaths	allowchained
+parm	Allow Direct Edit	1	shotload	allowdirectedit
+parm	Allow Following Nodes to Edit New Layer	1	inlineusd	allowediting
+parm	Allow Instance Proxies in Pattern	1	foreach	allowinstanceproxies
+parm	Allow Light Filter Parameter Animation	1	lightfilterlibrary	allowparmanim
+parm	Allowed Prim Types	1	geometrylight	allowedprimtypes
+folder	Alpha	1	karmatexturebaker	folder_Af
+parm	Also Set Metadata on Stage Root Layer	1	configurelayer	setstagemetadata
+parm	Always Match HoudiniProceduralsAPI	1	houdinipreviewprocedurals	alwaysmatchprocedurals
+folder	Angle	1	labs::ml_cv_dome_camera::1.0	fd_angle
+parm	Angular Velocities	1	pointinstancer	importangularvelocities
+parm	Animate Scales	1	rbddestruction	animatescales
+parm	Animated Pose	1	kinefx::sopcharacterimport	animposepath
+parm	Animated Procedural	1	houdinihairprocedural	animated
+parm	Animation	1	apexanimate	animation
+parm	Animation (Beta)	1	scatterinstances	scattertargetmotion
+parm	Animation Primitive Path	1	kinefx::sopcharacterimport	animprimpath
+parm	Anti-Alias Blur	1	houdinioceanprocedural	aablur
+folder	Aperture	1	camera	aperture_folder
+parm	Apply Inverse USD Transform to Unpacked Geometry	1	sopmodify	applyinverseusdxform
+parm	Apply Transform in World Space	1	xform	xforminworldspace
+parm	Apply to Beauty	1	karmarendersettings	outline_apply
+parm	Apply to PointInstancer Elements	1	geometrycolor	applytopointinstancers
+parm	Apply to Selected Instances Only	1	editprototypes	onlyselected
+parm	Approximate End Tangents	1	followpathconstraint	approxendtangents
+parm	Approximate Shape on Delete	1	followpathconstraint	maintainpoint
+folder	Asset Info	1	configureprimitive	AssetInfo
+parm	Asset Scale	1	paintinstances	globalscale
+parm	Assign Interior Material	1	houdinioceanprocedural	assigninterior
+parm	Assign Material	1	scatterinstances	assignmaterial
+parm	Assign Proxy Material	1	houdinioceanprocedural	assignproxy
+parm	Assign Surface Material	1	houdinioceanprocedural	assignsurface
+parm	Assign to Light	1	lightfilterlibrary	assign#
+folder	Atmosphere	1	karmaphysicalsky	folder4_2_2
+parm	Atmosphere Prim Name	1	karmaphysicalsky	atmoprim
+parm	Attenuation	1	karmafogbox	atten
+folder	Attributes	1	componentgeometry	folder0
+folder	Attributes and Checkpointing	1	topnet	taskgraphsection
+parm	Attributes to Create	1	attribwrangle	exportlist
+parm	Author Edits as an Inherited Material	1	editmaterial	usebasemat#
+parm	Auto Points	1	followpathconstraint	autopts
+parm	Auto-Point Interpolation Method	1	followpathconstraint	interpmethod
+parm	Auto-Save	1	topnet	taskgraphautosave
+parm	Auto-fill Collections	1	varymaterialassignment	collection_populate
+parm	Auto-fill Light Filters	1	lightfilterlibrary	filllightfilters
+parm	Auto-generate Preview Surface Shaders	1	materiallibrary	genpreviewshaders
+folder	Automatic Camera	1	componentoutput	folder8
+parm	Automatically Create Required COP Image Filter AOVs	1	karmarendersettings	cop_createaovs
+parm	Azimuth Max	1	labs::ml_cv_dome_camera::1.0	azimuth_max
+parm	Azimuth Min	1	labs::ml_cv_dome_camera::1.0	azimuth_min
+folder	Azimuth and Altitude	1	karmaphysicalsky	folder0
+parm	Bad Input Response	1	switch	badinput
+folder	Bake Animation	1	configureapexrig	folder_anim
+parm	Bake Mesh	1	karmatexturebaker	bakemeshsingle
+parm	Bake Selected Rounded Corners	1	followpathconstraint	bakeroundcorners
+parm	Bake Skinning for All Agents	1	houdinicrowdprocedural	bakeallagents
+parm	Bake Skinning for Prototype Agents	1	houdinicrowdprocedural	bakeprototypeagents
+parm	Bake Traceset	1	karmatexturebaker	bake_traceset
+folder	Baking	1	karmatexturebaker	images_folder_1
+parm	Baking Mode	1	karmatexturebaker	bakemode
+parm	Barb Attribute Sets	1	houdinifeatherprocedural	barbattribsets
+parm	Base	1	karmatexturebaker	aov_base
+folder	Base Color	1	karmatexturebaker	folder_base_color
+parm	Base Color	1	karmatexturebaker	aov_base_color
+parm	Base Color Name	1	karmatexturebaker	aov_base_color_name
+folder	Base Combined	1	karmatexturebaker	folder_base_combined
+parm	Base Combined	1	karmatexturebaker	aov_base_combined
+parm	Base Combined Name	1	karmatexturebaker	aov_base_combined_name
+parm	Base Group	1	paintinstances	remove_edited_group
+folder	Base Parameters	1	karmatexturebaker	folder_section_base
+folder	Basic Options	1	editcontextoptions	optionfolders
+parm	Basis	1	houdinihairprocedural	hairBasis
+folder	Batch	1	labs::karma::1.0	folder21
+parm	Beauty Name	1	karmatexturebaker	aov_C_name
+parm	Before/After/Inc	1	cache	window
+parm	Bend Stiffness	1	configureguidedeform	preserveshape_kbend
+parm	Bind Geometry Subset Materials	1	rbddestruction	bindgeomsubsetmaterials
+folder	Bind Material	1	scatterinstances	folder14
+parm	Bind Method	1	varymaterialassignment	bindmethod
+folder	Binding Options	1	componentmaterial	matbindingfolder#
+parm	Binding Path	1	varymaterialassignment	bindpath
+folder	Bindings	1	attribwrangle	folder0_1
+parm	Blend	1	blend	blend
+folder	Blend	1	blendconstraint	folder1
+parm	Blend Variation	1	scatterinstances	orientvariation
+parm	Blend Width	1	houdinihairprocedural	blendwidth
+folder	Blends	1	blendconstraint	numblends
+parm	Block Geometry Properties	1	rbddestruction	blockgeometryproperties
+parm	Block Source	1	copyproperty	blocksource#
+parm	Blocks Lighting	1	shadowcatcher	blocklights
+parm	Blur Width	1	configureguidedeform	gsi_blurwidth
+parm	Bool	1	storeparametervalues	bool_#
+parm	Bounding Box Only	1	scatterinstances	objectsmaskbbox
+parm	Bounding Primitives	1	maskfrombounds	boundingprimitives
+parm	Bounding Type	1	maskfrombounds	boundingtype
+folder	Bounds	1	maskfrombounds	__bounds
+parm	Bounds Are In World Space	1	setextents	worldspacebounds
+folder	Bubbles	1	houdinioceanprocedural	folder5_1
+folder	COP Image Filter Lists	1	karmarendersettings	cop_imagefilters
+folder	COP Network	1	texturemateriallibrary	folder0
+parm	CPU Count to Use	1	labs::karma::2.0	maxprocsmenu
+parm	CPUs per Batch	1	labs::karma::2.0	local_CPUs_to_use
+folder	CVEX Bindings	1	assignmaterial	cvexbindingsfolder#
+parm	CVEX Node	1	assignmaterial	matspeccvex#
+parm	Cache Folder	1	filecache	cachedir
+parm	Cache Memory (MB)	1	dopnet	cachemaxsize
+parm	Cache Name	1	filecache	cachename
+folder	Cache Range	1	filecache	folder3
+parm	Cache Simulation	1	dopnet	cacheenabled
+folder	Cache Skeleton Animation	1	rbddestruction	folder0
+parm	Cache Specific Range	1	labs::karma::1.0	cachespecificrange
+parm	Cache Specific Wedges	1	labs::karma::1.0	cachespecificwedges
+parm	Cache Substep Data	1	dopnet	cachesubsteps
+parm	Cache to Disk in Non-Interactive Sessions	1	dopnet	cachetodisknoninteractive
+parm	Caching Mode	1	hdadynamicpayload	timesamplecachingmode
+parm	Cage Mesh	1	karmatexturebaker	cagemesh
+parm	Cage Mode	1	karmatexturebaker	cagemode
+parm	Calculate Ambient Occlusion	1	scatterinstances	enableao
+parm	Calculate Directional Mask	1	scatterinstances	enabledirection
+parm	Calculate Rest Positions for Guide Curves	1	houdinihairprocedural	guidesrest
+parm	Calculate Rest Positions for Skin Prims	1	houdinihairprocedural	skinrest
+parm	Camera Base Name	1	labs::ml_cv_dome_camera::1.0	cambasename
+parm	Camera Eval Time	1	isolatescene	cameratime
+parm	Camera Path	1	scatterinstances	camerapath
+folder	Camera Rig	1	configureapexrig	folder_camera
+parm	Camera Type	1	configureapexrig	camerarigtype
+parm	Camera Visibility	1	renderpass	xn__collectioncameraVisibility_control_kwb
+folder	Camera Visible Objects	1	renderpass	folder1
+parm	Camera and Scene	1	componentoutput	thumbnailscenesource
+parm	Camera's Far Clip as Background Value	1	karmarendersettings	hitPzfarclip
+folder	CameraBounds	1	isolatescene	folder0
+parm	Cancel Render on No Working GPU Devices	1	karmarendersettings	abortnogpudevice
+folder	Capture Geometry Treatment	1	configureguidedeform	folder1
+parm	Capture Pose	1	kinefx::sopcharacterimport	captureposepath
+parm	Capture Radius	1	configureguidedeform	pc_captureradius
+folder	Capture and Deform	1	houdinihairprocedural	folder4
+parm	Cast Shadows	1	scatterinstances	castshadows
+folder	Cavity	1	karmatexturebaker	folder_Cv
+parm	Cavity	1	karmatexturebaker	aov_Cv
+parm	Cavity Samples	1	karmatexturebaker	cv_samples
+folder	Cells	1	varymaterialassignment	folder0
+parm	Center Object	1	labs::ml_cv_dome_camera::1.0	centerobj
+parm	Change Type	1	stagemanager	change#
+parm	Channels	1	labs::zibravdb_import::1.0	channels
+parm	Character Primitive	1	apexsoprigbuilder	characterprim
+parm	Character Primitives	1	apexanimate	characterprims
+parm	Checkpoint Enabled	1	topnet	checkpointenabled
+parm	Checkpoint Format	1	topnet	checkpointformat
+parm	Checkpoint Interval	1	dopnet	explicitcachecheckpointspacing
+parm	Checkpoint Trail Length	1	dopnet	explicitcachensteps
+parm	Child Gprims	1	scenedoctor	validategprim
+parm	Choose Input	1	switch	chooseinputbyname
+parm	Choose Variant Name by Index	1	setvariant	variantnameuseindex#
+parm	Choose Variant Set by Index	1	setvariant	variantsetuseindex#
+parm	Clamp	1	followpathconstraint	clamp
+parm	Class Prim Path	1	editmaterialproperties	classprimpath
+parm	Clean Wedges	1	labs::karma::2.0	cleanwedges
+parm	Clip File or Sequence	1	valueclip	clipfile#
+parm	Clip Range	1	kinefx::sopcharacterimport	cliprangemode
+parm	Clip Start Offset	1	geoclipsequence	clipstartoffset
+parm	Close Selected Curves	1	followpathconstraint	close
+parm	Clump Crossover	1	houdinihairprocedural	guideClumpCrossover
+folder	Coat	1	karmatexturebaker	folder_coat
+parm	Coat	1	karmatexturebaker	aov_coat
+folder	Coat Affect Color	1	karmatexturebaker	folder_coat_affect_color
+parm	Coat Affect Color	1	karmatexturebaker	aov_coat_affect_color
+parm	Coat Affect Color Name	1	karmatexturebaker	aov_coat_affect_color_name
+folder	Coat Affect Roughness	1	karmatexturebaker	folder_coat_affect_roughness
+parm	Coat Affect Roughness	1	karmatexturebaker	aov_coat_affect_roughness
+parm	Coat Affect Roughness Name	1	karmatexturebaker	aov_coat_affect_roughness_name
+folder	Coat Anisotropy	1	karmatexturebaker	folder_coat_anisotropy
+parm	Coat Anisotropy	1	karmatexturebaker	aov_coat_anisotropy
+parm	Coat Anisotropy Name	1	karmatexturebaker	aov_coat_anisotropy_name
+folder	Coat Color	1	karmatexturebaker	folder_coat_color
+parm	Coat Color	1	karmatexturebaker	aov_coat_color
+parm	Coat Color Name	1	karmatexturebaker	aov_coat_color_name
+folder	Coat IOR	1	karmatexturebaker	folder_coat_IOR
+parm	Coat IOR	1	karmatexturebaker	aov_coat_IOR
+parm	Coat IOR Name	1	karmatexturebaker	aov_coat_IOR_name
+parm	Coat Name	1	karmatexturebaker	aov_coat_name
+folder	Coat Normal	1	karmatexturebaker	folder_coat_normal
+parm	Coat Normal	1	karmatexturebaker	aov_coat_normal
+parm	Coat Normal Name	1	karmatexturebaker	aov_coat_normal_name
+folder	Coat Parameters	1	karmatexturebaker	folder_section_coat
+folder	Coat Rotation	1	karmatexturebaker	folder_coat_rotation
+parm	Coat Rotation	1	karmatexturebaker	aov_coat_rotation
+parm	Coat Rotation Name	1	karmatexturebaker	aov_coat_rotation_name
+folder	Coat Roughness	1	karmatexturebaker	folder_coat_roughness
+parm	Coat Roughness	1	karmatexturebaker	aov_coat_roughness
+folder	Code	1	attribwrangle	folder0
+folder	Collection	1	prune	collectiongroup
+parm	Collection Based SOP Material Assignment	1	sceneimport::2.0	collectionassignment
+parm	Collection Path	1	varymaterialassignment	collectionpath
+parm	Collection Prim	1	sceneimport::2.0	collectionprim
+parm	Collection Root	1	varymaterialassignment	collection_root
+parm	Collision Padding	1	drop	collisionpadding
+parm	Collisions Primitives	1	rbddestruction	collisionprimpattern
+parm	Color Ramp	1	geometrycolor	randcolorramp
+parm	Color Type	1	geometrycolor	colortype
+parm	Combine Iterations	1	foreach	combineiterations
+folder	Combined Diffuse	1	karmatexturebaker	folder_combineddiffuse
+parm	Combined Diffuse Name	1	karmatexturebaker	aov_combineddiffuse_name
+parm	Common Primitives	1	splitscene	common_primpattern
+parm	Common Primvars	1	pointinstancer	commonprimvars
+folder	Component Options	1	componentoutput	folder5
+parm	Component Root	1	componentmaterial	root
+folder	Component Setup	1	componentoutput	folder1
+parm	Compress .sim Files	1	dopnet	compresssims
+parm	Compute Extents Hint	1	componentgeometry	extentshint
+parm	Compute Ground Color	1	karmaphysicalsky	computegroundcolor
+parm	Compute Motion	1	motionblur	computemotion
+parm	Compute Point Velocity	1	motionblur	computevelocity
+folder	Computed Motion	1	motionblur	folder2
+folder	Constant	1	geometrycolor	folder2
+parm	Constrain Straighten to Plane	1	followpathconstraint	constrainstraighten
+parm	Context	1	shotload	context#
+folder	Context-Version Pairs	1	shotload	contextversionpairs
+folder	Control	1	configureapexrig	folder_control
+parm	Control Aperture	1	camera	aperture
+parm	Converted Attributes	1	componentgeometry	attribs
+folder	Convex Hull	1	simulationproxy	folder0
+folder	Cook Controls	1	topnet	cookcontrolssection
+parm	Cook Input at Specified Time	1	timeshift	cookinputattime
+parm	Cook Output Node	1	topnet	cookbutton
+folder	CoordSys Bindings	1	coordsys	folder1
+parm	CoordSys Name	1	coordsys	name#
+parm	Copy Metadata	1	copyproperty	copymetadata#
+folder	Copy Prototypes from Second Input	1	scatterinstances	folder3
+parm	Copy Template Attributes	1	houdinirbdprocedural	docopyattribs
+parm	Core Per Work Item	1	labs::karma::1.0	local_CPUs_to_use
+parm	Corner Points	1	followpathconstraint	cornerpts
+parm	Cout Roughness Name	1	karmatexturebaker	aov_coat_roughness_name
+folder	Create	1	coordsys	folder0
+parm	Create Collection	1	prune	createcollection
+parm	Create Cubic Curves	1	houdinifeatherprocedural	createcubiccurves
+parm	Create Empty PointInstancer	1	pointinstancer	createempty
+parm	Create Geometry	1	labs::karma::2.0	createwedgegeo#
+parm	Create Import Node	1	pointinstancer	createimportnode
+parm	Create Inside Component Material Node	1	componentgeometry	quickmaterialinside
+parm	Create Material COP	1	texturemateriallibrary	createcop#
+parm	Create Material Outputs	1	editmaterialproperties	createoutputparms
+parm	Create Missing Explicit Prims as Overs	1	prune	createasovers
+parm	Create Name Attribute	1	sopmodify	unpack_nameattrib
+parm	Create Parameters	1	editmaterialproperties	createparms
+parm	Create Parent Prim	1	restructurescenegraph	createparentprim
+folder	Create Parent Prim(s)	1	restructurescenegraph	folder0
+parm	Create Path Attribute	1	sopmodify	unpack_pathattrib
+parm	Create Rigid Body Per	1	drop	split
+parm	Create Rounded Corners	1	followpathconstraint	createroundedcorners
+parm	Create Separate Denoised AOVs	1	karmarendersettings	denoise_separate_aovs
+parm	Create Separate Files	1	karmatexturebaker	separate
+parm	Create Simulation Proxy	1	rbddestruction	createsimproxy
+parm	Create Target Prim	1	coordsys	createtarget
+parm	Create and Bind Geometry Subsets	1	assignmaterial	geosubset#
+folder	Created Primitives	1	reference::2.0	main_switcher_1
+folder	Cryptomatte IDs	1	karmacryptomatte	folder3
+parm	Cu Name	1	karmatexturebaker	aov_Cu_name
+folder	Current Operation	1	followpathconstraint	curoperation
+parm	Current Shot	1	shotload	current_shot
+folder	Curvature	1	karmatexturebaker	folder_Cu
+parm	Curvature	1	karmatexturebaker	aov_Cu
+parm	Curvature Samples	1	karmatexturebaker	cu_samples
+parm	Curvature Scale	1	karmatexturebaker	cu_scale
+folder	Curve Parms	1	followpathconstraint	folder0
+parm	Cusp	1	houdinioceanprocedural	cusp
+parm	Cusp Displacement	1	houdinioceanprocedural	cuspdisplace
+parm	Cusp Gamma	1	houdinioceanprocedural	cuspgamma
+parm	Cusp Intensity	1	houdinioceanprocedural	cuspint
+parm	Cusp Min/Max	1	houdinioceanprocedural	cusprange
+parm	Custom Scheduler	1	drawmode	topscheduler
+parm	Custom Time	1	topnet	customtime
+parm	Custom Variant Names	1	createlod	usecustvarnames
+parm	Cv Name	1	karmatexturebaker	aov_Cv_name
+parm	DCM Exclude Holdouts	1	karmarendersettings	dcmexcludeholdouts
+parm	DCM Use Hit Distance	1	karmarendersettings	dcmusehitdist
+parm	Damping	1	configureguidedeform	preserveclumps_damping
+parm	Date	1	karmaphysicalsky	geo_month
+parm	Day	1	karmaphysicalsky	geo_day
+parm	Daylight Saving	1	karmaphysicalsky	geo_daylight
+parm	Deactivate Entirely Extracted Instancers	1	extractinstances	deactivate
+parm	Default Delegate	1	usdrender_rop	labelparm17
+parm	Default Item Label	1	topnet	defaultlabel
+parm	Default LPE Tag	1	lpetag	defaultlpetag
+parm	Default Primitive Path	1	collection::2.0	defaultprimpath
+parm	Default Scheduler	1	topnet	topscheduler
+parm	Default Shot	1	shotsplit	defaultshot#
+parm	Default/Render Layer	1	componentgeometry	sourceusdref
+parm	Default/Render Prim	1	componentgeometry	sourceusdrefprim
+parm	Default/Render Prim Path	1	componentgeometry	sourceusdrefprimpath
+parm	Define Only Leaf Prims	1	hdadynamicpayload	defineonlyleafprims
+folder	Deform	1	houdinihairprocedural	folder2_1
+parm	Deform Method	1	configureguidedeform	deformmethod
+parm	Deform Mode	1	houdinihairprocedural	defmode
+parm	Deformed Curves	1	houdinihairprocedural	deformedprims
+parm	Deformer / Guides Prim	1	configureguidedeform	deformerprim
+parm	Deformer Anim	1	houdinifeatherprocedural	deformeranimprim
+parm	Deformer Rest	1	houdinifeatherprocedural	deformerrestprim
+parm	Delete Segments Between Selected Points	1	followpathconstraint	deleteseg
+parm	Delete Selected Points	1	followpathconstraint	delete
+parm	Delete Stashed Transforms	1	drop	deletestashedxforms
+parm	Denoise AOVs	1	karmatexturebaker	denoiser_aovs
+parm	Depth	1	karmablockerlightfilter	xn__inputsdepth_zta
+parm	Depth AOV Name	1	imagefilter	depthscope
+parm	Depth Blend	1	karmarendersettings	outline_depthblend
+parm	Depth Threshold Scale	1	karmarendersettings	outline_depththreshold
+parm	Description	1	shotsplit	description#
+parm	Descriptive	1	shotload	descriptive
+parm	Destination Name	1	volume	file#_destname#
+parm	Destination Path Default	1	graftstages	destpath
+parm	Destination Prim Path	1	graftbranches	dstprimpath#
+parm	Destination Primitive	1	assetreference	primpath
+parm	Destination Primitive Path	1	stagemanager	destprimpath#
+parm	Destination Property	1	copyproperty	destprop#
+parm	Detect Component Root from Input	1	componentmaterial	autoroot
+folder	Diagnostics	1	sceneimport::2.0	diagnosticsgroup
+folder	Diffuse Roughness	1	karmatexturebaker	folder_diffuse_roughness
+parm	Diffuse Roughness	1	karmatexturebaker	aov_diffuse_roughness
+parm	Diffuse Roughness Name	1	karmatexturebaker	aov_diffuse_roughness_name
+parm	Dilation	1	simulationproxy	dilation
+folder	Direct Diffuse	1	karmatexturebaker	folder_directdiffuse
+parm	Direct Diffuse Name	1	karmatexturebaker	aov_directdiffuse_name
+parm	Direct Edit	1	shotload	directedit
+parm	Direction	1	houdinioceanprocedural	streakdir
+parm	Direction Map	1	scatterinstances	directionmap
+parm	Direction Primvar	1	scatterinstances	directionprimvar
+parm	Directory Name	1	componentoutput	variantlayersdir
+parm	Dirty All	1	topnet	dirtybutton
+parm	Disable All Slap Comp	1	usdrender_rop	husk_disableslapcomp
+parm	Disable Depth of Field	1	rendersettings	disableDepthOfField
+parm	Disable Hydra Generative Procedurals	1	usdrender_rop	husk_disablehdgp
+parm	Disable Scene Lights (husk)	1	karmarendersettings	husk_disable_lights
+parm	Disable Scene Materials (husk)	1	karmarendersettings	husk_disable_materials
+folder	Displacement	1	houdinioceanprocedural	folder4_1_1_1
+parm	Displacement	1	karmatexturebaker	aov_Ds
+parm	Display As	1	sopmodify	viewportlod
+parm	Display Data Mask	1	dopnet	displayfilter
+parm	Display PDG Active Work Item	1	shotoutput	displaypdg
+parm	Display Proxy	1	simulationproxy	displayproxy
+parm	Display Variant	1	createlod	displayvariant
+parm	Display as Subdivision in Viewport	1	sopnet	vport_displayassubdiv
+parm	Distance Attribute	1	followpathconstraint	distattribute
+parm	Distance Range Max	1	labs::ml_cv_dome_camera::1.0	distrange_max
+parm	Distance Range Min	1	labs::ml_cv_dome_camera::1.0	distrange_min
+parm	Distance Threshold	1	houdinihairprocedural	thresholddist
+folder	Distance and Screen Percentage	1	labs::ml_cv_dome_camera::1.0	fd_distandspct
+parm	Dive-Target Mask	1	editprototypes	maskedprims
+parm	Do Batch Size	1	labs::karma::1.0	dobatchsize#
+parm	Do Validate Material Bind	1	scenedoctor	dovalidatematerialbind
+parm	DoCollection	1	scenedoctor	docollection
+parm	DoValidateGprim	1	scenedoctor	dovalidategprim
+parm	DoValidateKind	1	scenedoctor	dovalidatekind
+parm	DoValidateParms	1	scenedoctor	dovalidateprimvars
+parm	DoValidateValueClips	1	scenedoctor	dovalidatevalueclips
+folder	Dome	1	labs::ml_cv_dome_camera::1.0	fd_dome
+folder	Dome Light	1	drawmode	folder0
+parm	Dopnet is Player	1	dopnet	isplayer
+parm	Downsample	1	houdinioceanprocedural	downsample
+parm	Ds Name	1	karmatexturebaker	aov_Ds_name
+parm	Duplicate	1	paintinstances	duplicate
+parm	Duplicate Instancer Name	1	splitpointinstancers	duplicatename
+parm	Duplicate Name	1	duplicate	duplicatename
+folder	Edge	1	karmatexturebaker	folder_Eg
+parm	Edge	1	karmatexturebaker	aov_Eg
+parm	Edge Cusp Angle	1	karmatexturebaker	eg_cuspangle
+parm	Edge Flip Passes	1	houdinihairprocedural	edgeflippasses
+parm	Edge Mode	1	karmatexturebaker	eg_mode
+parm	Edge Radius	1	karmatexturebaker	eg_radius
+parm	Edge Ray Bias	1	karmatexturebaker	eg_raybias
+parm	Edge Samples	1	karmatexturebaker	eg_samples
+parm	Edit	1	editprototypes	editstyle
+parm	Edit Animation...	1	apexanimate	editanimation
+parm	Edit Delta	1	paintinstances	editdelta
+folder	Edit Edge Operations	1	followpathconstraint	editedgeops
+folder	Edit Folder Paths	1	apexsoprigbuilder	editfolderpaths
+parm	Edit Layer Pattern	1	edittargetlayer	editlayer
+parm	Edit Layer is Referenced	1	edittargetlayer	layerisreferenced
+parm	Edit Mode	1	pointinstancer	updateinstancemode
+folder	Edit Parms	1	paintinstances	editparms
+parm	Edit Properties	1	editproperties	editinterface
+parm	Edit Root Layer	1	sublayer	editrootlayer
+parm	Edit Transform	1	modifypointinstances	edittransform
+folder	Edits Destination	1	editprototypes	folder1
+parm	Eg Name	1	karmatexturebaker	aov_Eg_name
+parm	Element Size	1	configureproperty	elementsize
+folder	Emission	1	karmatexturebaker	folder_emission
+folder	Emission Color	1	karmatexturebaker	folder_emission_color
+parm	Emission Color	1	karmatexturebaker	aov_emission_color
+parm	Emission Color Name	1	karmatexturebaker	aov_emission_color_name
+parm	Emission Name	1	karmatexturebaker	aov_emission_name
+folder	Emission Parameters	1	karmatexturebaker	folder_section_emission
+parm	Enable #	1	texturemateriallibrary	enable#
+parm	Enable Animation Save Path	1	sopcrowdimport	enable_animsavepath
+parm	Enable Atmosphere	1	karmaskyatmosphere	xn__primvarsenableatmosphere_7fb
+parm	Enable Automatic Resimulation	1	dopnet	autoresim
+parm	Enable Bake Animation	1	configureapexrig	enableanim
+parm	Enable Bezier Operations	1	followpathconstraint	enablebezierops
+parm	Enable Camera	1	scatterinstances	enablecamera
+parm	Enable Camera Mask	1	scatterinstances	enablecameramask
+parm	Enable Deformation	1	configureguidedeform	deformenable
+parm	Enable Distance Range	1	labs::ml_cv_dome_camera::1.0	enabledistrange
+parm	Enable Emission	1	sopcrowdimport	enableemission
+parm	Enable Foam	1	houdinioceanprocedural	enablefoam
+parm	Enable Geometry Save Path	1	sopcrowdimport	enable_geosavepath
+parm	Enable Image Blur	1	karmarendersettings	enableimageblur
+parm	Enable Internal Fallback Shot	1	shotlayeredit	enablefallback
+parm	Enable Karma Velocity Blur	1	houdinihairprocedural	enablekarmavblur
+parm	Enable Lighting	1	karmatexturebaker	enable_lighting
+parm	Enable Load from Disk on Save	1	filecache	loadfromdiskonsave
+parm	Enable Objects Mask	1	scatterinstances	enableobjectsmask
+parm	Enable Peak Map	1	scatterinstances	enablepeakmap
+parm	Enable Points Mask	1	scatterinstances	enablepointsmask
+parm	Enable Ragdoll	1	configureapexrig	enableragdoll
+parm	Enable Render Pass	1	shotoutput	enablerenderpass
+parm	Enable Render Passes	1	shotoutput	enablerenderpasses
+parm	Enable Scale Map	1	scatterinstances	enablescalemap
+parm	Enable Sky Light	1	karmaphysicalsky	enablesky
+parm	Enable Soft Transform	1	followpathconstraint	softtransform
+parm	Enable Spin Map	1	scatterinstances	enablespinmap
+parm	Enable Sun Light	1	karmaphysicalsky	enablesun
+parm	Enable Target Layer	1	shotsplit	enabletargetlayer
+parm	Enable Target Orientation	1	followpathconstraint	enabletargetpt#
+parm	Enable Visualization	1	houdinicrowdprocedural	enablevisualization
+parm	End Time	1	configurelayer	endtime
+parm	Enforce Model Kind Hiearachy	1	componentgeometry	enforcemodelkind
+parm	Enforce Prototypes	1	attribwrangle	strict
+parm	Engine Settings	1	karmarendersettings	engine
+parm	Equalize Lengths	1	createlod	equalizelengths#
+parm	Error for Missing LOP Node or Invalid Output	1	fetch	erroroninvalidlop
+parm	Evaluate USD Attributes at Specified Time	1	timeshift	evalattribsattime
+parm	Evaluation Frame	1	retimeinstances	frame
+parm	Evaluation Time	1	topnet	evaluationtime
+parm	Exclude Objects	1	sceneimport::2.0	excludeobjects
+parm	Exclude Primitives with Existing Proxy	1	simulationproxy	excludeexisting
+parm	Excludes	1	materiallinker	link_excludes_#
+parm	Execution Mode	1	scatterinstances	executionmode
+parm	Existing Render Vars	1	karmarendersettings	existingvars
+parm	Expand Procedurals	1	liverender	expandprocedurals
+parm	Expand Tangents at Selected Points	1	followpathconstraint	expand
+parm	Expand UV Islands	1	karmatexturebaker	expand_islands
+parm	Expansion Effect	1	lopnet	expansioneffect
+folder	Explicit Frame	1	retimeinstances	folder2
+folder	Export Options	1	componentoutput	folder3
+folder	Export to SOPs	1	sopmodify	folder0
+parm	Extend Cooked Cache	1	cache	fextend
+folder	External SOP Source	1	componentgeometry	folder3
+parm	Extra Layer	1	componentoutput	extralayer
+folder	Extraction Frame	1	extractinstances	folder0
+folder	Facing Direction	1	scatterinstances	folder11
+folder	Facing Ratio	1	karmatexturebaker	folder_facingratio_N
+parm	Facing Ratio	1	karmatexturebaker	aov_facingratio_N
+parm	Facing Ratio Name	1	karmatexturebaker	aov_facingratio_N_name
+parm	Fallback Shot	1	shotlayeredit	fallback
+parm	Family Name	1	geometrysubsetvop	familyname
+parm	Family Type	1	geometrysubsetvop	familytype
+parm	Favorite Primitives	1	lopnet	pinnedprims
+parm	Feather	1	maskfrombounds	feather
+folder	Field Customizations	1	volume	file#_fieldcustomlist
+parm	Fields	1	volume	file#_fields
+folder	File Cache	1	simulationproxy	folder4
+parm	File Duration	1	valueclip	duration#
+parm	File Index Start	1	valueclip	loopstart#
+parm	File Index Step	1	valueclip	loopstep#
+folder	File Reference	1	assetreference	referencefile_group1
+folder	File Source	1	componentgeometry	folder1
+folder	Files	1	volume	files
+parm	Filter Prim	1	karmarendersettings	cop_filter_#
+parm	Filter Width	1	houdinioceanprocedural	foamfilterwidth
+folder	Final Polygon Reduction	1	simulationproxy	folder3
+parm	Find Prefix	1	modifypaths	findprefix#
+parm	Find Sublayers	1	sublayer	findsublayers
+parm	Find Suffix	1	modifypaths	findsuffix#
+parm	First Input's Blank Material Prims Get Quick Materials Added	1	componentmaterial	quickmatuseblankmaterials
+parm	First Iteration	1	foreach	firstiteration
+parm	First Output Primitives	1	splitscene	primpattern
+parm	Fit Max	1	karmarendersettings	outline_fitmax
+parm	Fit Min	1	karmarendersettings	outline_fitmin
+parm	Fix SOP Outputs	1	componentgeometry	fixsopoutputs
+parm	Fixed Pivot	1	followpathconstraint	pivotfixed
+parm	Flatten Clip Files	1	geoclipsequence	flattenclips
+parm	Flatten Input	1	configurelayer	flattenop
+parm	Flatten Input Layers	1	stagemanager	flatteninputlayers
+parm	Float	1	storeparametervalues	float__2_#
+parm	Float Min/Max	1	scatterinstances	randf#
+parm	Float2	1	storeparametervalues	float2__#
+parm	Float3	1	storeparametervalues	float3__#
+parm	Float4	1	storeparametervalues	float4__#
+parm	Foam Displacement	1	houdinioceanprocedural	foamdisplace
+parm	Foam Gamma	1	houdinioceanprocedural	foamgamma
+parm	Foam Intensity	1	houdinioceanprocedural	foamint
+parm	Foam Min/Max	1	houdinioceanprocedural	foamrange
+parm	Foam Particles	1	houdinioceanprocedural	foamfile
+folder	Foam Pattern	1	houdinioceanprocedural	folder4_1_1
+parm	Focal Length (converted)	1	camera	focalLengthConverted
+parm	Force Exclude Prims	1	isolatescene	excludepattern
+parm	Force Objects	1	sceneimport::2.0	forceobjects
+parm	Frame Index	1	labs::zibravdb_import::1.0	frame
+parm	Frame Minimum	1	labs::ml_cv_dome_camera::1.0	frameminimum
+folder	Frame Offset	1	retimeinstances	folder0
+parm	Frame Offset Mode	1	graftbranches	frameoffsetmode
+parm	Frames per Second	1	configurelayer	framespersecond
+parm	Friction	1	drop	friction
+parm	From	1	apexsoprigbuilder	pathfrom#
+parm	Fuse Branch	1	followpathconstraint	fusebranch
+parm	Generate Errors for Missing Files	1	volume	errorformissingfile
+parm	Generate Parameters	1	hdadynamicpayload	generateparms
+parm	Generate Static	1	labs::karma::2.0	generatestaticworkitems
+parm	Generate Static Work Items	1	topnet	generatestatic
+folder	Generation	1	houdinihairprocedural	folder2
+folder	Generation Props	1	houdinihairprocedural	folder6
+parm	Geo Light Primitives	1	karmastandardrendervars	geoprimpattern
+parm	Geo Variant Name	1	componentgeometry	geovariantname
+folder	Geometric Normal	1	karmatexturebaker	folder_Ng
+parm	Geometric Normal	1	karmatexturebaker	aov_Ng
+parm	Geometry Collection	1	varymaterialassignment	collection_geocoll#
+parm	Geometry Data	1	transformuv	stash
+parm	Geometry LPE Tag Attribute	1	lpetag	geolpetagattribute
+parm	Geometry Layer	1	componentoutput	geolayer
+folder	Geometry Parameters	1	karmatexturebaker	folder_section_geometry
+parm	Geometry Primitives	1	texturemateriallibrary	geoprims#
+parm	Geometry Purpose	1	sopcrowdimport	geopurpose
+parm	Geometry Type	1	scatterinstances	scattertargettype
+parm	Geometry Z Measure	1	houdinioceanprocedural	zspace
+parm	Get Geometry From Second Input	1	geoclipsequence	usesecondinput
+parm	Get Properties	1	modifypointinstances	populate
+parm	Get Properties from SOPs	1	modifypointinstances	soppopulate
+parm	Get SOP Attributes	1	modifypointinstances	populatefromsop
+parm	Global AOV Material	1	karmarendersettings	globalaovmaterial
+parm	Global Frame Offset	1	retimeinstances	globalframeoffset
+parm	Global Time Scale	1	retimeinstances	globaltimescale
+parm	GprimAction	1	scenedoctor	gprimaction
+parm	Granularity	1	simulationproxy	convexgranularity
+parm	Gravity	1	drop	gravity
+parm	Groom Prim	1	configureguidedeform	groomprim
+parm	Groom Rest	1	houdinifeatherprocedural	groomrestprim
+parm	Group Count	1	scatterinstances	protogroupcount#
+parm	Group ID	1	scatterinstances	protogroupid#
+parm	Group Start	1	scatterinstances	protogroupstart#
+parm	Group Type	1	transformuv	grouptype
+parm	Guide Curves	1	houdinihairprocedural	guideprims
+parm	Guide Interpolation Mesh	1	configureguidedeform	guideinterpmesh
+folder	Guide Shape Interpolation	1	configureguidedeform	folder_gsi
+folder	Guides	1	houdinihairprocedural	folder1
+folder	HDA	1	hdadynamicpayload	hda_group
+parm	HDA File	1	hdadynamicpayload	hdafile
+folder	Hair	1	houdinihairprocedural	folder0
+parm	Hair Velocity Blur	1	houdinihairprocedural	karmahairvel
+parm	Handle Invalid Relocate	1	relocate	handleinvalidrelocate
+folder	Handle Parms	1	followpathconstraint	handleparmsfolder
+folder	Height	1	karmatexturebaker	folder_Ds
+parm	High Res Mesh	1	karmatexturebaker	highmesh
+parm	Holdout Primitives	1	backgroundplate::2.0	primpattern
+folder	Holdout RenderVars (AOVs)	1	backgroundplate::2.0	outputs
+parm	Holdout Shadow Alpha	1	karmarendersettings	holdout_shadow_alpha
+parm	Horizontal Aperture (converted)	1	camera	horizontalApertureConverted
+parm	Horizontal Aperture Offset (converted)	1	camera	horizontalApertureOffsetConverted
+folder	Houdini Engine Options	1	hdadynamicpayload	houdiniengineoptions_group
+folder	Houdini Timeline	1	timeshift	inputtimegroup
+folder	Houdini-specific Shaping (consider using Light Filters instead)	1	light::2.0	houdini_shaping2
+parm	Hour Spec	1	karmaphysicalsky	geo_hr_spec
+parm	ID Offset	1	createlod	idoffset
+parm	Ids	1	pointinstancer	importids
+parm	Ignore Parent Transforms	1	coordsys	ignoreparentxforms
+parm	Ignore Point Connectivity	1	transformuv	global
+parm	Ignore Primitives Outside Bounds	1	maskfrombounds	prefilter
+parm	Ignore UV Connectivity	1	transformuv	uvglobal
+folder	Image	1	labs::karma::2.0	main_1_1_3
+parm	Image Format	1	karmatexturebaker	image_format
+folder	Images	1	karmatexturebaker	images_folder
+parm	Import Attributes	1	sopmodify	importattributes
+parm	Import Bundles As Collections	1	sceneimport::2.0	importbundles
+parm	Import Geo Prims	1	texturemateriallibrary	importgeoprims#
+parm	Import Inherited Primvars	1	sopmodify	importinheritedprimvars
+folder	Import Materials	1	sopimportapexscene	folder_materials
+parm	Import Mode	1	sopimportapexscene	importmode
+folder	Import Options	1	hdadynamicpayload	importoptions_group
+parm	Import Primvars	1	sopmodify	import_primvars
+parm	Import Rest Geometry	1	kinefx::sopcharacterimport	importrestgeo
+folder	Import SOP Points	1	pointinstancer	importsoppoints
+parm	Import as Reference	1	sceneimport::2.0	asreference
+parm	Include Geo Lights	1	karmastandardrendervars	dogeolights
+parm	Include Input Stage	1	explorevariants::2.0	includeinputstage
+parm	Include Invisible Geometry	1	sceneimport::2.0	includeinvisible
+parm	Include Pattern	1	isolatescene	primpattern
+parm	Include Variant Sets with No Selection	1	explorevariants::2.0	includenosel
+parm	Included Purposes	1	rendersettings	includedPurposes
+parm	Includes	1	materiallinker	link_includes_#
+parm	Increments	1	scatterinstances	spinincrements
+parm	Index Attribute	1	copytopoints	indexattr
+parm	Indexed Primvars	1	pointinstancer	indexedprimvars
+folder	Indirect Diffuse	1	karmatexturebaker	folder_indirectdiffuse
+parm	Indirect Diffuse Name	1	karmatexturebaker	aov_indirectdiffuse_name
+parm	Indirect Training Samples	1	karmarendersettings	guiding_samples
+parm	Influence Decay	1	houdinihairprocedural	guideDecay
+parm	Influence Radius	1	houdinihairprocedural	guideRadius
+parm	Inherit Animation Layers from Input	1	apexanimate	inheritlayers
+parm	Inherits	1	restructurescenegraph	removeinherits
+parm	Initial State	1	dopnet	initialstate
+parm	Input #1 Label	1	objnet	label1
+parm	Input #2 Label	1	objnet	label2
+parm	Input #3 Label	1	objnet	label3
+parm	Input #4 Label	1	objnet	label4
+parm	Input Max	1	scatterinstances	aoinputmax
+parm	Input Min	1	scatterinstances	aoinputmin
+parm	Input Name Default	1	switch	inputname
+parm	Input Passes	1	renderpass	inputPasses
+folder	Input Primvars	1	scatterinstances	folder2
+parm	Insertion Point Descriptor	1	lopnet	insertionpointdescriptor
+parm	Instance	1	followpathconstraint	targetinstance
+parm	Instance Base Name	1	copytopoints	instancename
+parm	Instance Color	1	houdinicrowdprocedural	instancecolor
+folder	Instance Density	1	scatterinstances	folder4
+folder	Instance Naming	1	copytopoints	prims
+parm	Instance Payload Geometry	1	componentgeometry	instancepayloadgeo
+folder	Instance Velocity Blur	1	labs::karma::2.0	folder29
+folder	Instance per Face	1	scatterinstances	folder13
+parm	Instance to Transform	1	stagemanager	xform_inst
+parm	Instanceable Geometry Scopes	1	componentoutput	dogeoinstance
+parm	Instanceable by Default	1	componentoutput	setinstanceable
+folder	Instancer Parameters	1	paintinstances	instancerparms
+parm	Instancer Paths	1	assignprototypes	instancer
+parm	Instancers	1	splitpointinstancers	instancers
+parm	Int	1	storeparametervalues	int__2_#
+parm	Int Min/Max	1	scatterinstances	randi#
+parm	Int2	1	storeparametervalues	int2__#
+parm	Int3	1	storeparametervalues	int3__#
+parm	Int4	1	storeparametervalues	int4__#
+folder	Interface	1	configureprimitive	Interface
+parm	Interior Material	1	houdinioceanprocedural	interiormaterial
+folder	Internal	1	liverender	internal
+parm	Interpolate Display Data	1	dopnet	interpolate
+folder	Interpolate Fast Transforms	1	motionblur	folder0
+parm	Invert Bounds	1	maskfrombounds	inverse
+parm	InvisibleIds	1	pointinstancer	importinvisids
+parm	Iterate Over Strings	1	foreach	strings
+parm	Iteration Count Option Name	1	foreach	iterationcountname
+parm	Iteration Method	1	foreach	itermethod
+parm	Iteration Option Name	1	foreach	iterationname
+parm	Iteration Range	1	foreach	iterrange
+parm	Jitter	1	varymaterialassignment	spatial_celljitter
+parm	Join Selected Points	1	followpathconstraint	fuse
+parm	Justify With	1	matchsize	justifytarget
+parm	Justify X	1	matchsize	justify_x
+parm	Justify Y	1	matchsize	justify_y
+parm	Justify Z	1	matchsize	justify_z
+folder	Karma Built-in Image Filters	1	karmarendersettings	folder3
+folder	Karma Velocity Blur	1	houdinihairprocedural	karmavblur
+parm	Keep Houdini Engine Open	1	hdadynamicpayload	keepengineopen
+parm	Keep Material	1	graftbranches	keepmaterial#
+parm	Keep Percent	1	createlod	lodpercent#
+parm	Kernel Function	1	transformuv	kernel
+parm	Kernel Type	1	configureguidedeform	pc_kerneltype
+folder	Kind	1	karmacryptomatte	folder5
+parm	KindAction	1	scenedoctor	kindaction
+parm	LOD	1	autoselectlod	speclod#
+parm	LOD Camera	1	houdinicrowdprocedural	lodcamera
+parm	LOD Threshold	1	houdinicrowdprocedural	lodthreshold
+parm	LPE Tag Attribute	1	lpetag	lpetagattribute
+parm	Lacunarity	1	karmafogbox	lacunarity
+parm	Last Iteration	1	foreach	lastiteration
+parm	Last Points	1	paintinstances	lastpoints
+parm	Last Stroke	1	paintinstances	laststroke
+parm	Last Stroke Brush	1	paintinstances	laststrokebrush
+parm	Last Template Points	1	paintinstances	lasttemplatepoints
+parm	Latitude	1	karmaphysicalsky	geo_latitude
+parm	Latitude Max	1	labs::ml_cv_dome_camera::1.0	latitude_max
+parm	Latitude Min	1	labs::ml_cv_dome_camera::1.0	latitude_min
+folder	Layers	1	filecache	folder0
+folder	Layout	1	explorevariants::2.0	folder0
+parm	Length Max Scale	1	houdinihairprocedural	hairLengthMaxScale
+parm	Length Min Scale	1	houdinihairprocedural	hairLengthMinScale
+parm	Length Penalty Scale	1	configureguidedeform	gsi_lengthpenaltyscale
+parm	Lift	1	drop	lift
+parm	Light Filter Network	1	lightfilterlibrary	filternet
+parm	Light Filter Path	1	lightfilterlibrary	filterpath#
+parm	Light Filter Path Prefix	1	lightfilterlibrary	filterpathprefix
+parm	Light Filter VOP	1	lightfilterlibrary	filternode#
+parm	Light Path	1	lightfilterlibrary	lightpath#
+folder	LightAPI	1	geometrylight	folder3
+folder	Lighting	1	karmatexturebaker	image_outputs_2
+folder	Lighting Effects	1	karmarendersettings	folder9_3
+parm	Linear Drag	1	drop	lineardrag
+parm	Lines Types to AOVs	1	karmarendersettings	outline_linesaovs
+folder	Links	1	materiallinker	links_group
+parm	Live Simulation	1	dopnet	continuouscook
+parm	Live Tick	1	dopnet	continuouscook_tick
+parm	Load	1	editmaterial	load#
+folder	Load	1	filecache	folder11
+parm	Load Clip File Path	1	geoclipsequence	loadclipfilepath
+folder	Load Layer	1	loadlayer	loadlayer_group
+parm	Load Masked Payloads	1	isolatescene	maskedpayloads
+parm	Load Paths	1	configurestage	loadpaths
+parm	Load Paths from Input	1	configurestage	loadpattern
+parm	Load Primitives	1	configurestage	editload
+parm	Load Retries	1	filecache	loadretry
+folder	Local	1	labs::karma::2.0	folder20
+folder	Local Scheduler	1	labs::karma::1.0	folder20
+parm	Localize External Non-USD Files	1	componentoutput	localize
+parm	Location	1	componentoutput	lopoutput
+parm	Location Primitives	1	copytopoints	locationpattern
+folder	Location, Date, and Time	1	karmaphysicalsky	folder1
+parm	Lock Roots	1	configureguidedeform	preserveshape_lockroots
+parm	Logical Cores to Use	1	labs::karma::1.0	maxprocsmenu
+parm	Longitude	1	karmaphysicalsky	geo_longitude
+folder	Look At	1	lookatconstraint	folder1
+parm	Loop First and Last Frames Match	1	valueclip	firstandlastframesmatch
+parm	Loop Frames	1	geoclipsequence	loopframes
+parm	Low Res Mesh	1	karmatexturebaker	bakemesh
+parm	Low Res Normals	1	karmatexturebaker	missing_normals
+parm	Lower Case OpenEXR Channel Names	1	karmarendersettings	channel_lower_rgb
+parm	Maintain Object Screen Percentage	1	labs::ml_cv_dome_camera::1.0	objscreenpct
+parm	Maintain State	1	pythonscript	maintainstate
+parm	Make Low Res Mesh Invisible	1	karmatexturebaker	hide_bake_mesh
+parm	Make Primitive Paths Unique	1	copytopoints	makeuniquepaths
+parm	Make Segments Between Selected Points Straight	1	followpathconstraint	straightenseg
+parm	Make Selected Points Auto	1	followpathconstraint	makeauto
+parm	Make Selected Points Balanced	1	followpathconstraint	makebalanced
+parm	Make Selected Points Corner	1	followpathconstraint	makecorner
+parm	Make Selected Points Manual	1	followpathconstraint	makemanual
+parm	Make Selected Points Smooth	1	followpathconstraint	makesmooth
+parm	Make Transform Source Primitives Invisible	1	copytopoints	hidesourceprims
+parm	Manifest File Save Path	1	geoclipsequence	manifestfile
+folder	Manual Tags	1	lpetag	manualtags
+parm	Map	1	transformuv	map
+parm	Mask File	1	houdinioceanprocedural	maskfile
+parm	Mask Mode	1	isolatescene	mode
+parm	Mask Pattern to Camera Frustum	1	isolatescene	docambounds
+folder	Masks	1	scatterinstances	folder12
+parm	Match By	1	karmacryptomatte	kindcryptomatchby#
+parm	Match Each Prim	1	matchsize	matchperprim
+folder	Match Output Extension	1	usdrender_rop	matchoutputextension_group
+parm	Match Output Layer Extension	1	filecache	enableoutputprocessor_matchoutputextension
+parm	Match Pivot to Instance	1	modifypointinstances	matchpivot
+folder	Matching	1	matchsize	folder1
+folder	Material Assignments	1	componentmaterial	nummaterials
+parm	Material Bind	1	scenedoctor	validatematerialbind
+parm	Material Bind Action	1	scenedoctor	materialbindaction
+parm	Material Binding Purposes	1	rendersettings	materialBindingPurposes
+parm	Material COP	1	texturemateriallibrary	matnode#
+parm	Material Collection	1	varymaterialassignment	collection_matcoll#
+parm	Material Edits Path	1	editmaterial	basematpath#
+parm	Material Layer	1	componentoutput	mtllayer
+parm	Material Network	1	materiallibrary	matnet
+parm	Material Variant Set	1	componentmaterial	variantset
+parm	Materials Parent Path	1	assignmaterial	matparentpath#
+parm	Materials Parent Type	1	assignmaterial	matparenttype#
+parm	Matte	1	renderpass	xn__collectionmatte_control_neb
+folder	Matte Objects	1	renderpass	folder3
+parm	Max Angle	1	scatterinstances	maxangle
+parm	Max Candidates	1	configureguidedeform	gsi_maxcandidates
+parm	Max Concavity	1	simulationproxy	maxconcavity
+parm	Max Constraints	1	configureguidedeform	preserveclumps_maxconstraints
+parm	Max Feedback Loops	1	dopnet	maxfeedback
+parm	Max Guide Angle	1	houdinihairprocedural	guideMaxAngle
+parm	Max Guide Count	1	houdinihairprocedural	guideMaxCount
+parm	Max Guides	1	configureguidedeform	gsi_maxguides
+parm	Max Neighbors	1	configureguidedeform	preserveclumps_maxneighbors
+parm	Max Octaves	1	varymaterialassignment	spatial_noisemaxoctave
+parm	Max Point Limit	1	scatterinstances	emergencylimit
+parm	Max Sample Count	1	houdinihairprocedural	maxsamplecount
+parm	Maximum Image Size	1	drawmode	maxres
+parm	Maximum Points	1	configureguidedeform	pd_maxpt
+parm	Maximum Ray Distance	1	scatterinstances	aomaxraydist
+parm	Maximum Split Passes	1	houdinihairprocedural	maxsplitpasses
+parm	Merge Load Masks from Iterations	1	foreach	mergeloadmasks
+parm	Merge Style	1	merge	mergestyle
+folder	MeshLightAPI	1	geometrylight	folder4
+folder	Meshes	1	scatterinstances	meshesmask
+folder	Metalness	1	karmatexturebaker	folder_metalness
+parm	Metalness	1	karmatexturebaker	aov_metalness
+parm	Metalness Name	1	karmatexturebaker	aov_metalness_name
+parm	Metric	1	transformuv	metric
+parm	Min Guides	1	configureguidedeform	gsi_minguides
+parm	Minimum Points	1	configureguidedeform	pd_minpt
+parm	Missing File	1	filecache	missingfile
+parm	Missing Points Policy	1	pointinstancer	missingpointspolicy
+parm	Missing Primvars Policy	1	pointinstancer	missingprimvarspolicy
+parm	Model Asset Primitive	1	drawmode	primpattern
+parm	Modified Layer Path	1	layerreplace	newpath
+parm	Modified Prim Count to Start New Layer	1	lopnet	modifiedprimcounttostartnewlayer
+parm	Modify Prototypes at Origin	1	editprototypes	untransformed
+parm	Modify Using (Global)	1	modifypointinstances	globalsourcemode
+parm	Motion Blur Style	1	karmarendersettings	blurstyle
+parm	Motion Samples From Stage	1	karmarendersettings	samplesfromstage
+parm	Move Centroid to Origin	1	modifypointinstances	movecentroidtoorigin
+parm	Move Pivot to Centroid	1	modifypointinstances	movepivottocentroid
+folder	Multi-Shot	1	shotoutput	multishot_folder
+folder	Multi-input	1	reference::2.0	input_group
+parm	Multi-inputs	1	sublayer	enable
+parm	Mute Layer	1	sublayer	mute#
+parm	Mute Layers	1	configurestage	editmute
+folder	Mute Layers	1	usdrender_rop	husk_mutelayers
+parm	Mute Paths	1	configurestage	mutepaths
+parm	N Name	1	karmatexturebaker	aov_N_name
+parm	Name Attrib	1	followpathconstraint	nameattrib
+parm	Name Separator	1	karmatexturebaker	name_separator
+parm	New File Path	1	loadlayer	newfilepath
+parm	New Filter	1	karmarendersettings	cop_filter_create_#
+parm	New Layer for Edits	1	isolatescene	newlayerforedits
+parm	New Parent Prim	1	restructurescenegraph	primnewparent
+parm	New Primitives Type	1	stagemanager	newprimtype
+parm	New Prototypes	1	mergepointinstancers	newprototypes
+parm	New Prototypes Suffix	1	editprototypes	newprotosuffix
+parm	New Variant Set Name	1	restructurescenegraph	variantsetnewname
+parm	Ng Name	1	karmatexturebaker	aov_Ng_name
+folder	Noise Level	1	labs::karma::2.0	__advanced
+parm	Non-Transforming Primvars	1	sopmodify	nontransformingprimvars
+folder	Normal	1	karmatexturebaker	folder_N
+parm	Normal AOV Name	1	imagefilter	normalscope
+parm	Normal Y Direction	1	karmatexturebaker	flipN
+parm	Nt Name	1	karmatexturebaker	aov_Nt_name
+parm	Num Input Prims Cached	1	followpathconstraint	ninputprimscached
+folder	Number of Assignments	1	geometrycolor	numcolors
+folder	Number of Changes	1	stagemanager	num_changes
+folder	Number of Clips	1	valueclip	num_clips
+folder	Number of Colors	1	loftpayloadinfo	num_colors
+folder	Number of Errors	1	error	numerror
+folder	Number of Files	1	sublayer	num_files
+parm	Number of Hairs	1	houdinihairprocedural	hairCount
+folder	Number of Instances	1	scatterinstances	folder5
+folder	Number of Light Filters	1	lightfilterlibrary	filters
+parm	Number of Materials	1	unassignmaterial	nummat#
+folder	Number of Modification Rules	1	modifypaths	modifycount
+folder	Number of Primitives	1	unassignmaterial	numprimitives
+folder	Number of Properties to Copy	1	copyproperty	propertycopycount
+folder	Number of Python Rules	1	scenedoctor	pythoncount
+folder	Number of Relocates	1	relocate	numrelocates
+folder	Number of Source Prims	1	graftbranches	primcount
+parm	Number of Variants	1	componentgeometryvariants	variantcount
+parm	Oc Name	1	karmatexturebaker	aov_Oc_name
+folder	Occlusion	1	karmatexturebaker	folder_Oc
+parm	Occlusion	1	karmatexturebaker	aov_Oc
+parm	Occlusion Max Distance	1	karmatexturebaker	oc_maxdist
+parm	Occlusion Ray Bias	1	karmatexturebaker	oc_raybias
+parm	Occlusion Samples	1	karmatexturebaker	oc_samples
+parm	Octaves	1	karmafogbox	octaves
+parm	Offset Time	1	dopnet	timeoffset
+folder	Offsets	1	camera	aperture_offset_folder
+parm	Old Variant Set Name	1	restructurescenegraph	variantsetoldname
+parm	On Node Recook	1	topnet	regenerationtype
+parm	Only Affect Retimed	1	retimeinstances	onlyretimed
+parm	Only Define Missing Prims	1	restructurescenegraph	parentonlymissing
+folder	Opacity	1	karmatexturebaker	folder_opacity
+parm	Opacity Name	1	karmatexturebaker	aov_opacity_name
+parm	Open Plugin Management	1	labs::zibravdb_import::1.0	openmanagement
+parm	Operation Data	1	followpathconstraint	addpts
+parm	Operator Type	1	hdadynamicpayload	optype
+parm	Optimize Identical Poses	1	houdinicrowdprocedural	optimizeidenticalposes
+parm	Option Driver Value	1	editcontextoptions	pmoptiondrivervalue#
+parm	Option Test Pattern	1	editcontextoptions	pmoptiontestpattern#
+parm	Options	1	sopnet	shop_materialopts
+parm	Order	1	followpathconstraint	order
+parm	Ordered Products	1	rendersettings	products
+parm	Orient	1	followpathconstraint	orientname
+parm	Orient Blend	1	configureguidedeform	orientblend
+folder	Orient to Surface	1	scatterinstances	folder10
+parm	Orientations	1	pointinstancer	importorientations
+folder	Outlines	1	karmarendersettings	folder9_5
+parm	Output	1	fetch	outputidx
+parm	Output Auto Points	1	followpathconstraint	outputautopts
+parm	Output Corner Points	1	followpathconstraint	outputcornerpts
+parm	Output Debug AOVs	1	karmarendersettings	outline_debug
+parm	Output Index	1	output	outputidx
+parm	Output Modified Layer in Isolation	1	edittargetlayer	isolatelayer
+parm	Output Name	1	followpathconstraint	outputname
+parm	Output Orient Attribute	1	followpathconstraint	outputorient
+parm	Output Shot Pattern	1	shotsplit	outputshotpattern#
+parm	Output Smooth Points	1	followpathconstraint	outputsmoothpts
+parm	Output Transform	1	objnet	outputobj
+parm	Output Type	1	rbddestruction	outputtype
+parm	Output X Axis	1	followpathconstraint	outputxaxis
+parm	Output Y Axis	1	followpathconstraint	outputyaxis
+parm	Output Z Axis	1	followpathconstraint	outputzaxis
+folder	Outputs	1	shotsplit	splitcount
+parm	Overlap with Camera	1	isolatescene	camera
+parm	Override CVEX Node	1	assignmaterial	parmsovercvex#
+parm	Override Far Plane	1	scatterinstances	cameramaskfar
+parm	Override Near Plane	1	scatterinstances	cameramasknear
+parm	Override Vexpression	1	assignmaterial	parmsovervexpr#
+parm	Overwrite Existing Cache	1	labs::karma::2.0	overwriteexisting
+folder	Overwrite Existing Render	1	labs::karma::2.0	folder12
+parm	P Maximum Bounds	1	karmatexturebaker	Pboxmax
+parm	P Minimum Bounds	1	karmatexturebaker	Pboxmin
+parm	P Name	1	karmatexturebaker	aov_P_name
+parm	P0 Pos	1	followpathconstraint	handlep0pos
+parm	P1 Pos	1	followpathconstraint	handlep1pos
+parm	P2 Pos	1	followpathconstraint	handlep2pos
+parm	Padding	1	labs::ml_cv_dome_camera::1.0	padding
+parm	Parameter Order	1	reference::2.0	parameterorder#
+parm	Parameters	1	editpropertiesfromnode	parameters
+folder	Parameters	1	storeparametervalues	parameters
+parm	Parameters From Node	1	editpropertiesfromnode	nodepath
+parm	Parameters Override	1	assignmaterial	parmsovermethod#
+parm	Parametrization	1	followpathconstraint	uparmtype
+folder	Parent	1	parentconstraint	folder1
+parm	Parm Points	1	followpathconstraint	parmpoints
+parm	Partitions	1	componentgeometry	materialbindsubsets
+parm	Passive Geo Representation	1	drop	passivegeorep
+parm	Passive Primitives	1	drop	collprimpattern
+folder	Path	1	followpathconstraint	folder3
+parm	Path to Plant Scatter	1	Labs::biome_plant_scatter_import::1.0	pathtoplantscatter
+folder	Pattern Matching Options	1	editcontextoptions	optionfolders_2
+parm	Pause Render	1	liverender	pauserender
+parm	Paused	1	liverender	paused
+folder	Payload	1	hdadynamicpayload	payload_geometry_group
+parm	Payload Input Primitives	1	componentoutput	payloadinputprims
+parm	Payloads	1	restructurescenegraph	removepayloads
+parm	Peak Offset	1	scatterinstances	peak
+parm	Peak Variation	1	scatterinstances	peakvariation
+parm	Per Prototype	1	splitpointinstancers	perprototype
+folder	Per-Object Motion Blur	1	labs::karma::2.0	__rendering___2
+parm	Percent of Samples	1	usdrender_rop	karma_percentofsamples
+parm	Percent to Keep	1	simulationproxy	percenttokeep
+parm	Perform Layer Break Before Import	1	sopmodify	layerbreak
+parm	Period Size	1	labs::karma::2.0	periodsize#
+parm	Pick Single Best Guide	1	houdinihairprocedural	singleguide
+parm	Pitch	1	componentoutput	pitch
+parm	Pivot	1	transformuv	p
+parm	Pivot Location	1	sopmodify	pivot
+folder	Pivot Transforms	1	modifypointinstances	pivotxform
+parm	Pixel Filter Scale	1	karmarendersettings	pixelfilterscale
+parm	Plane Normal	1	followpathconstraint	planenml
+parm	Plane Origin	1	followpathconstraint	planeorig
+parm	Playback Simulation	1	dopnet	playfilesname
+parm	Point	1	followpathconstraint	targetptnum#
+parm	Point Attributes	1	houdinifeatherprocedural	pointattribs
+parm	Point Count Method	1	scatterinstances	scattermethod
+parm	Point Velocity	1	houdinioceanprocedural	pointvel
+folder	PointInstancers	1	scatterinstances	pointsmask
+parm	Points	1	paintinstances	points
+folder	Points	1	pointsconstraint	folder3
+parm	Points SOP	1	houdinirbdprocedural	points
+parm	Points to delete	1	paintinstances	delete
+parm	Points to group	1	paintinstances	group
+parm	Pole Axis	1	domelight::3.0	poleAxis
+folder	Polygon Reduction	1	simulationproxy	folder2
+parm	Populate	1	lpetag	populate
+parm	Populate Paths	1	configurestage	populatepaths
+parm	Populate Paths from Input	1	configurestage	populatepattern
+parm	Populate Primitives	1	configurestage	editpopulate
+parm	Position Attribute	1	surfaceconstraint	pattribute
+parm	Position Index	1	sublayer	positionindex
+folder	Position Jitter	1	varymaterialassignment	folder1
+parm	Positions	1	pointinstancer	importpositions
+folder	Preserve Clumps	1	configureguidedeform	folder_clumping
+parm	Preserve Quads	1	createlod	preservequads#
+folder	Preserve Shape	1	configureguidedeform	folder_preserveshape
+parm	Preserve Shape	1	configureguidedeform	preserveshape_enable
+folder	Preset Validations	1	scenedoctor	preset_validations_group
+parm	Preview Prototype Primitives	1	paintinstances	previewprotopattern
+parm	Prim Count Local	1	editpropertiesfromnode	numprimlocal
+parm	Prim Local	1	editpropertiesfromnode	primlocal
+parm	Prim Path	1	editprototypes	srcprim
+parm	Prim Path Local	1	editpropertiesfromnode	primpathlocal
+folder	Prim Remove	1	restructurescenegraph	folder5
+folder	Prim Rename	1	restructurescenegraph	folder1
+folder	Prim Reparent	1	restructurescenegraph	folder2
+parm	Primary	1	karmarendersettings	outline_primary
+parm	Primary_Stencils	1	karmarendersettings	outline_primary_stencils
+folder	Primitive	1	labs::ml_cv_dome_camera::1.0	fd_prim
+parm	Primitive	1	materiallinker	link_prim_#
+parm	Primitive Attributes	1	houdinifeatherprocedural	primattribs
+parm	Primitive Name	1	extractinstances	primname
+parm	Primitive Paths	1	primitive	primpath
+folder	Primitive Properties	1	houdinihairprocedural	folder2_2
+parm	Primitive Source	1	maskfrombounds	primitivesource
+parm	Primitive With Reference	1	edittargetlayer	primwithreference
+parm	Primvar (String/Int)	1	karmacryptomatte	primvarcrypto#
+folder	Primvar IDs	1	karmacryptomatte	primvars_folder
+parm	Primvar Name	1	splitprimitive	primvarname
+folder	Primvars	1	materialvariation	primvars
+parm	Primvars	1	scenedoctor	validateprimvars
+parm	PrimvarsAction	1	scenedoctor	primvarsaction
+folder	Procedural Cache	1	rbddestruction	folder1
+folder	Procedural Motion Blur	1	rbddestruction	folder2
+parm	Procedural Path	1	rbddestruction	proceduralpath
+parm	Product Primitives	1	karmacryptomatte	renderproducts
+parm	Product Type	1	renderproduct	productType
+parm	Promote Collections	1	duplicate	promotecollections
+parm	Promote Source Collections	1	duplicate	promotesourcecollections
+folder	Property	1	modifypointinstances	folder1_#
+folder	Property Rename	1	restructurescenegraph	folder4
+parm	Prototype	1	extractinstances	prototype
+folder	Prototype Assignment	1	pointinstancer	protoassignmentgroup
+parm	Prototype Color	1	houdinicrowdprocedural	prototypecolor
+folder	Prototype Group #	1	scatterinstances	protogrpfolder#
+folder	Prototype Groups	1	scatterinstances	protogroups
+folder	Prototype Index	1	copytopoints	protoindexgroup
+parm	Prototype Name	1	assignprototypes	prototypename
+parm	Prototype Primitive	1	extractinstances	prototypepath
+parm	Prototype Primitives	1	paintinstances	protopattern
+parm	Prototypes	1	splitpointinstancers	prototypes
+parm	Prototypes Relationship Mode	1	pointinstancer	existingprototypemode
+parm	Provide Data Hints	1	dopnet	datahints
+parm	Proxy Layer	1	componentgeometry	sourceproxyusdref
+parm	Proxy Material	1	houdinioceanprocedural	proxymaterial
+parm	Proxy Prim	1	componentgeometry	sourceproxyusdrefprim
+parm	Proxy Prim Path	1	componentgeometry	sourceproxyusdrefprimpath
+parm	Proxy Primitive	1	configureprimitive	proxy
+folder	Prune	1	modifypointinstances	folder1
+parm	Prune Amount	1	copytopoints	pruneamount
+parm	Prune Ancestors Automatically	1	prune	pruneancestors
+parm	Prune Class Primitives	1	prune	pruneclassprims
+parm	Prune Collection	1	renderpass	xn__collectionprune_control_neb
+parm	Prune Merged Instances	1	mergepointinstancers	prunemethod
+parm	Prune Mode	1	copytopoints	prunemode
+parm	Prune Other Primitives	1	drop	pruneotherprims
+parm	Prune Point Instances Individually	1	prune	prunepointinstances
+parm	Prune Restrictions	1	prune	prunerestrictions
+parm	Prune Unselected	1	prune	pruneunselected
+parm	Prune Unused Instances	1	splitpointinstancers	piprunemethod
+parm	Prune Unused Prototypes	1	splitpointinstancers	protoprunemethod
+folder	Pruned Objects	1	renderpass	folder2
+folder	Pruning Options	1	prune	options
+parm	Quick Material Location	1	componentmaterial	quickmatlocation
+parm	RBD Primitives	1	houdinirbdprocedural	primpattern
+parm	Radius Scale	1	houdinioceanprocedural	foamradscale
+folder	Ragdoll	1	configureapexrig	folder_ragdoll
+folder	Rand HSV	1	geometrycolor	folder1
+folder	Rand RGB	1	geometrycolor	folder5
+folder	Rand Ramp	1	geometrycolor	folder4
+parm	Random Sample	1	labs::karma::1.0	randsample#
+folder	Randomize	1	geometrycolor	folder3
+folder	Raw	1	karmastandardrendervars	folder2
+folder	Ray Level Outputs	1	karmastandardrendervars	folder1
+parm	Re-Generate Thumbnail on Export	1	componentoutput	autothumbnail
+parm	Read Default Values	1	timeshift	getattribdefault
+parm	Recipe File	1	componentoutput	recipeoutput
+parm	Recipe Name	1	componentoutput	recipename
+parm	Ref Pos Strength	1	configureguidedeform	preserveshape_refposstrength
+parm	Reference As Payload	1	stagemanager	aspayload#
+parm	Reference File Path	1	editmaterialproperties	reffilepath
+parm	Reference Frame	1	rbddestruction	referenceframe
+folder	Reference Frame	1	varymaterialassignment	spatial_time
+parm	Reference Parent Material	1	editmaterialproperties	refparentmat
+parm	Reference Render Geometry as Interior	1	houdinioceanprocedural	enableinterior
+parm	Reference Topology File	1	geoclipsequence	referencetopology
+parm	Referenced Primitive	1	edittargetlayer	referencedprim
+folder	References	1	reference::2.0	main_switcher
+parm	References	1	restructurescenegraph	removereferences
+parm	Reinterpret Curves as Current Type and Order	1	followpathconstraint	convertcurves
+parm	Relative Offset	1	parentconstraint	reloffset
+folder	Relocate #	1	relocate	relocate_group#
+parm	Remove Context Options Blocks	1	fetch	popcontextoptions
+parm	Remove Empty Variants	1	restructurescenegraph	removeemptyvariants
+parm	Remove Found Sublayers	1	sublayer	removefoundsublayers
+parm	Remove Load Paths	1	configurestage	unloadpaths
+parm	Remove Load Paths from Input	1	configurestage	unloadpattern
+parm	Remove Populate Paths	1	configurestage	unpopulatepaths
+parm	Remove Populate Paths from Input	1	configurestage	unpopulatepattern
+folder	Remove References	1	restructurescenegraph	folder7
+parm	Remove Rounded Corners	1	followpathconstraint	removeroundedcorners
+parm	Remove Unused Data From Flattened Clip Files	1	geoclipsequence	compactclips
+folder	Render	1	labs::karma::1.0	folder12
+parm	Render	1	ropnet	execute
+folder	Render Card Options	1	drawmode	folder4_1
+parm	Render Gallery Source	1	lopnet	rendergallerysource
+parm	Render Geometry	1	houdinioceanprocedural	rendergeo
+parm	Render ID	1	liverender	renderid
+parm	Render Passes	1	shotoutput	renderpasses
+parm	Render Primitives	1	huskimagemetadata	primlist
+folder	Render Product	1	karmacryptomatte	folder4
+folder	Render Settings Prim	1	karmarendersettings	folder18
+parm	Render Texture Cards	1	drawmode	execute
+parm	Render Texture Cards in Background	1	drawmode	cookoutputnode
+parm	Render Visibility Collection	1	renderpass	xn__collectionrenderVisibility_control_kwb
+parm	Render With Take	1	filecache	take
+parm	Render in Background	1	labs::karma::2.0	cookoutputnode
+parm	RenderProducts Parent Primitive Path	1	karmarendersettings	renderproductsparentprimpath
+parm	RenderSettings Prim	1	backgroundplate::2.0	primpath
+parm	RenderSettings Primitive Path	1	karmarendersettings	primpath
+parm	RenderVars Parent Primitive Path	1	karmarendersettings	rendervarsparentprimpath
+folder	Renderable Objects	1	renderpass	folder0
+parm	Renderer	1	drawmode	renderer
+parm	Rendering	1	liverender	rendering
+parm	Rendering Color Space	1	rendersettings	renderingColorSpace
+parm	Replace Path	1	layerreplace	replacepath
+parm	Replace Prefix	1	modifypaths	replaceprefix#
+parm	Replace Prim Material	1	shadowcatcher	replacematerial
+parm	Replace Suffix	1	modifypaths	replacesuffix#
+folder	Replace With	1	assignprototypes	prototypefolder
+parm	Report this Error	1	error	enable#
+parm	Resample Segments	1	houdinihairprocedural	hairResampleSegments
+parm	Resample Transforms	1	motionblur	resampletransforms
+parm	Reset All	1	apexanimate	resetall
+parm	Reset All Changes	1	paintinstances	resetallchanges
+parm	Reset All Weights	1	scatterinstances	protoresetweights
+parm	Reset Animation	1	apexanimate	resetanimation
+parm	Reset Custom...	1	apexanimate	resetcustom
+parm	Reset Operations	1	followpathconstraint	reset
+parm	Rest Geometry	1	kinefx::sopcharacterimport	restgeopath
+parm	Rest Primvar	1	scatterinstances	scattertargetrestprimvar
+parm	Resume Render	1	liverender	resumerender
+parm	Retime Method	1	retimeinstances	retimemethod
+parm	Retime Primvars	1	retimeinstances	retimeprimvars
+parm	Retime Prototypes	1	retimeinstances	retimeprototypes
+parm	Retime Transforms	1	retimeinstances	retimetransforms
+parm	Retime Using	1	retimeinstances	sourcemode
+parm	Retract Tangents at Selected Points	1	followpathconstraint	contract
+parm	Reverse	1	followpathconstraint	reverse
+parm	Reverse Direction	1	scatterinstances	reverseangle
+parm	Reversed	1	materiallinker	link_reversed_#
+parm	Rig	1	configureapexrig	rigtype
+parm	Rn Name	1	karmatexturebaker	aov_Rn_name
+parm	Roll Range	1	labs::ml_cv_dome_camera::1.0	rollrange
+parm	Root Primitive	1	configureapexrig	rootprim
+parm	Rotation Blending	1	blendconstraint	rotblend
+parm	Round Corner Points	1	followpathconstraint	roundcornerpts
+parm	Round Corner Radius	1	followpathconstraint	roundcornerradius
+parm	Rounded Corner	1	karmablockerlightfilter	xn__inputsroundedcorner_06a
+folder	Rounded Corners	1	followpathconstraint	roundedcornersfolder
+parm	Rounded Edge Cusp Angle	1	karmatexturebaker	rn_cuspangle
+parm	Rounded Edge Mode	1	karmatexturebaker	rn_mode
+parm	Rounded Edge Normal	1	karmatexturebaker	aov_Rn
+parm	Rounded Edge Radius	1	karmatexturebaker	rn_radius
+parm	Rounded Edge Ray Bias	1	karmatexturebaker	rn_raybias
+parm	Rounded Edge Samples	1	karmatexturebaker	rn_samples
+folder	Rounded Normal	1	karmatexturebaker	folder_Rn
+parm	Rule # Enabled	1	lightlinker	link_enabled_#
+parm	Rule # Excludes	1	lightlinker	link_excludes_#
+parm	Rule # Includes	1	lightlinker	link_includes_#
+parm	Rule # Prim	1	lightlinker	link_prim_#
+parm	Rule # Reversed	1	lightlinker	link_reversed_#
+parm	Rule # Type	1	lightlinker	link_type_#
+parm	Run Internal LOP Network	1	liverender	runlopnetwork
+folder	SOP Import	1	geometrysequence	folder1
+parm	SOP Import Mode	1	sceneimport::2.0	sopimportmode
+parm	SOP Path Attribute	1	sceneimport	soppathattr
+folder	SOP Processing	1	sceneimport::2.0	sopimportgroup
+parm	SOP Source	1	pointinstancer	sopsourcemode
+parm	Save All File to Specific Directory	1	filecache	enableoutputprocessor_savetodirectory
+parm	Save Backup .hip File	1	filecache	savebackuphip
+parm	Save Checkpoint	1	topnet	savetaskgraph
+parm	Save Checkpoints	1	dopnet	explicitcache
+parm	Save Clip File Path	1	geoclipsequence	saveclipfilepath
+parm	Save Graph Attributes to .hip	1	topnet	savegraphattribs
+parm	Save Paths Relative to Output Path	1	filecache	enableoutputprocessor_savepathsrelativetooutput
+parm	Save Retries	1	filecache	saveretry
+parm	Save Scene File if Required	1	topnet	savescenefile
+parm	Save Source Nodes to Recipe	1	componentoutput	saverecipe
+parm	Save Thumbnail Scene to Disk	1	componentoutput	thumbnailexportlayer
+parm	Save Thumbnail to Disk	1	componentoutput	executesavethumbnail
+parm	Save Thumbnails (WIP)	1	filecache	savethumbnails
+parm	Save USD Before Rendering Existing File	1	usdrender_rop	renderexistingandsaveusd
+parm	Save as Mipmapped Texture	1	karmatexturebaker	makemips
+parm	Save in Background	1	filecache	savebackground
+parm	Save/Load Retries	1	geometrysequence	retry
+parm	Saved Stashed Geometry	1	followpathconstraint	savedstashgeo
+parm	Scalar Primvars with Unauthored Element Size	1	extractinstances	scalarprimvars
+parm	Scalar Values	1	materialvariation	scalar#
+folder	Scale	1	scatterinstances	folder8
+parm	Scale Axis	1	matchsize	scale_axis
+parm	Scale Time	1	dopnet	timescale
+parm	Scale X	1	matchsize	scale_x
+parm	Scale Y	1	matchsize	scale_y
+parm	Scale Z	1	matchsize	scale_z
+parm	Scale by Density Attrib on Skin	1	houdinihairprocedural	hairUseDensityAttrib
+parm	Scale to Fit	1	matchsize	doscale
+parm	Scales	1	pointinstancer	importscales
+parm	Scatter Count	1	scatterinstances	scattercount
+parm	Scatter in Texture Space	1	scatterinstances	scatterdensitytexturespace
+folder	Scattering	1	scatterinstances	folder0
+parm	Scattering Phase	1	karmafogbox	phase
+parm	Scene Save Path	1	sopimportapexscene	scenesavepath
+parm	Scheduler Override	1	labs::karma::2.0	topscheduler
+folder	Schema	1	configureprimitive	Schema
+parm	Screen Percentage Max	1	labs::ml_cv_dome_camera::1.0	screenpct_max
+parm	Screen Percentage Min	1	labs::ml_cv_dome_camera::1.0	screenpct_min
+parm	Screen Window Size	1	houdinioceanprocedural	winsize
+folder	Second Input	1	componentoutput	folder10
+parm	Second Input Behavior	1	componentmaterial	secondinputbehavior
+folder	Second Input Reference	1	assetreference	referencefile_group2
+parm	Secondary	1	karmarendersettings	outline_secondary
+parm	Secondary Stencils	1	karmarendersettings	outline_secondary_stencils
+parm	Selection Rule Name	1	maskfrombounds	selectionrulename
+parm	Separate Source and Destination Primitives	1	duplicate	separatesource
+parm	Separation	1	drop	separation
+parm	Separator	1	lpetag	tokenseparator
+parm	Set Absolute Transform	1	xform	setabsolutexform
+parm	Set Activation	1	configureprimitive	setactivation
+parm	Set Animation Primitive Path	1	kinefx::sopcharacterimport	setanimprimpath
+parm	Set Color	1	loftpayloadinfo	setcolor#
+parm	Set Color Space	1	configureproperty	setcolorspace
+parm	Set Comment	1	configurelayer	setcomment
+parm	Set Current Selection	1	componentgeometryvariants	setcurrentselection
+parm	Set Default Variants	1	componentoutput	setdefaultvariants
+folder	Set Default Variants	1	componentoutput	folder4
+parm	Set Element Size	1	configureproperty	setelementsize
+parm	Set End Time	1	configurelayer	setendtime
+parm	Set Frames per Second	1	configurelayer	setframespersecond
+parm	Set Geometry Count Statistics	1	loftpayloadinfo	setcountstats
+parm	Set Geometry Save Path	1	kinefx::sopcharacterimport	enable_geosavepath
+parm	Set Input Active Layer to Explicit	1	configurelayer	setinputlayerexplicit
+parm	Set Instanceable	1	configureprimitive	setinstanceable
+parm	Set Interpolation	1	configureproperty	setinterpolation
+parm	Set Last Modified Primitives from Iteration Input	1	foreach	lastmodifiedfromiteration
+parm	Set Meters per Unit	1	configurelayer	setmetersperunit
+parm	Set Orientation	1	copytopoints	setorient
+parm	Set Primitive Path	1	kinefx::sopcharacterimport	setprimpath
+parm	Set Primitive Purpose	1	hdadynamicpayload	setpurpose
+parm	Set Primitive Statistics	1	loftpayloadinfo	setstats
+folder	Set Properties From Data	1	pointinstancer	setpropertiesfromdata
+parm	Set Proxy Primitive	1	configureprimitive	setproxy
+parm	Set Purpose	1	configureprimitive	setpurpose
+parm	Set Render Settings	1	configurelayer	setrendersettings
+parm	Set SOP Path Attribute	1	sceneimport	setsoppathattr
+parm	Set Save Path	1	configurelayer	setsavepath
+parm	Set Scale	1	copytopoints	setscale
+parm	Set Scene Save Path	1	sopimportapexscene	setscenesavepath
+parm	Set Skeleton Primitive Path	1	kinefx::sopcharacterimport	setskelprimpath
+parm	Set Specifier	1	configureprimitive	setspecifier
+parm	Set Start Time	1	configurelayer	setstarttime
+parm	Set Time Codes per Second	1	configurelayer	settimepersecond
+parm	Set Transform	1	stagemanager	setxform#
+parm	Set Type	1	configureprimitive	settype
+parm	Set USD Render ROP to Legacy EXR Mode	1	labs::karma_aovs_for_prman_denoiser::1.0	setroptolegacy
+parm	Set Up Axis	1	configurelayer	setupaxis
+parm	Set Variability	1	configureproperty	setvariability
+parm	Set Variant Selection	1	addvariant	setvariantselection
+parm	Set Variants Inside (Extra Layer)	1	componentoutput	setvariantsinside
+parm	Set Visibility	1	configureprimitive	setvisibility
+folder	Settings	1	apexanimate	folder_settings
+parm	Setup Class for Inherits	1	componentoutput	doclassinherit
+parm	Setup Quick Materials for Bindings	1	componentgeometry	setupquickmaterials
+parm	Severity	1	error	severity#
+parm	Shade Open Curves In Viewport	1	sopnet	vport_shadeopen
+folder	Shader Values	1	karmatexturebaker	image_outputs_1
+folder	Shading Normal	1	karmatexturebaker	folder_normal
+parm	Shading Normal Name	1	karmatexturebaker	aov_normal_name
+parm	Shading Position	1	karmatexturebaker	aov_P
+parm	Shading Space	1	karmatexturebaker	Pboxmode
+folder	Shading Tangent	1	karmatexturebaker	folder_tangent
+parm	Shading Tangent	1	karmatexturebaker	aov_tangent
+parm	Shading Tangent Name	1	karmatexturebaker	aov_tangent_name
+folder	Shadow Catcher	1	karmarendersettings	__imageoutput_1
+parm	Shadow Density	1	karmafogbox	shadow
+parm	Shape Primitives	1	apexsoprigbuilder	shapeprims
+parm	Shapes to Import	1	sopimportapexscene	shapepattern
+parm	Shared Materials Path	1	sceneimport	sharedmatpath
+folder	Sheen	1	karmatexturebaker	folder_sheen
+parm	Sheen	1	karmatexturebaker	aov_sheen
+folder	Sheen Color	1	karmatexturebaker	folder_sheen_color
+parm	Sheen Color	1	karmatexturebaker	aov_sheen_color
+parm	Sheen Color Name	1	karmatexturebaker	aov_sheen_color_name
+parm	Sheen Name	1	karmatexturebaker	aov_sheen_name
+folder	Sheen Parameters	1	karmatexturebaker	folder_section_sheen
+folder	Sheen Roughness	1	karmatexturebaker	folder_sheen_roughness
+parm	Sheen Roughness	1	karmatexturebaker	aov_sheen_roughness
+parm	Sheen Roughness Name	1	karmatexturebaker	aov_sheen_roughness_name
+parm	Shift Range to Source	1	kinefx::sopcharacterimport	shiftstart
+parm	Shot Split Path	1	shotswitch	shotsplitpath
+parm	Shots	1	shotoutput	shots
+parm	Show Alfred Progress	1	labs::karma::1.0	alfprogress
+parm	Show Preview	1	labs::ml_cv_dome_camera::1.0	showpreview
+parm	Show Rounded Corner Labels	1	followpathconstraint	showroundcornerlabels
+parm	Show Rounded Corner Widget	1	followpathconstraint	showroundcornerwidget
+parm	Show UV Islands	1	transformuv	showuvs
+parm	Sim Proxy Layer	1	componentgeometry	sourcesimproxyusdref
+parm	Sim Proxy Prim	1	componentgeometry	sourcesimproxyusdrefprim
+parm	Sim Proxy Prim Path	1	componentgeometry	sourcesimproxyusdrefprimpath
+parm	Simple Interface	1	componentmaterial	simpleparms
+parm	Single Wedge	1	labs::karma::2.0	wedgeoverride
+parm	SkelRoot Primitives	1	houdinicrowdprocedural	primpattern
+parm	Skeleton Primitive Path	1	kinefx::sopcharacterimport	skelprimpath
+parm	Skeleton Purpose	1	sopcrowdimport	skelpurpose
+parm	Skeleton Visibility	1	sopcrowdimport	skelvisibility
+parm	Skin Prim	1	configureguidedeform	skinprim
+parm	Skin Prims	1	houdinihairprocedural	skinprims
+parm	Skin Velocity Blur	1	houdinihairprocedural	karmaskinvel
+parm	Skip Existing Frames	1	usdrender_rop	husk_skip_existing_frames
+parm	Skip Validation	1	modifypointinstances	skipvalidation
+folder	Sky	1	karmaphysicalsky	folder4_2_1
+parm	Sky Mode	1	karmaphysicalsky	skymode
+parm	Sky Prim Name	1	karmaphysicalsky	skyprim
+parm	Smooth Capture / Tet Capture	1	configureguidedeform	smoothcapture
+parm	Smooth Points	1	followpathconstraint	smoothpts
+folder	Smoothing	1	configureguidedeform	smoothing
+parm	Smoothing Level	1	configureguidedeform	pc_smoothinglevel
+parm	Smoothing Method	1	configureguidedeform	pc_smoothingmethod
+parm	Snap Tangents when Fusing Ends in Draw Mode	1	followpathconstraint	snaponclose
+parm	Soft Radius	1	transformuv	rad
+folder	Soft Settings	1	transformuv	folder0
+parm	Soft Transform Radius	1	followpathconstraint	softtransformrad
+parm	Soft Type	1	transformuv	type
+parm	Source File	1	componentoutput	thumbnailfile
+folder	Source Geometry	1	scatterinstances	folder7
+parm	Source Mode	1	componentgeometryvariants	variantsource
+folder	Source Prim	1	graftbranches	primgroup#
+parm	Source Prim Path	1	graftbranches	srcprimpath#
+parm	Source Primitives	1	duplicate	sourceprims
+parm	Source Property	1	copyproperty	sourceprop#
+parm	Space	1	karmablockerlightfilter	xn__inputsspace_zta
+parm	Sparse Ids Warning	1	pointinstancer	sparseidswarning
+parm	Specializes	1	restructurescenegraph	removespecializes
+parm	Specify LOD	1	autoselectlod	uselod#
+parm	Specify Material Using	1	assignmaterial	matspecmethod#
+parm	Specify Prototype Name	1	assignprototypes	specifyname
+folder	Spectrum	1	houdinioceanprocedural	folder2
+parm	Spectrum File	1	houdinioceanprocedural	spectrumfile
+folder	Specular	1	karmatexturebaker	folder_specular
+folder	Specular Anisotropy	1	karmatexturebaker	folder_specular_anisotropy
+parm	Specular Anisotropy	1	karmatexturebaker	aov_specular_anisotropy
+parm	Specular Anisotropy Name	1	karmatexturebaker	aov_specular_anisotropy_name
+folder	Specular Color	1	karmatexturebaker	folder_specular_color
+parm	Specular Color	1	karmatexturebaker	aov_specular_color
+parm	Specular Color Name	1	karmatexturebaker	aov_specular_color_name
+folder	Specular IOR	1	karmatexturebaker	folder_specular_IOR
+parm	Specular IOR	1	karmatexturebaker	aov_specular_IOR
+parm	Specular IOR Name	1	karmatexturebaker	aov_specular_IOR_name
+parm	Specular Name	1	karmatexturebaker	aov_specular_name
+folder	Specular Parameters	1	karmatexturebaker	folder_section_specular
+folder	Specular Rotation	1	karmatexturebaker	folder_specular_rotation
+parm	Specular Rotation	1	karmatexturebaker	aov_specular_rotation
+parm	Specular Rotation Name	1	karmatexturebaker	aov_specular_rotation_name
+folder	Specular Roughness	1	karmatexturebaker	folder_specular_roughness
+parm	Specular Roughness	1	karmatexturebaker	aov_specular_roughness
+parm	Specular Roughness Name	1	karmatexturebaker	aov_specular_roughness_name
+folder	Spin	1	scatterinstances	folder6
+parm	Spin Map	1	scatterinstances	spinmap
+parm	Split Branch	1	followpathconstraint	splitbranch
+parm	Split Clumps	1	houdinihairprocedural	splitclumps
+parm	Split Curves at Selected Points	1	followpathconstraint	cut
+parm	Split Method	1	splitpointinstancers	splitmethod
+parm	Split Mode	1	splitprimitive	splitmode
+parm	Split Render Product by Render Var	1	karmarendersettings	splitrendervars
+parm	Spread Angle	1	scatterinstances	orientspreadangle
+parm	Start New Layer	1	configurelayer	startnewlayer
+parm	Start Render	1	liverender	startrender
+parm	Start Time	1	configurelayer	starttime
+parm	Stash Id	1	followpathconstraint	stashid
+parm	Stash Transforms	1	drop	stashtransforms
+parm	Stashed Geometry	1	followpathconstraint	stashgeo
+parm	Stashed Transforms	1	drop	stashedxforms
+parm	State Mode	1	paintinstances	mode
+folder	State Parameters	1	paintinstances	stateparms
+parm	Static Import Frame	1	sopmodify	staticimportframe
+parm	Stiffen Boundaries	1	createlod	boundaryweight#
+parm	Stiffness	1	configureguidedeform	preserveclumps_stiffness
+parm	Stop Render	1	liverender	stoprender
+folder	Streaks	1	houdinioceanprocedural	folder5
+parm	Stretch Stiffness	1	configureguidedeform	preserveshape_kstretch
+parm	Strict Model Hierarchy	1	karmacryptomatte	kindcryptostrict#
+parm	Stroke Num	1	paintinstances	stroke_num
+parm	Sub-Directory	1	componentoutput	localizesubdir
+folder	Sublayer File #	1	sublayer	sublayerfile_group#
+parm	Sublayer Position	1	sublayer	positiontype
+parm	Sublayer Type	1	sublayer	sublayertype
+folder	Subnet	1	objnet	stdswitcher_1
+parm	Subnet Modified Primitives	1	output	modifiedprims
+parm	Subset Attribute Name	1	splitprimitive	familyname
+parm	Subset Name	1	geometrysubsetvop	subsetname
+folder	Subsurface	1	karmatexturebaker	folder_subsurface
+parm	Subsurface	1	karmatexturebaker	aov_subsurface
+folder	Subsurface Anisotropy	1	karmatexturebaker	folder_subsurface_anisotropy
+parm	Subsurface Anisotropy	1	karmatexturebaker	aov_subsurface_anisotropy
+parm	Subsurface Anisotropy Name	1	karmatexturebaker	aov_subsurface_anisotropy_name
+folder	Subsurface Color	1	karmatexturebaker	folder_subsurface_color
+parm	Subsurface Color	1	karmatexturebaker	aov_subsurface_color
+parm	Subsurface Color Name	1	karmatexturebaker	aov_subsurface_color_name
+parm	Subsurface Name	1	karmatexturebaker	aov_subsurface_name
+folder	Subsurface Parameters	1	karmatexturebaker	folder_section_subsurface
+folder	Subsurface Radius	1	karmatexturebaker	folder_subsurface_radius
+parm	Subsurface Radius	1	karmatexturebaker	aov_subsurface_radius
+parm	Subsurface Radius Name	1	karmatexturebaker	aov_subsurface_radius_name
+folder	Subsurface Scale	1	karmatexturebaker	folder_subsurface_scale
+parm	Subsurface Scale	1	karmatexturebaker	aov_subsurface_scale
+parm	Subsurface Scale Name	1	karmatexturebaker	aov_subsurface_scale_name
+folder	Sun	1	karmaphysicalsky	folder4_2
+parm	Sun Light Map	1	karmaphysicalsky	lightmap
+parm	Sun Prim Name	1	karmaphysicalsky	sunprim
+folder	Surface	1	surfaceconstraint	folder3
+parm	Surface Blend	1	scatterinstances	orient
+parm	Surface Material	1	houdinioceanprocedural	surfacematerial
+folder	TOP Network Cook Controls	1	labs::karma::2.0	topnetworkcookcontrols
+parm	Tag Using	1	lpetag	preprocess
+parm	Tangent	1	followpathconstraint	targettangent#
+parm	Tangent Angles	1	transformuv	tandeg
+parm	Tangent Normal	1	karmatexturebaker	aov_Nt
+parm	Tangent Operations	1	followpathconstraint	pointoperations
+folder	Tangent Space	1	karmatexturebaker	folder_tangent_space
+parm	Tangent Type	1	followpathconstraint	tangenttype
+folder	Tangent-Space Normal	1	karmatexturebaker	folder_Nt
+folder	Tangent-Space Vector Displacement	1	karmatexturebaker	folder_Vdt
+parm	Tangent-Space Vector Displacment	1	karmatexturebaker	aov_Vdt
+parm	Target Instancer	1	mergepointinstancers	primpath
+parm	Target Instances	1	blendconstraint	targetinstances
+folder	Target Orientations	1	followpathconstraint	targetorients
+parm	Target Path	1	relocate	targetpattern#
+folder	Target Points	1	copytopoints	locgroup
+parm	Target Primitives	1	matchsize	target
+parm	Target Size	1	matchsize	size
+parm	Template Points	1	paintinstances	templatepoints
+parm	Tet Mesh Treatment	1	configureguidedeform	pc_tetmeshtreatment
+parm	TexCoord Primvar	1	scatterinstances	scattertargettexcoordprimvar
+parm	TexCoord Source	1	scatterinstances	scattertargettexcoordsrc
+folder	Texture Cards	1	drawmode	folder2
+folder	Texture Coordinates	1	scatterinstances	folder1
+folder	Texture Maps	1	karmatexturebaker	image_outputs
+parm	Th Name	1	karmatexturebaker	aov_Th_name
+folder	Thickness	1	karmatexturebaker	folder_Th
+parm	Thickness	1	karmatexturebaker	aov_Th
+parm	Thickness Samples	1	karmatexturebaker	th_samples
+folder	Thin Film IOR	1	karmatexturebaker	folder_thin_film_IOR
+parm	Thin Film IOR	1	karmatexturebaker	aov_thin_film_IOR
+parm	Thin Film IOR Name	1	karmatexturebaker	aov_thin_film_IOR_name
+folder	Thin Film Parameters	1	karmatexturebaker	folder_section_thin_film
+folder	Thin Film Thickness	1	karmatexturebaker	folder_thin_film_thickness
+parm	Thin Film Thickness	1	karmatexturebaker	aov_thin_film_thickness
+parm	Thin Film Thickness Name	1	karmatexturebaker	aov_thin_film_thickness_name
+folder	Thin Walled	1	karmatexturebaker	folder_thin_walled
+parm	Thin Walled	1	karmatexturebaker	aov_thin_walled
+parm	Thin Walled Name	1	karmatexturebaker	aov_thin_walled_name
+parm	Threshold Distance	1	autoselectlod	thresh_dist#
+folder	Thumbnail	1	componentoutput	folder7
+parm	Thumbnail Scene Quickstart	1	componentoutput	thumbnailquicksetup
+folder	Time	1	maskfrombounds	__time
+folder	Time Based Options	1	editcontextoptions	optionfolders_1
+parm	Time Codes per Second	1	configurelayer	timepersecond
+folder	Time Handling	1	timeshift	timegroup
+parm	Time Sample	1	sopmodify	timesample
+folder	Time Sample Caching	1	hdadynamicpayload	timesamplecaching_group
+folder	Time Scale	1	retimeinstances	folder1
+parm	Time Start/End/Interval	1	hdadynamicpayload	timestartendinterval
+parm	Time Zone	1	karmaphysicalsky	geo_time_zone
+parm	Timeless (No History)	1	dopnet	timeless
+parm	Timestep	1	dopnet	timestep
+parm	Tint	1	karmablockerlightfilter	xn__inputstint_dsa
+parm	To	1	apexsoprigbuilder	pathto#
+folder	Tokens	1	lpetag	folder1
+folder	Top Light	1	drawmode	folder1
+parm	Topology File Save Path	1	geoclipsequence	topologyfile
+parm	Topology Operations	1	followpathconstraint	operations
+parm	Torque Drag	1	drop	torquedrag
+parm	Total Number	1	duplicate	ncy
+parm	Trace Bias	1	karmatexturebaker	tracebias
+parm	Trace Bias Attribute	1	karmatexturebaker	tracebiasattr
+parm	Trace Bias Mode	1	karmatexturebaker	tracebiasmode
+parm	Trace Bias Texture	1	karmatexturebaker	tracebiastex
+parm	Trace Max	1	karmatexturebaker	tracemax
+parm	Trace Max Attribute	1	karmatexturebaker	tracemaxattr
+parm	Trace Max Distance Mode	1	karmatexturebaker	tracemaxmode
+parm	Trace Max Texture	1	karmatexturebaker	tracemaxtex
+folder	Trace Set	1	karmatexturebaker	images_folder_2
+folder	Trace Sets	1	karmatexturebaker	tracesets
+parm	Trace Skew Texture	1	karmatexturebaker	traceskew
+parm	Transfer Attributes	1	sopmodify	transfer_attrs
+parm	Transfer Velocity	1	houdinifeatherprocedural	transfervel
+parm	Transform Cumulative	1	duplicate	xformcumulative
+parm	Transform Description	1	xform	xformdescription
+parm	Transform Suffix	1	matchsize	transformname
+parm	Translate ST Primvar to UV	1	sopmodify	translatesttouv
+folder	Transmission	1	karmatexturebaker	folder_transmission
+parm	Transmission	1	karmatexturebaker	aov_transmission
+folder	Transmission Color	1	karmatexturebaker	folder_transmission_color
+parm	Transmission Color	1	karmatexturebaker	aov_transmission_color
+parm	Transmission Color Name	1	karmatexturebaker	aov_transmission_color_name
+folder	Transmission Depth	1	karmatexturebaker	folder_transmission_depth
+parm	Transmission Depth	1	karmatexturebaker	aov_transmission_depth
+parm	Transmission Depth Name	1	karmatexturebaker	aov_transmission_depth_name
+folder	Transmission Dispersion	1	karmatexturebaker	folder_transmission_dispersion
+parm	Transmission Dispersion	1	karmatexturebaker	aov_transmission_dispersion
+parm	Transmission Dispersion Name	1	karmatexturebaker	aov_transmission_dispersion_name
+folder	Transmission Extra Roughness	1	karmatexturebaker	folder_transmission_extra_roughness
+parm	Transmission Extra Roughness	1	karmatexturebaker	aov_transmission_extra_roughness
+parm	Transmission Extra Roughness Name	1	karmatexturebaker	aov_transmission_extra_roughness_name
+parm	Transmission Name	1	karmatexturebaker	aov_transmission_name
+folder	Transmission Parameters	1	karmatexturebaker	folder_section_transmission
+folder	Transmission Scatter	1	karmatexturebaker	folder_transmission_scatter
+parm	Transmission Scatter	1	karmatexturebaker	aov_transmission_scatter
+folder	Transmission Scatter Anisotropy	1	karmatexturebaker	folder_transmission_scatter_anisotropy
+parm	Transmission Scatter Anisotropy	1	karmatexturebaker	aov_transmission_scatter_anisotropy
+parm	Transmission Scatter Anisotropy Name	1	karmatexturebaker	aov_transmission_scatter_anisotropy_name
+parm	Transmission Scatter Name	1	karmatexturebaker	aov_transmission_scatter_name
+parm	Treat Deformer as Sub Division Surface	1	houdinifeatherprocedural	treatdeformerassubd
+parm	Treat Destination Paths as Parents	1	graftbranches	destasparent
+parm	USD File	1	filecache	file
+folder	USD References Source	1	componentgeometry	folder5
+parm	USD Render ROP	1	labs::karma_aovs_for_prman_denoiser::1.0	pathtorenderrop
+parm	USD Source	1	inlineusd	usdsource
+folder	USD Time Samples	1	timeshift	attribtimegroup
+parm	Uncategorized Primitives	1	karmatexturebaker	traceset_remain
+parm	Uniform Bounding Box (Not Stretched)	1	karmatexturebaker	Pboxuniform
+parm	Unit Version Arguments	1	shotload	unitversionargs#
+parm	Unmute Paths	1	configurestage	unmutepaths
+parm	Unpack USD Primitives to Polygons	1	sopmodify	unpacktopolygons
+parm	Up	1	followpathconstraint	targetup#
+folder	Up Axis Direction	1	scatterinstances	directionfolder
+parm	UpdateRenderer Error	1	liverender	updaterenderererror
+parm	UpdateRenderer Message	1	liverender	updaterenderermessage
+parm	UpdateRenderer Warning	1	liverender	updaterendererwarning
+parm	Use	1	karmaphysicalsky	set_using
+parm	Use Accel	1	modifypointinstances	useaccel#
+parm	Use CPU Only	1	karmarendersettings	denoise_cpu_only
+parm	Use Cage	1	karmatexturebaker	usecage
+parm	Use Custom Name	1	extractinstances	useprimname
+parm	Use Custom TOP Scheduler	1	labs::karma::2.0	usecustomtopscheduler
+parm	Use Default Label	1	topnet	usedefaultlabel
+parm	Use Explicit Path	1	varymaterialassignment	collection_usepath#
+parm	Use Extents Hint	1	explorevariants::2.0	useextentshint
+parm	Use Fast Bounds	1	matchsize	usefastbounds
+parm	Use LOD Camera	1	houdinicrowdprocedural	uselodcamera
+parm	Use Max Points	1	scatterinstances	useemergencylimit
+parm	Use MikkT Tangents	1	karmatexturebaker	use_mikkt
+parm	Use Only Original Point Positions	1	createlod	originalpoints#
+parm	Use Orient Attribute	1	configureguidedeform	useorientattrib
+parm	Use Path Attribute	1	copytopoints	usenameattrib
+parm	Use Relative Paths	1	filecache	enableoutputprocessor_simplerelativepaths
+parm	Use Scale from Scatter	1	scatterinstances	scalefromscatter
+parm	Use Scene Import	1	componentgeometry	usesceneimport
+parm	Use Search Paths	1	filecache	enableoutputprocessor_usesearchpaths
+parm	Use Stashed Transforms	1	drop	usestashedxforms
+parm	Use Subdivided Geometry	1	surfaceconstraint	subdi
+parm	Use V	1	modifypointinstances	usev#
+parm	Use W	1	modifypointinstances	usew#
+parm	Use Widths/Radius Attribute	1	scatterinstances	pointsmaskuseattrib
+parm	Use with PDG	1	labs::ml_cv_dome_camera::1.0	usewithpdg
+parm	User Info	1	paintinstances	userinfo
+parm	Utility Path Expression	1	karmarendersettings	utilitypathexpression#
+folder	VDB Resurface	1	simulationproxy	folder1
+parm	VEX Bindings to Export	1	assignmaterial	parmsoverexports#
+parm	Value Clips	1	scenedoctor	validatevalueclips
+parm	Value Option Name	1	foreach	valuename
+parm	ValueClipsAction	1	scenedoctor	valueclipsaction
+parm	Variability	1	configureproperty	variability
+folder	Variant	1	labs::ml_cv_directory_variant::1.0	fd_variant
+parm	Variant Filter	1	explorevariants	variantfilter
+parm	Variant Layers	1	componentoutput	variantlayers
+folder	Variant Layers	1	componentoutput	folder9
+parm	Variant Name Default	1	addvariant	variantname
+parm	Variant Name Index	1	setvariant	variantnameindex#
+parm	Variant Name Root	1	createlod	varnameroot
+parm	Variant Name Source	1	componentgeometryvariants	variantnamesrc
+parm	Variant Selection Filter	1	explorevariants::2.0	variantfilter
+parm	Variant Set Index	1	setvariant	variantsetindex#
+folder	Variant Set Rename	1	restructurescenegraph	folder3
+parm	Variant Set Strength	1	addvariant	variantsetstrength
+parm	Variant Sets	1	restructurescenegraph	variantset
+folder	Variant Sets Remove	1	restructurescenegraph	folder6
+parm	Variant Source Primitive	1	addvariant	variantprimpath
+folder	Variants	1	assetreference	folder0_2
+folder	Vars	1	karmacryptomatte	kinds_folder
+parm	Vd Name	1	karmatexturebaker	aov_Vd_name
+parm	Vdt Name	1	karmatexturebaker	aov_Vdt_name
+folder	Vector Displacement	1	karmatexturebaker	folder_Vd
+parm	Vector Displacement	1	karmatexturebaker	aov_Vd
+parm	Velocities	1	pointinstancer	importvelocities
+parm	Velocity Approximation	1	motionblur	velapproximation
+parm	Velocity Blur Mode	1	houdinihairprocedural	karmavblurmode
+folder	Velocity from Guides or Skin	1	houdinihairprocedural	folder5
+parm	Verbose	1	houdinioceanprocedural	verbose
+parm	Verbose Messages	1	sceneimport::2.0	verbosemessages
+parm	Vertical Aperture (converted)	1	camera	verticalApertureConverted
+parm	Vertical Aperture (switch)	1	camera	verticalApertureSwitch
+parm	Vertical Aperture Offset (converted)	1	camera	verticalApertureOffsetConverted
+parm	Vexpression Returns a String	1	geometrysubsetvop	vexprstringtype
+folder	View	1	camera	folder1_1
+parm	View Rounded Corners	1	followpathconstraint	viewroundcorners
+parm	View Thumbnail Camera	1	componentoutput	viewthumbnailcam
+folder	Viewport	1	camera	folder1_2
+parm	Viewport Quality	1	houdinioceanprocedural	viewportquality
+parm	Visible	1	stagemanager	visible#
+parm	Visible Children	1	objnet	visibleobjects
+folder	Visualize Instances	1	houdinicrowdprocedural	folder_visualize
+parm	Visualize Instances	1	houdinicrowdprocedural	visualizeinstances
+folder	VolumeLightAPI	1	geometrylight	folder5
+parm	Voxel Size	1	simulationproxy	voxelsize
+parm	Warn if any variant opinions are weaker then existing opinions	1	createlod	checkopinions
+parm	Warn of Weak Variant Opinions	1	addvariant	checkopinions
+parm	Wedge Range	1	labs::karma::2.0	wedgerange
+parm	Weight Name	1	maskfrombounds	weightname
+parm	Weight Threshold	1	configureguidedeform	gsi_weightthreshold
+parm	Weights	1	pointsconstraint	weights
+folder	Weights, Collection and Selection Rule	1	maskfrombounds	__weights
+parm	Width Scale	1	houdinihairprocedural	hairWidthScale
+folder	Work Items and Scheduling	1	topnet	schedulersection
+parm	Working Set Info	1	paintinstances	workingsetinfo
+parm	Working Variant	1	componentgeometryvariants	variantname1
+folder	World Space	1	karmatexturebaker	folder_world_space
+parm	World Space	1	karmatexturebaker	worldspace
+parm	Write Default Values	1	timeshift	setattribdefault
+parm	X Axis	1	followpathconstraint	xaxisname
+parm	X Min/Max	1	scatterinstances	randx#
+parm	Y Axis	1	followpathconstraint	yaxisname
+parm	Y Min/Max	1	scatterinstances	randy#
+parm	Z Axis	1	followpathconstraint	zaxisname
+parm	Z Importance	1	houdinioceanprocedural	zscale
+parm	Z Min/Max	1	scatterinstances	randz#
+parm	Z-Axis Offset	1	coordsys	zoffset
+parm	ZibraVDB File	1	labs::zibravdb_import::1.0	file
+parm	alwaysstriplabel	1	merge	alwaysstriplabel
+parm	blend#	1	blendconstraint	blend#
+parm	clearValue	1	rendervar	xn__driverparametersaovclearValue_control_c1bkd
+folder	customdatagroup#	1	componentgeometry	customdatagroup#
+parm	disableDepthOfField	1	rendersettings	disableDepthOfField_control
+parm	disableMotionBlur	1	rendersettings	disableMotionBlur_control
+parm	enablecameramaskfar	1	scatterinstances	enablecameramaskfar
+parm	enablecameramasknearl	1	scatterinstances	enablecameramasknear
+parm	extraabsorpcoeff	1	karmaskyatmosphere	xn__primvarsextraabsorpcoeff_7fb
+parm	extraaltitude	1	karmaskyatmosphere	xn__primvarsextraaltitude_cbb
+parm	extrawidth	1	karmaskyatmosphere	xn__primvarsextrawidth_g5a
+parm	format	1	rendervar	xn__driverparametersaovformat_control_tubkd
+parm	includedPurposes	1	rendersettings	includedPurposes_control
+parm	inputPasses	1	renderpass	inputPasses_control
+parm	inputs:depth	1	karmablockerlightfilter	xn__inputsdepth_control_06a
+parm	inputs:exposure	1	karmablockerlightfilter	xn__inputsexposure_control_wcb
+parm	inputs:falloff	1	karmablockerlightfilter	xn__inputsfalloff_control_99a
+parm	inputs:intensity	1	karmablockerlightfilter	xn__inputsintensity_control_jeb
+parm	inputs:invert	1	karmablockerlightfilter	xn__inputsinvert_control_n8a
+parm	inputs:radius	1	karmablockerlightfilter	xn__inputsradius_control_n8a
+parm	inputs:roundedcorner	1	karmablockerlightfilter	xn__inputsroundedcorner_control_1kb
+parm	inputs:shape	1	karmablockerlightfilter	xn__inputsshape_control_06a
+parm	inputs:space	1	karmablockerlightfilter	xn__inputsspace_control_06a
+parm	inputs:tint	1	karmablockerlightfilter	xn__inputstint_control_e5a
+parm	label	1	shadowcatcher	label
+parm	lightAPI_colorTemperature_control	1	geometrylight	lightAPI_colorTemperature_control
+parm	lightAPI_color_control	1	geometrylight	lightAPI_color_control
+parm	lightAPI_diffuse_control	1	geometrylight	lightAPI_diffuse_control
+parm	lightAPI_enableColorTemperature_control	1	geometrylight	lightAPI_enableColorTemperature_control
+parm	lightAPI_exposure_control	1	geometrylight	lightAPI_exposure_control
+parm	lightAPI_intensity_control	1	geometrylight	lightAPI_intensity_control
+parm	lightAPI_light_filters_control	1	geometrylight	lightAPI_light_filters_control
+parm	lightAPI_materialSyncMode_control	1	geometrylight	lightAPI_materialSyncMode_control
+parm	lightAPI_normalize_control	1	geometrylight	lightAPI_normalize_control
+parm	lightAPI_specular_control	1	geometrylight	lightAPI_specular_control
+parm	mask#	1	blendconstraint	mask#
+parm	materialBindingPurposes	1	rendersettings	materialBindingPurposes_control
+parm	meshlightAPI_colorTemperature_control	1	geometrylight	meshlightAPI_colorTemperature_control
+parm	meshlightAPI_color_control	1	geometrylight	meshlightAPI_color_control
+parm	meshlightAPI_diffuse_control	1	geometrylight	meshlightAPI_diffuse_control
+parm	meshlightAPI_enableColorTemperature_control	1	geometrylight	meshlightAPI_enableColorTemperature_control
+parm	meshlightAPI_exposure_control	1	geometrylight	meshlightAPI_exposure_control
+parm	meshlightAPI_intensity_control	1	geometrylight	meshlightAPI_intensity_control
+parm	meshlightAPI_light_filters_control	1	geometrylight	meshlightAPI_light_filters_control
+parm	meshlightAPI_materialSyncMode_control	1	geometrylight	meshlightAPI_materialSyncMode_control
+parm	meshlightAPI_normalize_control	1	geometrylight	meshlightAPI_normalize_control
+parm	meshlightAPI_specular_control	1	geometrylight	meshlightAPI_specular_control
+parm	mieabsorpcoeff	1	karmaskyatmosphere	xn__primvarsmieabsorpcoeff_ycb
+parm	miedist	1	karmaskyatmosphere	xn__primvarsmiedist_k0a
+parm	miescattercoeff	1	karmaskyatmosphere	xn__primvarsmiescattercoeff_leb
+parm	multiSampled	1	rendervar	xn__driverparametersaovmultiSampled_control_l4bkd
+parm	multistriplabel	1	merge	multistriplabel
+parm	name	1	rendervar	xn__driverparametersaovname_control_krbkd
+parm	orderedVars	1	renderproduct	orderedVars_control
+parm	override_guideAttribsToCopy	1	houdinihairprocedural	override_guideAttribsToCopy
+parm	override_guideClumpCrossover	1	houdinihairprocedural	override_guideClumpCrossover
+parm	override_guideDecay	1	houdinihairprocedural	override_guideDecay
+parm	override_guideMaxAngle	1	houdinihairprocedural	override_guideMaxAngle
+parm	override_guideMaxCount	1	houdinihairprocedural	override_guideMaxCount
+parm	override_guideRadius	1	houdinihairprocedural	override_guideRadius
+parm	override_hairBasis	1	houdinihairprocedural	override_hairBasis
+parm	override_hairCount	1	houdinihairprocedural	override_hairCount
+parm	override_hairLengthMaxScale	1	houdinihairprocedural	override_hairLengthMaxScale
+parm	override_hairLengthMinScale	1	houdinihairprocedural	override_hairLengthMinScale
+parm	override_hairRelaxIterations	1	houdinihairprocedural	override_hairRelaxIterations
+parm	override_hairType	1	houdinihairprocedural	override_hairType
+parm	override_hairWidthScale	1	houdinihairprocedural	override_hairWidthScale
+parm	override_hairWrap	1	houdinihairprocedural	override_hairWrap
+parm	planetcenter	1	karmaskyatmosphere	xn__primvarsplanetcenter_p8a
+parm	poleAxis	1	domelight::3.0	poleAxis_control
+parm	primvars:enableatmosphere	1	karmaskyatmosphere	xn__primvarsenableatmosphere_control_8sb
+parm	productName	1	renderproduct	productName_control
+parm	productType	1	renderproduct	productType_control
+parm	products	1	rendersettings	products_control
+parm	pts	1	followpathconstraint	handlepts
+parm	renderingColorSpace	1	rendersettings	renderingColorSpace_control
+parm	resolution_menu	1	karmatexturebaker	resolution_menu
+parm	sealevel	1	karmaskyatmosphere	xn__primvarssealevel_61a
+parm	showframe	1	rbddestruction	showframe
+parm	volumelightAPI_colorTemperature_control	1	geometrylight	volumelightAPI_colorTemperature_control
+parm	volumelightAPI_color_control	1	geometrylight	volumelightAPI_color_control
+parm	volumelightAPI_diffuse_control	1	geometrylight	volumelightAPI_diffuse_control
+parm	volumelightAPI_enableColorTemperature_control	1	geometrylight	volumelightAPI_enableColorTemperature_control
+parm	volumelightAPI_exposure_control	1	geometrylight	volumelightAPI_exposure_control
+parm	volumelightAPI_intensity_control	1	geometrylight	volumelightAPI_intensity_control
+parm	volumelightAPI_light_filters_control	1	geometrylight	volumelightAPI_light_filters_control
+parm	volumelightAPI_materialSyncMode_control	1	geometrylight	volumelightAPI_materialSyncMode_control
+parm	volumelightAPI_normalize_control	1	geometrylight	volumelightAPI_normalize_control
+parm	volumelightAPI_specular_control	1	geometrylight	volumelightAPI_specular_control
+parm	width	1	plane	width_control

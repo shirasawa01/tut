@@ -1,0 +1,51 @@
+# Houdini からは書き出せない名前。製品・機能の名前、画面の部品、よく使うアトリビュート。
+# 列は houdini.tsv と同じ（種類 / ふつうの英単語か / 名前）。
+kind	common	term
+term	0	Houdini
+term	0	SideFX
+term	0	Solaris
+term	0	Karma
+term	0	Mantra
+term	0	KineFX
+term	0	Vellum
+term	0	Pyro
+term	0	MaterialX
+term	0	wrangle
+term	0	hscript
+attr	0	pscale
+attr	0	orient
+attr	0	Cd
+attr	0	Alpha
+attr	0	ptnum
+attr	0	primnum
+attr	0	vtxnum
+attr	0	numpt
+attr	0	numprim
+attr	0	numvtx
+attr	0	elemnum
+attr	0	numelem
+ui	0	Geometry Spreadsheet
+ui	0	Network Editor
+ui	0	Scene View
+ui	0	Parameter Editor
+ui	0	Node Info
+ui	0	Display Flag
+ui	0	Render Flag
+ui	0	Template Flag
+ui	0	Selectable Template Flag
+ui	0	Bypass Flag
+ui	0	Lock Flag
+ui	0	Display Options
+ui	0	Tab Menu
+ui	0	Tree View
+ui	0	Performance Monitor
+ui	0	Animation Editor
+ui	0	Render View
+ui	0	Composite View
+ui	0	Motion FX View
+ui	0	Material Palette
+ui	0	Asset Browser
+ui	0	Take List
+ui	0	Python Shell
+ui	0	Channel Editor
+ui	0	Data Tree

@@ -1,0 +1,19 @@
+{
+  "houdini_version": "22.0.368",
+  "dumped": "2026-11-12",
+  "node_types": 5564,
+  "vex_functions": 1111,
+  "vex_globals": 75,
+  "contexts": [
+    "surface",
+    "displace",
+    "light",
+    "shadow",
+    "fog",
+    "chop",
+    "sop",
+    "cop2",
+    "image3d",
+    "cvex"
+  ]
+}

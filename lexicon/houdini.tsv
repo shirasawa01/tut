@@ -1,0 +1,4513 @@
+# Houdini 22.0.368 から書き出した名前の一覧（2026-11-12）。
+# tools/build_lexicon.py が作る。手で直さない（足したい語は extra.tsv へ）。
+kind	common	term
+node	1	Absolute
+node	1	Acoustic
+node	1	Active Value
+node	1	Adapt to Terrain
+node	1	Adaptive Prune
+node	1	Add
+node	1	Add Attribute
+node	1	Add Constant
+node	1	Add Joint
+node	1	Add Point
+node	1	Add Point to Group
+node	1	Add Primitive
+node	1	Add Steer Force
+node	1	Add Variant
+node	1	Add Vertex
+node	1	Add Wind Force
+node	1	Additional Render Vars
+node	0	Advect by Volumes
+node	0	Affector
+node	1	Agent
+node	0	Agent Add ML Deformer
+node	1	Agent Animation Unpack
+node	1	Agent Arcing Clip Layer
+node	1	Agent Cam
+node	1	Agent Character Unpack
+node	1	Agent Clip
+node	1	Agent Clip Catalog
+node	1	Agent Clip Layer
+node	1	Agent Clip Length
+node	1	Agent Clip Names
+node	1	Agent Clip Properties
+node	1	Agent Clip Sample
+node	1	Agent Clip Sample Rate
+node	1	Agent Clip Times
+node	1	Agent Clip Transition Graph
+node	1	Agent Clip Weights
+node	1	Agent Collision Layer
+node	1	Agent Configure Joints
+node	1	Agent Constraint Network
+node	1	Agent Convert Transforms
+node	1	Agent Definition Cache
+node	1	Agent Edit
+node	1	Agent from Rig
+node	1	Agent Layer
+node	1	Agent Layer Bindings
+node	1	Agent Layer Name
+node	1	Agent Layer Shapes
+node	1	Agent Layers
+node	1	Agent Look At
+node	1	Agent Look At Apply
+node	1	Agent Metadata
+node	1	Agent Pose from Rig
+node	1	Agent Prep
+node	1	Agent Proxy
+node	1	Agent Relationship
+node	1	Agent Rig Children
+node	1	Agent Rig Find
+node	1	Agent Rig Parent
+node	1	Agent Terrain Adaptation
+node	1	Agent Terrain Projection
+node	1	Agent Transform Count
+node	1	Agent Transform Group
+node	1	Agent Transform Names
+node	1	Agent Transforms
+node	1	Agent Unpack
+node	0	Agent Vellum Unpack
+node	0	Alembic
+node	0	Alembic Archive
+node	0	Alembic Group
+node	0	Alembic Primitive
+node	0	Alembic Xform
+node	1	Align
+node	1	Align Pixels
+node	1	Alpha Mix
+node	1	Ambient
+node	1	Ambient Light
+node	0	Anaglyph
+node	1	Anchor: Align Axis
+node	1	Anchor: Object Attach
+node	1	Anchor: Object Point Group Position
+node	1	Anchor: Object Point Group Rotation
+node	1	Anchor: Object Point Id Position
+node	1	Anchor: Object Point Id Rotation
+node	1	Anchor: Object Point Number Position
+node	1	Anchor: Object Point Number Rotation
+node	1	Anchor: Object Primitive Position
+node	1	Anchor: Object Region
+node	1	Anchor: Object Slide
+node	1	Anchor: Object Space Position
+node	1	Anchor: Object Space Rotation
+node	1	Anchor: Target
+node	1	Anchor: World Space Position
+node	1	Anchor: World Space Rotation
+node	1	And
+node	0	Anti-Aliased Flow Noise
+node	0	Anti-Aliased Noise
+node	0	Anti-Aliased Ramp Parameter
+node	0	APEX Add Character Picker
+node	0	APEX Add Groom
+node	0	APEX Add ML Deformer
+node	0	APEX Add Wrinkles
+node	0	APEX Animate
+node	0	APEX Animation from Skeleton
+node	0	APEX AutoRig Builder
+node	0	APEX Autorig Component
+node	0	APEX Build FK Graph
+node	0	APEX Configure Character
+node	0	APEX Configure Controls
+node	0	APEX Configure Graph
+node	0	APEX Control Extract
+node	0	APEX Control Update Parms
+node	0	APEX Fetch Groom
+node	0	APEX Graph
+node	0	APEX Invoke Graph
+node	0	APEX Layout Graph
+node	0	APEX Map Character
+node	0	APEX Merge Graph
+node	0	APEX Pack Character
+node	0	APEX Rig Pose
+node	0	APEX Scene Add Animation
+node	0	APEX Scene Add Camera
+node	0	APEX Scene Add Character
+node	0	APEX Scene Add Prop
+node	0	APEX Scene Animate
+node	0	APEX Scene Copy Animation
+node	0	APEX Scene Import Animation
+node	0	APEX Scene Invoke
+node	0	APEX Scene Merge
+node	0	APEX Script
+node	0	APEX SOP Rig Builder
+node	0	APEX Unpack Character
+node	1	Apply Data
+node	1	Apply Relationship
+node	1	Arc Tangent
+node	1	Area
+node	1	Armature Capture
+node	1	Armature Deform
+node	1	Array Append
+node	1	Array Arg Sort
+node	1	Array Contains
+node	1	Array Find Index
+node	1	Array Find Indices
+node	1	Array Insert
+node	1	Array Length
+node	1	Array Pop
+node	1	Array Remove Index
+node	1	Array Remove Value
+node	1	Array Reorder
+node	1	Array Reverse
+node	1	Array Slice
+node	1	Array Sort
+node	1	Assemble
+node	1	Asset Reference
+node	1	Assign Material
+node	1	Assign Prototypes
+node	1	Atop
+node	1	Attach Joint Geo
+node	0	Attenuated Falloff
+node	1	Attribute
+node	1	Attribute Adjust Array
+node	1	Attribute Adjust Color
+node	1	Attribute Adjust Dictionary
+node	1	Attribute Adjust Float
+node	1	Attribute Adjust Integer
+node	1	Attribute Adjust Vector
+node	1	Attribute Array
+node	1	Attribute Blur
+node	1	Attribute Cast
+node	1	Attribute Classify
+node	1	Attribute Combine
+node	1	Attribute Composite
+node	1	Attribute Copy
+node	1	Attribute Create
+node	1	Attribute Delete
+node	1	Attribute Dictionary
+node	1	Attribute Expression
+node	1	Attribute Extract
+node	1	Attribute Fade
+node	1	Attribute Fill
+node	1	Attribute from File
+node	1	Attribute from Layer
+node	1	Attribute from Map
+node	1	Attribute from Parameters
+node	1	Attribute from Pieces
+node	1	Attribute from String
+node	1	Attribute from Volume
+node	1	Attribute Insert
+node	1	Attribute Interpolate
+node	1	Attribute Mirror
+node	1	Attribute Noise
+node	1	Attribute Paint
+node	1	Attribute Promote
+node	0	Attribute Randomize
+node	1	Attribute Reduce
+node	0	Attribute Remap
+node	1	Attribute Rename
+node	1	Attribute Reorient
+node	1	Attribute Sample with Adjacency
+node	1	Attribute Sort
+node	1	Attribute String Edit
+node	1	Attribute Swap
+node	1	Attribute Transfer
+node	1	Attribute Transfer by UV
+node	1	Attribute Transform Compute
+node	1	Attribute Transform Extract
+node	0	Attribute VOP
+node	0	Attribute Wrangle
+node	1	Audio In
+node	1	Auto Bone Chain Interface
+node	0	Auto Select LOD
+node	0	Auto Stereogram
+node	1	Average
+node	1	Average Vector Component
+node	1	Bake Animation
+node	0	Bake APEX Scene
+node	1	Bake Exports
+node	1	Bake Geometry Textures
+node	0	Bake GSplats
+node	1	Bake Hair Card Textures
+node	0	Bake ODE
+node	1	Bake Pre-Process
+node	1	Bake Texture
+node	0	Bake UsdSkel Skinning
+node	1	Bake Volume
+node	1	Ballistic Path
+node	1	Band EQ
+node	1	Basis Curves
+node	1	Batch
+node	1	Beat
+node	1	Begin Context Options Block
+node	1	Bend
+node	1	Bias
+node	1	Bind
+node	1	Bind Point Transform
+node	0	Biped Retarget
+node	1	Biped Setup
+node	1	Blast
+node	1	Blast by Attribute
+node	1	Blend
+node	1	Blend Constraint
+node	1	Blend Factor
+node	1	Blend Regions
+node	1	Blend Shapes
+node	1	Blend Solver
+node	1	Blend Sticky
+node	1	Blend Transforms
+node	0	BlendPose
+node	1	Block Begin
+node	1	Block Begin Compile
+node	1	Block Begin Feedback
+node	1	Block Begin For
+node	1	Block Begin For-Each
+node	1	Block Begin If
+node	1	Block End
+node	1	Block End Break-If
+node	1	Block End Compile
+node	1	Block End Feedback
+node	1	Block End While
+node	1	Block to Geometry
+node	1	Blur
+node	1	Bokeh
+node	1	Bone
+node	1	Bone Capture
+node	0	Bone Capture Biharmonic
+node	1	Bone Capture Lines
+node	1	Bone Capture Proximity
+node	1	Bone Deform
+node	1	Bone Link
+node	1	Boolean
+node	1	Boolean Fracture
+node	1	Border
+node	1	Bound
+node	1	Bounding Box
+node	1	Bounding Rectangle
+node	1	Box
+node	1	Box Clip
+node	1	Boxes
+node	1	Bricker
+node	1	Bright
+node	1	Brushed Circles
+node	1	Brushed Metal Shader Core
+node	0	BSDF Tint
+node	1	Bubble Noise
+node	1	Bulge
+node	1	Bullet Data
+node	1	Bullet Soft Constraint Relationship
+node	1	Bullet Solver
+node	1	Bump
+node	1	Bump Noise
+node	1	Bump To Normal Map
+node	1	Buoyancy Force
+node	1	Burlap
+node	1	Burlap Pattern
+node	1	Cable Filter
+node	1	Cable Merge
+node	1	Cable Pack
+node	1	Cable Rename
+node	1	Cable Sort
+node	1	Cable Split
+node	1	Cable Switch
+node	1	Cable Unpack
+node	1	Cache
+node	1	Cache-If
+node	1	Calculate Normal
+node	1	Camera
+node	1	Camera Blend
+node	1	Camera Edit
+node	1	Camera from Points
+node	1	Camera Import
+node	1	Camera Properties
+node	1	Camera to Points
+node	1	Capsule
+node	1	Capture Attribute Pack
+node	1	Capture Attribute Unpack
+node	1	Capture Correct
+node	1	Capture Layer Paint
+node	1	Capture Mirror
+node	1	Capture Override
+node	1	Capture Packed Geometry
+node	1	Capture Region
+node	1	Car Paint Shader Core
+node	1	Carve
+node	1	Cavities
+node	1	Ceiling
+node	1	Cell Pattern
+node	1	Cellular Cracks
+node	1	Cellular Noise
+node	1	Cellular Noise 3D
+node	1	Chain
+node	1	Channel
+node	1	Channel Copy
+node	1	Channel Extract
+node	1	Channel Join
+node	0	Channel Primitives from MotionClip
+node	1	Channel Split
+node	1	Channel Swap
+node	0	Channel VOP
+node	0	Channel Wrangle
+node	1	Character Blend Shape Channels
+node	1	Character Blend Shapes
+node	1	Character Blend Shapes Add
+node	1	Character Blend Shapes Extract
+node	1	Character I/O
+node	1	Character Pack
+node	1	Character to String
+node	1	Character Unpack
+node	1	Checkerboard
+node	1	Checkered
+node	0	Chladni Cymatic Patterns
+node	0	CHOP Network
+node	1	Chroma Key
+node	0	Chromakey
+node	1	Chromatic Aberration
+node	1	Circle
+node	1	Circle from Edges
+node	1	Circle Spline
+node	1	Clamp
+node	1	Class Cast
+node	1	Classic Shader
+node	1	Classic Shader Core
+node	1	Clean
+node	1	Clip
+node	1	Clip - Old
+node	1	Cloth Capture
+node	1	Cloth Configure Object
+node	1	Cloth Deform
+node	1	Cloth Object
+node	1	Cloth Solver
+node	1	Cloth Stitch Constraint
+node	1	Cloth Visualization
+node	1	Cloud
+node	1	Cloud Adjust Density Profile
+node	0	Cloud Billowy Noise
+node	1	Cloud Clip
+node	1	Cloud Light
+node	1	Cloud Noise
+node	1	Cloud Noise 3D
+node	1	Cloud Shape from Intersection
+node	1	Cloud Shape from Line
+node	1	Cloud Shape from Polygon
+node	1	Cloud Shape Generate
+node	1	Cloud Shape Replicate
+node	1	Cloud Wispy Noise
+node	1	Cluster
+node	1	Cluster Points
+node	1	Collect
+node	1	Collection
+node	1	Collide Geometry
+node	1	Collide Relationship
+node	1	Collider Label
+node	1	Collision Detect CL
+node	1	Collision Source
+node	1	Color
+node	1	Color Correct
+node	1	Color Correction
+node	1	Color Curve
+node	1	Color Map
+node	1	Color Mix
+node	1	Color Replace
+node	1	Color Transform
+node	1	Color Wheel
+node	1	Comb
+node	1	Combine Local Transform
+node	1	Combine Normals
+node	1	Compare
+node	1	Compare and Blend
+node	1	Complement
+node	1	Component Geometry
+node	1	Component Geometry Variants
+node	1	Component Material
+node	1	Component Output
+node	1	Composite
+node	1	Compute Lighting
+node	1	Compute Normal
+node	1	Compute Rig Pose
+node	1	Compute Tangents
+node	1	Compute Transform
+node	1	Conductor Fresnel
+node	1	Cone
+node	1	Cone Twist Constraint Relationship
+node	0	Configure APEX Rig
+node	1	Configure Clip Info
+node	1	Configure Guide Deform
+node	1	Configure Joint Limits
+node	1	Configure Joints
+node	1	Configure Layer
+node	1	Configure Primitive
+node	1	Configure Property
+node	0	Configure Rig Visualizers
+node	1	Configure Stage
+node	1	Configure Stamps
+node	1	Connect Adjacent Pieces
+node	1	Connectivity
+node	1	Conserve Energy
+node	1	Constant
+node	1	Constraint
+node	1	Constraint Network
+node	1	Constraint Network Relationship
+node	1	Constraint Network Visualization
+node	1	Constraint Relationship
+node	1	Constraints Network
+node	1	Contact Sheet
+node	1	Container
+node	1	Contour
+node	1	Contrast
+node	1	Control
+node	1	Convert
+node	1	Convert Depth
+node	0	Convert HeightField
+node	1	Convert Line
+node	1	Convert Meta
+node	1	Convert Normal
+node	0	Convert Tets
+node	0	Convert VDB
+node	0	Convert VDB Points
+node	1	Convert Volume
+node	1	Convex Decomposition
+node	0	Convolve
+node	0	Convolve 3x3
+node	0	Convolve Filter
+node	1	Coordinate System
+node	0	COP Network
+node	0	COP Network - Old
+node	0	COP Preview Material
+node	1	Copy
+node	1	Copy and Transform
+node	1	Copy Data
+node	1	Copy Data Solver
+node	1	Copy Object Information
+node	1	Copy Objects
+node	1	Copy Property
+node	1	Copy to Curves
+node	1	Copy to Points
+node	1	Corner Detect
+node	1	Corner Pin
+node	1	Corner Ramp
+node	1	Cosine
+node	1	Count
+node	1	Crackle
+node	1	Crease
+node	0	Create LOD
+node	1	Create Point Group
+node	1	Creep
+node	1	Crop
+node	1	Cross Product
+node	1	Cross Section Surface
+node	1	Crowd Assign Layers
+node	1	Crowd Fuzzy Logic
+node	0	Crowd MotionPath
+node	0	Crowd MotionPath Arcing Layer
+node	0	Crowd MotionPath Avoid
+node	0	Crowd MotionPath Edit
+node	0	Crowd MotionPath Evaluate
+node	0	Crowd MotionPath Follow
+node	0	Crowd MotionPath Layer
+node	0	Crowd MotionPath Retime
+node	0	Crowd MotionPath Transition
+node	0	Crowd MotionPath Trigger
+node	1	Crowd Object
+node	1	Crowd Solver
+node	1	Crowd Source
+node	1	Crowd State
+node	1	Crowd Transition
+node	1	Crowd Trigger
+node	1	Crowd Trigger Logic
+node	0	Cryptomatte
+node	0	Cryptomatte Decode
+node	0	Cryptomatte Encode
+node	1	Crystal Noise
+node	1	Crystal Noise 3D
+node	0	CSV Input
+node	0	CSV Output
+node	1	Cube
+node	1	Curl
+node	1	Curl Noise
+node	1	Curl Noise 2D
+node	1	Curl Noise 3D
+node	1	Curvature
+node	1	Curve
+node	1	Curve 3D
+node	1	Curve Animate
+node	1	Curve Animate 3D
+node	1	Curve Intersect
+node	1	Curve Solver
+node	0	CVEX Shader Builder
+node	1	Cycle
+node	1	Cylinder
+node	1	Data Only Once
+node	1	Deadline Scheduler
+node	1	Debris Source
+node	1	Decal
+node	1	Deflate
+node	0	Defocus
+node	1	Deform
+node	0	Deformation Wrangle
+node	0	Degrain
+node	1	Degrees to Radians
+node	0	Deinterlace
+node	1	Delay
+node	1	Delayed Load Procedural
+node	1	Delayed Read Archive Procedural
+node	1	Delete
+node	1	Delete Joints
+node	1	Delta Mush
+node	1	Dem Bones Skinning Converter
+node	0	Denoise AI
+node	0	Denoise TVD
+node	1	Depth Darken
+node	1	Depth Map
+node	1	Depth of Field
+node	0	Deriv
+node	1	Derivative
+node	0	Despill
+node	0	Detangle
+node	1	Determinant
+node	1	Device Transform
+node	1	Dictionary Has Key
+node	1	Dictionary Keys
+node	1	Dictionary Length
+node	1	Dictionary Remove Key
+node	1	Diff
+node	1	Dilate Erode
+node	0	DilateErode
+node	1	Direct Lighting
+node	1	Direction To Child
+node	1	Direction To Parent
+node	1	Dirt Mask
+node	1	Displace
+node	1	Displace Along Normal
+node	1	Displacement Exports
+node	1	Displacement Texture
+node	1	Dissolve
+node	1	Distance
+node	1	Distance along Geometry
+node	1	Distance from Geometry
+node	1	Distance from Target
+node	1	Distance Point to Line
+node	1	Distant Light
+node	1	Distort
+node	1	Distort with Adjacency
+node	1	Divide
+node	1	Divide Constant
+node	1	Dome Light
+node	0	DOP Import
+node	1	Dop Import Fields
+node	0	DOP Import Records
+node	0	DOP Network
+node	1	Dot Product
+node	1	Download File
+node	1	Drag Force
+node	1	Drag Properties
+node	1	Draw Curve
+node	1	Draw Mode
+node	1	Drop
+node	1	Drop Shadow
+node	0	DSM Flatten
+node	0	DSM Merge
+node	1	Du/Dv
+node	0	Dual Anti-Aliased Ramp Parameter
+node	1	Dual Rest
+node	1	Dual Rest Solver
+node	1	Duplicate
+node	1	Dx/Dx/Dz
+node	1	Dynamic Warp
+node	1	Dynamics
+node	1	Each
+node	1	Edge Blur
+node	1	Edge Collapse
+node	1	Edge Cusp
+node	1	Edge Detect
+node	1	Edge Detect by Contour
+node	1	Edge Detect by Depth
+node	1	Edge Detect by Normal
+node	1	Edge Divide
+node	1	Edge Equalize
+node	0	Edge Falloff
+node	1	Edge Flip
+node	1	Edge Fracture
+node	1	Edge Relax
+node	1	Edge Straighten
+node	1	Edge Transport
+node	1	Edit
+node	1	Edit Context Options
+node	1	Edit Material Network
+node	1	Edit Material Properties
+node	1	Edit Properties
+node	1	Edit Properties From Node
+node	1	Edit Prototypes
+node	1	Edit Target Layer
+node	1	Eggshell Pattern
+node	1	Eigenvalues
+node	0	Eikonal
+node	1	Embedding Properties
+node	0	Emboss
+node	1	Empty Data
+node	1	Empty Object
+node	1	Empty Relationship
+node	1	Enable Solver
+node	1	Ends
+node	1	Enumerate
+node	1	Envelope
+node	1	Environment
+node	1	Environment Edit
+node	1	Environment Light
+node	1	Environment Map
+node	1	Equalize
+node	1	Error
+node	1	Error Function Table Generator
+node	1	Euler Rotation Filter
+node	0	Euler to Quaternion
+node	1	Expand
+node	1	Exploded View
+node	1	Explore Variants
+node	1	Exponential
+node	1	Export
+node	1	Export Constraints
+node	1	Export Object Transforms
+node	1	Export Transforms
+node	1	Expression
+node	1	Extend
+node	1	Extract
+node	1	Extract Bone Transforms
+node	1	Extract Centroid
+node	1	Extract Contours
+node	1	Extract Instances
+node	1	Extract Local Transform
+node	1	Extract Locomotion
+node	1	Extract Point from Curve
+node	1	Extract Pose-Drivers
+node	1	Extract Transform
+node	1	Extrapolate Boundaries
+node	1	Extrapolate with Adjacency
+node	0	Extrude - Old
+node	0	Extrude Volume
+node	1	Facet
+node	0	Fake Caustics
+node	1	Fan
+node	1	Fan Force
+node	1	Fast Fourier Transform
+node	1	Fast Shadow
+node	0	FBX
+node	0	FBX Animation Import
+node	0	FBX Character Import
+node	0	FBX Skin Import
+node	1	Feather
+node	1	Feather Barb Tangents
+node	1	Feather Barb Transform
+node	1	Feather Clump
+node	1	Feather Deform
+node	0	Feather Deintersect
+node	1	Feather Instance Pool
+node	0	Feather Match Uncondensed
+node	1	Feather Minimum Distance
+node	1	Feather Noise
+node	1	Feather Normalize
+node	1	Feather Primitive
+node	1	Feather Ray
+node	0	Feather Resample
+node	1	Feather Shape Organize
+node	1	Feather Surface
+node	1	Feather Surface Blend
+node	1	Feather Template Assign
+node	1	Feather Template from Shape
+node	1	Feather Template Interpolate
+node	0	Feather Uncondense
+node	1	Feather Utility
+node	1	Feather Visualize
+node	1	Feather Width
+node	1	Feedback
+node	0	FEM Attach Constraint
+node	0	FEM Deform
+node	0	FEM Fuse Constraint
+node	0	FEM Hybrid Configure Object
+node	0	FEM Hybrid Object
+node	0	FEM Region Constraint
+node	0	FEM Slide Constraint
+node	0	FEM Solid Configure Object
+node	0	FEM Solid Object
+node	0	FEM Solver
+node	0	FEM Target Constraint
+node	0	FEM Validate
+node	1	Fetch
+node	1	Fetch Channels
+node	1	Fetch Data
+node	1	Fetch Parameters
+node	1	FFmpeg Encode Video
+node	1	FFmpeg Extract Images
+node	1	Fiber Groom
+node	0	Fibratus
+node	1	Field Force
+node	1	Field Merge
+node	1	Field Name
+node	1	Field Parameter
+node	1	Field Split
+node	1	Field Swap
+node	0	Filament Advect
+node	1	Filament Object
+node	1	Filament Sample
+node	1	Filament Solver
+node	1	Filament Source
+node	1	File
+node	1	File Cache
+node	1	File Compress
+node	1	File Copy
+node	1	File Data
+node	1	File Decompress
+node	1	File Merge
+node	1	File Pattern
+node	1	File Range
+node	1	File Remove
+node	1	File Rename
+node	1	Fill
+node	1	Fill Connected
+node	0	Filmbox FBX
+node	0	Filmbox FBX Animation
+node	0	Filmbox FBX Character
+node	1	Filter
+node	1	Filter by Attribute
+node	1	Filter by Expression
+node	1	Filter by Range
+node	1	Filter by State
+node	1	Filter Frequencies
+node	1	Filter Point Transforms
+node	1	Filter Pulse Train
+node	1	Filter Shadow
+node	1	Filter Step
+node	1	Filter Width
+node	1	Find Attribute Value
+node	1	Find Attribute Value by Index
+node	1	Find Attribute Value Count
+node	1	Find Instances
+node	1	Find Point Transform
+node	1	Find Shortest Path
+node	1	Finite Element Output Attributes
+node	1	Fit Range
+node	0	Fit Range Unclamped
+node	1	FK Transfer
+node	1	Flatten
+node	1	Flip
+node	0	FLIP Boundary
+node	0	FLIP Collide
+node	0	FLIP Configure Object
+node	0	FLIP Container
+node	0	FLIP DOP Source
+node	0	FLIP Object
+node	0	FLIP Solver
+node	0	FLIP Volume Combine
+node	0	Flipbook
+node	1	Float to Integer
+node	1	Float to Matrix
+node	0	Float to Matrix2
+node	0	Float to Matrix3
+node	1	Float to Vector
+node	0	Float to Vector2
+node	0	Float to Vector4
+node	0	Floccus
+node	1	Floor
+node	1	Flow Block Begin
+node	1	Flow Block End
+node	1	Flow Noise
+node	0	Flow Project Non-Divergent Multigrid
+node	1	Fluid Compress
+node	1	Fluid Configure Object
+node	1	Fluid Force
+node	1	Fluid Object
+node	1	Fluid Solver
+node	1	Fog
+node	1	Follow Path
+node	1	Follow Path Constraint
+node	1	Font
+node	1	Foot Plant
+node	1	For Each
+node	1	For-Each
+node	1	For-Each Transform
+node	1	Force
+node	1	Formation Crowds Example
+node	1	Fractal
+node	1	Fractal Noise
+node	1	Fractal Noise 3D
+node	1	Fractal Sample
+node	1	Fraction
+node	0	Fractus
+node	1	Frame Container
+node	1	Frame Dependency
+node	1	Franken Muscle
+node	1	Franken Muscle Paint
+node	1	Fresnel
+node	0	From NDC
+node	1	From Polar
+node	1	Front Face
+node	1	Full Body IK
+node	1	Full Body IK Configure Targets
+node	1	Function
+node	1	Fur
+node	1	Fur Guide Global Variables
+node	1	Fur Guide Output Variables and Parameters
+node	1	Fur Procedural
+node	1	Fur Skin Global Variables
+node	1	Fur Skin Output Variables and Parameters
+node	1	Furrows
+node	1	Fuse
+node	1	Fuzzy And
+node	0	Fuzzy Defuzz
+node	1	Fuzzy Inference
+node	1	Fuzzy Inference Mirror
+node	1	Fuzzy Input
+node	1	Fuzzy Logic Obstacle Avoidance
+node	1	Fuzzy Not
+node	1	Fuzzy Obstacle Sense
+node	1	Fuzzy Or
+node	1	Fuzzy State Transition
+node	0	Gaea Terrain Color Visualizer
+node	0	Gaea Terrain Processor
+node	1	Gain
+node	1	Gamepad
+node	1	Gamma
+node	1	Gas Adaptive Viscosity
+node	0	Gas Advect
+node	0	Gas Advect CL
+node	0	Gas Advect Field
+node	1	Gas Analysis
+node	1	Gas Attribute Swap
+node	1	Gas Axis Force
+node	1	Gas Blend Density
+node	1	Gas Blur
+node	1	Gas Build Collision Mask
+node	1	Gas Build Collision Mask From Pieces
+node	1	Gas Build Occupancy Mask
+node	1	Gas Build Relationship Mask
+node	1	Gas Buoyancy
+node	1	Gas Burn
+node	1	Gas Calculate
+node	1	Gas Collision Detect
+node	1	Gas Combustion
+node	0	Gas Convex Clip SDF
+node	1	Gas Correct By Markers
+node	1	Gas Cross
+node	1	Gas Curve Force
+node	1	Gas Damp
+node	1	Gas Diffuse
+node	1	Gas Dissipate
+node	1	Gas Disturb
+node	1	Gas Disturbance
+node	1	Gas Each Data Solver
+node	1	Gas Embed Fluid
+node	1	Gas Enforce Boundary
+node	1	Gas Equalize Density
+node	1	Gas Equalize Volume
+node	1	Gas Error
+node	1	Gas External Forces
+node	1	Gas Extrapolate
+node	1	Gas Feather Field
+node	1	Gas Feedback
+node	1	Gas Fetch Fields to Embed
+node	1	Gas Field to Particle
+node	0	Gas Field VOP
+node	0	Gas Field Wrangle
+node	1	Gas Filter Hourglass Modes
+node	0	Gas Geometry Defragment
+node	0	Gas Geometry to SDF
+node	1	Gas Geometry/Option Transfer
+node	1	Gas Guiding Volume
+node	1	Gas Impact to Attributes
+node	1	Gas Integrate Shallow Water Equations
+node	1	Gas Integrator
+node	0	Gas Interleave Solver
+node	1	Gas Intermittent Solve
+node	1	Gas Limit
+node	1	Gas Limit Particles
+node	1	Gas Linear Combination
+node	1	Gas Local Sharpen
+node	1	Gas Lookup
+node	1	Gas Match Field
+node	1	Gas Net Fetch Data
+node	1	Gas Net Field Border Exchange
+node	1	Gas Net Field Slice Exchange
+node	1	Gas Net Slice Balance
+node	1	Gas Net Slice Exchange
+node	0	Gas OpenCL
+node	0	Gas OpenCL Enforce Boundary
+node	0	Gas OpenCL Merge VDB
+node	1	Gas Particle Count
+node	1	Gas Particle Fluid Density CL
+node	1	Gas Particle Fluid Forces CL
+node	1	Gas Particle Move to Iso
+node	1	Gas Particle Separate
+node	1	Gas Particle to Field
+node	0	Gas Particle to SDF
+node	1	Gas Project Non Divergent
+node	1	Gas Project Non Divergent Adaptive
+node	0	Gas Project Non Divergent Multigrid
+node	1	Gas Project Non Divergent Variational
+node	1	Gas Reduce
+node	1	Gas Reduce Local
+node	0	Gas Reinitialize SDF
+node	0	Gas Remap
+node	1	Gas Repeat Solver
+node	1	Gas Reset Inactive
+node	1	Gas Resize Field
+node	1	Gas Resize Fluid Dynamic
+node	1	Gas Rest
+node	1	Gas Sand Forces
+node	0	Gas SDF to Fog
+node	1	Gas Seed Fluid Particles
+node	1	Gas Seed Markers
+node	1	Gas Seed Particles
+node	1	Gas Seed Volume
+node	1	Gas Shred
+node	1	Gas Slice To Index Field
+node	1	Gas Stick On Collision
+node	1	Gas Strain Forces
+node	1	Gas Strain Integrate
+node	0	Gas SubStep
+node	1	Gas Surface Snap
+node	1	Gas Surface Tension
+node	1	Gas Synchronize Fields
+node	1	Gas Target Force
+node	1	Gas Temperature Update
+node	1	Gas Turbulence
+node	1	Gas Up Res
+node	1	Gas Velocity Scale
+node	1	Gas Velocity Stretch
+node	1	Gas Viscosity
+node	1	Gas Volume Ramp
+node	1	Gas Vortex Boost
+node	1	Gas Vortex Confinement
+node	1	Gas Vortex Equalizer
+node	0	Gas Vorticle Forces
+node	0	Gas Vorticle Geometry
+node	0	Gas Vorticle Recycle
+node	1	Gas Wavelets
+node	1	Gas Wind
+node	1	Gather Loop
+node	1	Gaussian Random
+node	1	Gaussian Random UV
+node	1	General Fresnel
+node	1	Generic Generator
+node	1	Generic Shader
+node	0	Geokey
+node	1	Geometry
+node	1	Geometry Attribute from Layer
+node	1	Geometry Clip Sequence
+node	1	Geometry Color
+node	1	Geometry Copy
+node	1	Geometry Import
+node	1	Geometry Light
+node	1	Geometry Raw
+node	1	Geometry Sequence
+node	0	Geometry Subset VOP
+node	1	Geometry to Adjacency
+node	1	Geometry to Layer
+node	0	Geometry VOP
+node	0	Geometry VOP Global Parameters
+node	0	Geometry VOP Output
+node	0	Geometry Wrangle
+node	1	Gesture
+node	1	Get Array Element
+node	1	Get Attribute
+node	1	Get Blur P
+node	0	Get BSDF Albedo
+node	1	Get Channel Attribute
+node	1	Get Channel Transform
+node	1	Get Channel Value
+node	1	Get Channel Value by Name
+node	0	Get CHOP Channels
+node	1	Get Descendant Transforms
+node	1	Get Dictionary Element
+node	0	Get FBIK Attributes
+node	0	Get Full Body COM
+node	1	Get Joint Chain Axes
+node	1	Get Layer Export
+node	1	Get Local Space
+node	1	Get Matrix Component
+node	0	Get Matrix2 Component
+node	0	Get Matrix3 Component
+node	1	Get Object Transform
+node	1	Get Parent
+node	1	Get Parent Space
+node	1	Get Parent Transform
+node	1	Get Point Transform
+node	1	Get Point Transforms
+node	1	Get Primitive ID
+node	0	Get PTexture ID
+node	1	Get Vector Component
+node	0	Get Vector2 Component
+node	0	Get Vector4 Component
+node	1	Get World Space
+node	1	Gingham Checks
+node	1	Global Variables
+node	1	Glow
+node	0	GLTF
+node	0	GLTF Animation Import
+node	0	GLTF Character
+node	0	GLTF Character Import
+node	0	glTF Hierarchy
+node	0	GLTF Skin Import
+node	1	Glue Cluster
+node	1	Glue Constraint Relationship
+node	1	Gradient
+node	1	Gradient 3D
+node	1	Graft Branches
+node	1	Graft Stages
+node	1	Grain
+node	1	Grain Source
+node	1	Graph Color
+node	1	Gravity Force
+node	1	Grid
+node	1	Groom Blend
+node	1	Groom Fetch
+node	1	Groom Merge
+node	1	Groom Pack
+node	1	Groom Switch
+node	1	Groom Unpack
+node	1	Ground Plane
+node	1	Group
+node	1	Group by Lasso
+node	1	Group by Range
+node	1	Group Combine
+node	1	Group Copy
+node	1	Group Create
+node	1	Group Delete
+node	1	Group Expand
+node	1	Group Expression
+node	1	Group Find Path
+node	1	Group from Attribute Boundary
+node	1	Group Invert
+node	1	Group Joints
+node	1	Group Paint
+node	1	Group Promote
+node	1	Group Relationship
+node	1	Group Rename
+node	1	Group Transfer
+node	1	Groups from Name
+node	1	Grunge Aurora
+node	1	Grunge Bark Strips
+node	1	Grunge Birch Bark
+node	1	Grunge Drips
+node	1	Grunge Galvanized Steel
+node	1	Grunge Layered Noise
+node	1	Grunge Leaking Streaks
+node	1	Grunge Moisture
+node	1	Grunge Mold Spots
+node	1	Grunge Pine Bark
+node	1	Grunge Rust
+node	1	Grunge Rusty Surface
+node	1	Grunge Sheets
+node	1	Grunge Wipe Trails
+node	0	Guide Advect
+node	1	Guide Clump Center
+node	0	Guide Collide With VDB
+node	1	Guide Deform
+node	1	Guide Draw
+node	1	Guide Fill
+node	1	Guide Find Strays
+node	1	Guide Groom
+node	1	Guide Group
+node	1	Guide Initialize
+node	1	Guide Interpolation Mesh
+node	1	Guide Mask
+node	1	Guide Partition
+node	1	Guide Process
+node	1	Guide Reduce
+node	1	Guide Simulate
+node	1	Guide Skin Attribute Lookup
+node	1	Guide Surface
+node	1	Guide Tangent Space
+node	1	Guide Transfer
+node	1	Guide Utility
+node	1	Guide Volume
+node	1	Hair Card Generate
+node	1	Hair Card Texture Example
+node	1	Hair Clump
+node	1	Hair Generate
+node	1	Hair Growth Field
+node	1	Hair Normal
+node	1	Hair Shader
+node	1	Hair Shader Core
+node	1	Handle
+node	1	Hard Constraint Relationship
+node	1	Has Input
+node	1	Has Metadata
+node	0	HDA Dynamic Payload
+node	0	HDA Processor
+node	1	Heat Distort
+node	1	Heat Distort by Layer
+node	1	Heat Geodesic
+node	1	Height to Ambient Occlusion
+node	0	Height to Caustics
+node	1	Height to Normal
+node	1	Height to Shadow
+node	0	HeightField
+node	0	HeightField Blur
+node	0	HeightField Clip
+node	0	HeightField Copy Layer
+node	0	HeightField Crop
+node	0	HeightField Cutout by Geometry
+node	0	HeightField Deform
+node	0	HeightField Distort by Layer
+node	0	HeightField Distort by Noise
+node	0	HeightField Draw Mask
+node	0	HeightField Erode
+node	0	HeightField Erode Hydro
+node	0	HeightField Erode Precipitation
+node	0	HeightField Erode Thermal
+node	0	HeightField File
+node	0	HeightField Flatten
+node	0	HeightField Flow Field
+node	0	HeightField Isolate Layer
+node	0	HeightField Layer
+node	0	HeightField Layer Clear
+node	0	HeightField Layer Properties
+node	0	HeightField Mask by Feature
+node	0	HeightField Mask by Geometry
+node	0	HeightField Mask by Occlusion
+node	0	HeightField Noise
+node	0	HeightField Output
+node	0	HeightField Paint
+node	0	HeightField Patch
+node	0	HeightField Pattern
+node	0	HeightField Project
+node	0	HeightField Quick Shade
+node	0	HeightField Remap
+node	0	HeightField Resample
+node	0	HeightField Scatter
+node	0	HeightField Slump
+node	0	HeightField Strata
+node	0	HeightField Terrace
+node	0	HeightField Tile Split
+node	0	HeightField to Mono
+node	0	HeightField Transform
+node	0	HeightField Transform 2D
+node	0	HeightField Transform 3D
+node	0	HeightField Visualize
+node	0	Hermite Curves
+node	1	Hex Tile
+node	1	High-Low Noise
+node	1	Histogram
+node	1	Hold
+node	1	Hole
+node	0	Houdini Block Begin
+node	0	Houdini Engine Procedural
+node	0	Houdini Engine Procedural: Curve Generate
+node	0	Houdini Engine Procedural: Point Generate
+node	0	Houdini Procedural: Crowd
+node	0	Houdini Procedural: Feather
+node	0	Houdini Procedural: Hair
+node	0	Houdini Procedural: Ocean
+node	0	Houdini Procedural: RBD
+node	0	HQueue Render
+node	0	HQueue Scheduler
+node	0	HQueue Simulation
+node	0	HSV
+node	0	HSV Adjust
+node	0	HSV to RGB
+node	1	Hue Shift
+node	0	HueCurve
+node	1	Husk Image Metadata
+node	1	Hyperbolic Tile
+node	1	ID to Mask
+node	1	ID to Mono
+node	0	ID to RGB
+node	0	ID to SDF
+node	1	Identity
+node	1	If Connected
+node	1	IK Chains
+node	1	IK Solver
+node	0	IKSolver
+node	1	Illegal Pixel
+node	0	Illuminance Loop
+node	1	Illuminate Construct
+node	1	Image
+node	1	Image 3D Iso-Texture Procedural
+node	1	Image 3D Volume Procedural
+node	1	Image Filter
+node	0	ImageMagick
+node	1	Impact Analysis
+node	1	Implicit Surface
+node	1	Implicit Surface Convert
+node	1	Implicit Surface Doctor
+node	1	Implicit Surface Evaluate
+node	1	Implicit Surface Operation
+node	1	Implicit Surface Slice
+node	1	Implicit Surface Velocity
+node	1	Import Attribute
+node	1	Import Detail Attribute
+node	1	Import Displacement Variable
+node	1	Import Light Variable
+node	1	Import Point Attribute
+node	1	Import Primitive Attribute
+node	1	Import Surface Variable
+node	1	Import Value
+node	1	Import Vertex Attribute
+node	0	Importance Remap
+node	1	Impulse Force
+node	1	In Group
+node	1	In Process Scheduler
+node	1	Index Field
+node	1	Index Field Visualization
+node	1	Indirect Diffuse
+node	1	Indirect Light
+node	1	Indirect Lighting
+node	1	Inflate
+node	1	Initial Overlap Relationship
+node	1	Inline Code
+node	0	Inline USD
+node	1	Input
+node	1	Insertion Point
+node	1	Inside
+node	1	Instance
+node	0	Instance with Hscript Procedural
+node	1	Instanced Objects
+node	1	Intangible Value
+node	1	Integer to Float
+node	1	Integer to Vector
+node	1	Integrate Volume
+node	0	Interleave
+node	1	Interpolate
+node	1	Intersect
+node	1	Intersect All
+node	1	Intersection Analysis
+node	1	Intersection Stitch
+node	0	InverseKin
+node	1	Invert
+node	1	Invoke
+node	1	Invoke Block
+node	1	Invoke Compiled Block
+node	1	Invoke Compiled Graph
+node	1	Invoke Geometry
+node	1	Irradiance
+node	1	Is Alphabetic
+node	1	Is Connected
+node	1	Is Digit
+node	1	Is Finite
+node	1	Is Fog Ray
+node	1	Is Front Face
+node	0	Is NaN
+node	1	Is Shadow Ray
+node	1	Isolate Scene
+node	0	IsoOffset
+node	1	Jiggle
+node	0	Jittered Hair Normal
+node	1	Join
+node	1	Join Strings
+node	1	Joint Angle
+node	0	Joint Capture Biharmonic
+node	1	Joint Capture Paint
+node	1	Joint Capture Proximity
+node	1	Joint Deform
+node	0	JSON Input
+node	0	JSON Output
+node	1	Julia Fractal
+node	0	Karma
+node	0	Karma 2D Derivatives
+node	0	Karma Ambient Occlusion
+node	0	Karma AOV
+node	0	Karma Background Plate
+node	0	Karma Blocker Light Filter
+node	0	Karma Camera Falloff
+node	0	Karma Cryptomatte
+node	0	Karma Curvature
+node	0	Karma Distance
+node	0	Karma Fog Box
+node	0	Karma Fur
+node	0	Karma Hair
+node	0	Karma Hex-Tiled Texture
+node	0	Karma Hex-Tiled Triplanar
+node	0	Karma Light Filter Attenuation
+node	0	Karma Light Filter Barndoor
+node	0	Karma Light Filter Gel
+node	0	Karma Light Filter Gobo
+node	0	Karma Light Filter Projection
+node	0	Karma Material Properties
+node	0	Karma Melanin
+node	0	Karma OCIO Color Transform
+node	0	Karma Physical Lens
+node	0	Karma Physical Lens Core
+node	0	Karma Physical Sky
+node	0	Karma Point Read
+node	0	Karma Pyro Fire Color
+node	0	Karma Pyro Fire Emission
+node	0	Karma Pyro Scatter Color
+node	0	Karma Pyro Scatter Emission
+node	0	Karma Pyro Shader
+node	0	Karma Pyro Smoke Color
+node	0	Karma Pyro Volume Mask
+node	0	Karma Ramp Const
+node	0	Karma Ray Import
+node	0	Karma Ray Switch
+node	0	Karma Render Products
+node	0	Karma Render Settings
+node	0	Karma Room Lens
+node	0	Karma Room Map
+node	0	Karma Rounded Edge
+node	0	Karma Shadow Catcher
+node	0	Karma Sky Atmosphere
+node	0	Karma Sky Dome Light
+node	0	Karma ST Derivatives
+node	0	Karma Standard Render Vars
+node	0	Karma Tangent Rotate
+node	0	Karma Texture Baker
+node	0	Karma UV Lens
+node	0	Karma Volume
+node	0	Karma Voronoi Noise 2D
+node	0	Karma Voronoi Noise 3D
+node	0	Karma Whitewater
+node	0	Kelvin Wakes Deformer
+node	1	Keyboard
+node	1	Knit
+node	0	Kuwahara Filter
+node	1	L-System
+node	1	Labs 2D Wave Function Collapse
+node	0	Labs 2D WaveFunctionCollapse
+node	1	Labs 3D Facebook Image
+node	0	Labs AliceVision Photogrammetry
+node	1	Labs Align and Distribute
+node	1	Labs Archive Project
+node	1	Labs Attribute Import
+node	1	Labs Attribute Normalize Float
+node	1	Labs Attribute Normalize Vector
+node	1	Labs Attribute Value Replace
+node	1	Labs Auto UV
+node	1	Labs Automatic Trim Texture
+node	1	Labs AV Analyze Images
+node	1	Labs AV Depth Map
+node	1	Labs AV Initialize
+node	1	Labs AV Meshing
+node	1	Labs AV Photogrammetry
+node	1	Labs AV Structure from Motion
+node	1	Labs AV Texturing
+node	1	Labs Biome Attributes Evolve
+node	1	Labs Biome Attributes to Terrain
+node	1	Labs Biome Curve Label
+node	1	Labs Biome Define
+node	1	Labs Biome Definitions File
+node	1	Labs Biome Plant Define
+node	1	Labs Biome Plant Definitions File
+node	1	Labs Biome Plant Scatter
+node	1	Labs Biome Plant Scatter Import
+node	1	Labs Biome Region Assign
+node	0	Labs Blackbody
+node	1	Labs Boolean Curve
+node	1	Labs Box Clip
+node	0	Labs Boxcutter
+node	1	Labs Building from Patterns
+node	1	Labs Building Generator
+node	1	Labs Building Generator Utility
+node	1	Labs Cable Generator
+node	1	Labs Calculate Slope
+node	1	Labs Calculate Thickness
+node	1	Labs Calculate UV Distortion
+node	1	Labs Capsule
+node	1	Labs Chaotic Shapes
+node	1	Labs Clean Seams
+node	1	Labs Cluster Refine
+node	1	Labs Color Blend
+node	0	Labs Concatenate Text
+node	1	Labs Connect Polygon Neighbours
+node	1	Labs Connectivity and Segmentation
+node	1	Labs Cook with Timeout
+node	0	Labs Coord Swizzle Quaternion
+node	0	Labs Coord Swizzle Vector
+node	0	Labs CSV Exporter
+node	1	Labs Curve Branches
+node	0	Labs Curve Resample by Density
+node	1	Labs Cut Geometry to Partitions
+node	1	Labs Cylinder
+node	1	Labs Cylinder Generator
+node	1	Labs Data Diff
+node	1	Labs Decal Projector
+node	1	Labs Delete Mismatched Attributes and Groups
+node	1	Labs Delete Small Parts
+node	1	Labs Delight
+node	0	Labs DeMosaic
+node	1	Labs Destruction Cleanup
+node	1	Labs Detail Mesh
+node	1	Labs Dirt Skirt
+node	1	Labs Disc
+node	1	Labs Disc Generator
+node	1	Labs Dissolve Flat Edges
+node	1	Labs Distance From Border
+node	1	Labs Edge Color
+node	1	Labs Edge Damage
+node	1	Labs Edge Group To Curve
+node	1	Labs Edge Smooth
+node	0	Labs Exoside QuadRemesher
+node	0	Labs Export UV Wireframe
+node	1	Labs Extract Borders
+node	1	Labs Extract Filename
+node	1	Labs Extract Image Metadata
+node	1	Labs Extract Silhouette
+node	1	Labs Fast Gaussian Curvature
+node	0	Labs Fast Group Unshared
+node	0	Labs Fast Remesh
+node	0	Labs FBX Archive Import
+node	1	Labs File Cache
+node	1	Labs File Cache Filter
+node	0	Labs File Cache Partitioner
+node	1	Labs Filter by Value
+node	1	Labs Fire Presets
+node	0	Labs Flipbook Textures
+node	0	Labs Flowmap
+node	0	Labs Flowmap Distort
+node	0	Labs Flowmap Guide
+node	0	Labs Flowmap Obstacle
+node	0	Labs Flowmap to Color
+node	0	Labs Flowmap Visualize
+node	0	Labs Gaea Tor Processor
+node	0	Labs GameRes
+node	1	Labs Games Baker
+node	1	Labs Gas Expand from Temperature
+node	0	Labs Gas Flamefront
+node	0	Labs Generate from Imageplanes
+node	0	Labs GoZ Export
+node	0	Labs GoZ Import
+node	1	Labs Grid Texture
+node	1	Labs Group by Attribute
+node	1	Labs Group by Measure
+node	1	Labs Group Curve Corners
+node	0	Labs HeightField Combine Masks
+node	0	Labs HeightField Insert Mask
+node	1	Labs Hexagon Grid
+node	0	Labs Houdini Icon
+node	1	Labs Impostor Camera Rig
+node	1	Labs Impostor Texture
+node	0	Labs Inside Face UVs
+node	1	Labs Instance Attributes
+node	0	Labs JSON Exporter
+node	0	Labs Karma
+node	0	Labs Karma AOVs for RenderMan Denoiser
+node	0	Labs Karma Render
+node	1	Labs Lightning
+node	0	Labs LOD Create
+node	0	Labs LOD Hierarchy
+node	1	Labs Loop Volume
+node	1	Labs Loops from Selection
+node	1	Labs Lot Subdivision
+node	1	Labs Make Loop
+node	0	Labs Mandelbulb
+node	0	Labs Mandelbulb Generator
+node	1	Labs Maps Baker
+node	1	Labs Marmoset Export
+node	0	Labs Marmoset ROP
+node	1	Labs Material to Override
+node	1	Labs Measure Curvature
+node	1	Labs Merge Small Islands
+node	1	Labs Merge Splines
+node	1	Labs Mesh Sharpen
+node	1	Labs Mesh Slice
+node	0	Labs Mesh Tiler
+node	1	Labs Min Max Average
+node	1	Labs ML CV Directory Import
+node	1	Labs ML CV Directory Variant
+node	1	Labs ML CV Dome Camera
+node	0	Labs ML CV Keypoint Metadata
+node	1	Labs ML CV Label Metadata
+node	1	Labs ML CV Promote Synth Attribute
+node	0	Labs ML CV ROP Annotation Output
+node	0	Labs ML CV ROP Synthetic Data
+node	0	Labs ML CV Synthetics Karma ROP
+node	1	Labs ML CV Texture Mask
+node	1	Labs ML CV Vector Data
+node	0	Labs ML CV Visualize Keypoints
+node	1	Labs Multi Attribute Promote
+node	1	Labs Multi Bounding Box
+node	1	Labs Name from Capture Weight
+node	0	Labs Niagara ROP
+node	1	Labs Normal Color
+node	1	Labs Normal Combine
+node	1	Labs Normal From Grayscale
+node	1	Labs Normal Invert
+node	1	Labs Normal Levels
+node	1	Labs Normal Rotate
+node	1	Labs Normalize Normal
+node	0	Labs OBJ Importer
+node	0	Labs OSM Buildings
+node	0	Labs OSM Filter
+node	0	Labs OSM Import
+node	1	Labs Path Deform
+node	0	Labs Pathfinding Global
+node	0	Labs PBR Shader
+node	0	Labs PCG Export
+node	0	Labs PDG Work-Item Import
+node	1	Labs Physical Ambient Occlusion
+node	1	Labs Physics Painter
+node	1	Labs Pick and Place
+node	1	Labs Points Grid
+node	0	Labs PolyDeform
+node	0	Labs PolyScalpel
+node	0	Labs PolySlice
+node	0	Labs PolyWire UV
+node	1	Labs Post Animation Deform
+node	1	Labs Procedural Smoke
+node	0	Labs Progressive Resample
+node	1	Labs Quad Sphere
+node	1	Labs Quad Sphere Generator
+node	0	Labs Quadrangulate
+node	1	Labs Quick Basic Tree
+node	1	Labs Quick Material
+node	1	Labs Radial Sort
+node	1	Labs Random Selection
+node	0	Labs RBD Edge Strip
+node	0	Labs RBD to FBX
+node	1	Labs Regions from Image
+node	1	Labs Remove Inside Faces
+node	1	Labs Remove UV Distortion
+node	1	Labs Render Geometry
+node	1	Labs Repair
+node	0	Labs RizomUV Optimize
+node	0	Labs RizomUV Processor
+node	0	Labs RizomUV Rectangularize
+node	0	Labs RizomUV Unwrap
+node	1	Labs Road Generator
+node	0	Labs SciFi Panels
+node	1	Labs Settlement Connections
+node	1	Labs Simple Baker
+node	0	Labs Simple Retime
+node	1	Labs Simple Rope Wrap
+node	1	Labs Simple Shapes
+node	1	Labs Sine Wave
+node	0	Labs Sketchfab
+node	0	Labs Sketchfab Output
+node	1	Labs Skinning Converter
+node	1	Labs Snow Buildup
+node	1	Labs Soften Normals
+node	1	Labs Spectral Feature Extract
+node	1	Labs Splatter
+node	1	Labs Split by Expression
+node	1	Labs Split Primitives by Normal
+node	1	Labs Static Fracture Export
+node	1	Labs Straight Skeleton 2D
+node	1	Labs Straight Skeleton 3D
+node	1	Labs Straighten
+node	1	Labs Substance Archive
+node	1	Labs Substance Material
+node	0	Labs Superformula Shapes
+node	1	Labs Terrain Analysis
+node	1	Labs Terrain Layer Export
+node	1	Labs Terrain Layer Import
+node	1	Labs Terrain Mesh Output
+node	0	Labs Terrain Mesh ROP
+node	1	Labs Terrain Texture Output
+node	0	Labs Terrain Texture ROP
+node	1	Labs Test Geometry: Luiz
+node	1	Labs Test Geometry: Paul
+node	0	Labs Texel Density
+node	1	Labs Thicken
+node	1	Labs Toon Shader
+node	0	Labs Trace PSD File
+node	1	Labs Tree Branch Generator
+node	1	Labs Tree Branch Placer
+node	1	Labs Tree Controller
+node	1	Labs Tree Hierarchy
+node	1	Labs Tree Leaf Generator
+node	1	Labs Tree Simple Leaf
+node	1	Labs Tree Trunk Generator
+node	1	Labs Trim Texture
+node	1	Labs Trim Texture Utility
+node	0	Labs Triplanar Displace
+node	1	Labs Turntable
+node	0	Labs UDIM Tile Number
+node	1	Labs Unreal Groom Export
+node	1	Labs Unreal Pivot Painter
+node	0	Labs Unreal PivotPainter
+node	1	Labs Unreal Spline
+node	1	Labs UV Grid Texture
+node	1	Labs UV Remove Overlap
+node	1	Labs UV Transfer
+node	0	Labs UV Unitize
+node	1	Labs UV Unwrap Cylinder
+node	1	Labs UV Visualize
+node	1	Labs Validate Geometry Type
+node	0	Labs VDB Transform Properties
+node	1	Labs Vector Field Export
+node	1	Labs Vertex Animation Textures
+node	1	Labs View Vertex Order
+node	1	Labs Visualize Vector
+node	1	Labs Volume Adjust Look
+node	0	Labs VolumeTexture Export
+node	1	Labs Wang Tiles Decoder
+node	1	Labs Wang Tiles Sample
+node	1	Labs Wedge
+node	0	Labs WFC Initialize Grid
+node	0	Labs WFC Sample Paint
+node	0	Labs Worldcomposition Prepare
+node	0	Labs XYZ Pointcloud Exporter
+node	0	Labs ZibraVDB Compress
+node	0	Labs ZibraVDB Decompress
+node	0	Labs ZibraVDB File Cache
+node	0	Labs ZibraVDB Import
+node	1	Lag
+node	1	Lambert
+node	1	Laplacian
+node	1	Lattice Deform
+node	1	Lattice from Volume
+node	1	Layer
+node	1	Layer Break
+node	1	Layer Composite
+node	1	Layer Export
+node	1	Layer from Attribute
+node	1	Layer from Curves
+node	0	Layer from VDB
+node	1	Layer Merge
+node	1	Layer Mix
+node	1	Layer Pack
+node	1	Layer Properties
+node	1	Layer Property Copy
+node	1	Layer Property Create
+node	1	Layer Property Delete
+node	1	Layer Replace
+node	1	Layer to Geometry
+node	1	Layer to Points
+node	0	Layer to VDB Leaf Points
+node	1	Layer Unpack
+node	1	Length
+node	1	Lens Bokeh
+node	1	Lens Chromatic Aberration
+node	1	Lens Coordinates
+node	1	Lens Distort
+node	0	Lens OpenCV Distort
+node	1	Lens Parameters
+node	1	Lens Rolling Shutter
+node	1	Lens Shutter Curve
+node	1	Levels
+node	1	Lidar Import
+node	1	Light
+node	1	Light Filter Library
+node	1	Light Linker
+node	1	Light Mixer
+node	1	Light Template
+node	1	Lighting
+node	1	Lighting Model
+node	1	Limit
+node	1	Limits
+node	1	Line
+node	1	Linear Solver
+node	1	Link to Source Object
+node	1	Live Render
+node	1	Live Video
+node	1	Load Layer For Editing
+node	1	Local Scheduler
+node	1	Loft Payload Info
+node	1	Logarithm
+node	1	Logic
+node	1	Look At
+node	1	Look At Constraint
+node	1	Lookup
+node	0	LOP Import
+node	0	LOP Import Camera
+node	0	LOP Network
+node	0	LPE Tag
+node	0	Lumakey
+node	0	LumaMatte
+node	1	Luminance
+node	1	Magnet
+node	1	Magnet Force
+node	1	Make Directory
+node	1	Make Instance Transform
+node	1	Make Space Transform
+node	1	Make Texture
+node	1	Make Transform
+node	1	Mandelbrot Set
+node	0	Mantra
+node	0	Mantra Archive
+node	1	Map Point
+node	1	Map Points
+node	1	Mask
+node	1	Mask by Feature
+node	1	Mask Combine
+node	1	Mask Field
+node	1	Mask from Bounds
+node	1	Mask from Curves
+node	0	MatCap Shader
+node	1	Match Axis
+node	1	Match Camera
+node	1	Match Size
+node	1	Match Topology
+node	0	Match UDIM
+node	1	Material
+node	1	Material Library
+node	1	Material Linker
+node	1	Material Network
+node	1	Material Variation
+node	1	Math
+node	1	Matrix Field
+node	1	Matrix Field Visualization
+node	1	Matrix to Float
+node	0	Matrix to Vector4
+node	0	Matrix2 to Float
+node	0	Matrix2 to Matrix3
+node	0	Matrix2 to Matrix4
+node	0	Matrix2 to Vector2
+node	0	Matrix3 to Float
+node	0	Matrix3 to Matrix2
+node	0	Matrix3 to Matrix4
+node	0	Matrix3 to Quaternion
+node	0	Matrix3 to Vector
+node	0	Matrix4 to Matrix2
+node	0	Matrix4 to Matrix3
+node	1	Matte
+node	1	Max
+node	1	Max Vector Component
+node	1	Maximum
+node	1	Maya Block Begin
+node	0	MDD
+node	0	MDD Point Cache
+node	1	Measure
+node	1	Measure Thickness
+node	1	Median
+node	1	Merge
+node	1	Merge Packed
+node	0	Merge PointInstancers
+node	1	Mesh
+node	1	Meta-Loop Import
+node	1	Meta-Loop Next
+node	1	Meta-Loop Start
+node	0	Metaball
+node	0	Metaball Attribute
+node	0	Metaball Density
+node	0	Metaball Space
+node	0	Metaball Weight
+node	1	Metadata
+node	0	MetaGroups
+node	1	Method Call
+node	0	Method Subnetwork
+node	1	Microphone
+node	0	MIDI In
+node	0	MIDI Out
+node	1	Min
+node	1	Min Vector Component
+node	1	Minimum
+node	1	Minimum Position
+node	1	Mirror
+node	1	Mix
+node	1	ML Attribute Generate
+node	1	ML Computer Vision Inference
+node	1	ML Deform
+node	1	ML Example
+node	1	ML Example Decompose
+node	1	ML Example Import
+node	1	ML Example Partition
+node	1	ML Example Raw
+node	1	ML Extract Example
+node	0	ML Pose Deserialize
+node	1	ML Pose Generate
+node	0	ML Pose Serialize
+node	0	ML Preprocess Computer Vision
+node	0	ML Preprocess GSplats
+node	0	ML Preprocess OIDN
+node	1	ML Regression Inference
+node	1	ML Regression Kernel
+node	1	ML Regression Linear
+node	1	ML Regression Proximity
+node	1	ML Train Computer Vision
+node	0	ML Train GSplats
+node	1	ML Train Neural Cellular Automata
+node	0	ML Train OIDN
+node	1	ML Train Regression
+node	1	ML Train Style Transfer
+node	1	ML Volume Tile Component
+node	1	ML Volume Tile Inference
+node	0	ML Volume Upres
+node	0	Mocap Acclaim
+node	0	Mocap Biped 1
+node	0	Mocap Biped 2
+node	0	Mocap Biped 3
+node	0	Mocap Import
+node	0	Mocap Stream
+node	1	Modify Data
+node	1	Modify Paths
+node	1	Modify Point Instances
+node	1	Modulo
+node	1	Mono
+node	0	Mono to HeightField
+node	1	Mono to ID
+node	0	Mono to RGB
+node	0	Mono to RGBA
+node	0	Mono to SDF
+node	1	Mosaic
+node	1	Motion
+node	1	Motion Blur
+node	1	Motion Mixer
+node	1	Motion Mixer Fetch
+node	0	MotionClip
+node	0	MotionClip Blend
+node	0	MotionClip Cycle
+node	0	MotionClip Evaluate
+node	0	MotionClip Extract
+node	0	MotionClip Extract Key Poses
+node	0	MotionClip Extract Locomotion
+node	0	MotionClip Pose Delete
+node	0	MotionClip Pose Insert
+node	0	MotionClip Retime
+node	0	MotionClip Sequence
+node	0	MotionClip Update
+node	1	Mountain
+node	1	Mouse
+node	0	Mouse3D
+node	0	MPM Collider
+node	0	MPM Container
+node	0	MPM Debris Source
+node	0	MPM Deform Pieces
+node	0	MPM Post-Fracture
+node	0	MPM Solver
+node	0	MPM Source
+node	0	MPM Surface
+node	0	MtlX Absorption Vdf
+node	0	MtlX Absval
+node	0	MtlX Acescg to Lin Rec709
+node	0	MtlX Acos
+node	0	MtlX Add
+node	0	MtlX Adjust as HSV
+node	0	MtlX Adobergb to Lin Rec709
+node	0	MtlX And
+node	0	MtlX Anisotropic Vdf
+node	0	MtlX Artistic Ior
+node	0	MtlX Asin
+node	0	MtlX Atan2
+node	0	MtlX Bias
+node	0	MtlX Bitangent
+node	0	MtlX Blackbody
+node	0	MtlX Blur
+node	0	MtlX Bump
+node	0	MtlX Burley Diffuse Bsdf
+node	0	MtlX Burn
+node	0	MtlX Ceil
+node	0	MtlX Cell Noise 2D
+node	0	MtlX Cell Noise 3D
+node	0	MtlX Checkerboard
+node	0	MtlX Chiang Hair Absorption From Color
+node	0	MtlX Chiang Hair Bsdf
+node	0	MtlX Chiang Hair Roughness
+node	0	MtlX Circle
+node	0	MtlX Circles2D
+node	0	MtlX Clamp
+node	0	MtlX Cloverleaf
+node	0	MtlX Color Correct
+node	0	MtlX Color Cubic Ramp
+node	0	MtlX Color Ramp
+node	0	MtlX Combine2
+node	0	MtlX Combine3
+node	0	MtlX Combine4
+node	0	MtlX Complement
+node	0	MtlX Complement Color
+node	0	MtlX Conductor Bsdf
+node	0	MtlX Conical Edf
+node	0	MtlX Constant
+node	0	MtlX Contrast
+node	0	MtlX Convert
+node	0	MtlX Cos
+node	0	MtlX Create Matrix
+node	0	MtlX Cross Product
+node	0	MtlX Crosshatch
+node	0	MtlX Deon Hair Absorption From Melanin
+node	0	MtlX Determinant
+node	0	MtlX Dielectric Bsdf
+node	0	MtlX Difference
+node	0	MtlX Directional Light
+node	0	MtlX Disjoint Over
+node	0	MtlX Disney Principled
+node	0	MtlX Displacement
+node	0	MtlX Distance
+node	0	MtlX Divide
+node	0	MtlX Dodge
+node	0	MtlX Dot
+node	0	MtlX Dot Product
+node	0	MtlX Exp
+node	0	MtlX Extract
+node	0	MtlX Facing Ratio
+node	0	MtlX Flake2D
+node	0	MtlX Flake3D
+node	0	MtlX Float Cubic Ramp
+node	0	MtlX Float Ramp
+node	0	MtlX Floor
+node	0	MtlX Fract
+node	0	MtlX Fractal2D
+node	0	MtlX Fractal3D
+node	0	MtlX Frame
+node	0	MtlX G18 Rec709 to Lin Rec709
+node	0	MtlX G22 Ap1 to Lin Rec709
+node	0	MtlX G22 Rec709 to Lin Rec709
+node	0	MtlX Gain
+node	0	MtlX Generalized Schlick Bsdf
+node	0	MtlX Generalized Schlick Edf
+node	0	MtlX Geometry Color
+node	0	MtlX Geometry Property Uniform Value
+node	0	MtlX Geometry Property Value
+node	0	MtlX Glossiness Anisotropy
+node	0	MtlX glTF Anisotropy Image
+node	0	MtlX glTF Colorimage
+node	0	MtlX glTF Image
+node	0	MtlX glTF Iridescence Thickness
+node	0	MtlX glTF Material
+node	0	MtlX glTF Normalmap
+node	0	MtlX glTF PBR
+node	0	MtlX Gooch Shade
+node	0	MtlX Grid
+node	0	MtlX Hcatmullrom
+node	0	MtlX Height to Normal
+node	0	MtlX Hex Tiled Image
+node	0	MtlX Hex Tiled Normal Map
+node	0	MtlX Hexagon
+node	0	MtlX Hinvlinear
+node	0	MtlX HSV to RGB
+node	0	MtlX Huniformcubic
+node	0	MtlX Huniformramp
+node	0	MtlX If Equal
+node	0	MtlX If Greater
+node	0	MtlX If Greater or Equal
+node	0	MtlX Image
+node	0	MtlX In
+node	0	MtlX Inside
+node	0	MtlX Invert
+node	0	MtlX Invert Matrix
+node	0	MtlX Lat Long Image
+node	0	MtlX Layer
+node	0	MtlX Light
+node	0	MtlX Lin Adobergb to Lin Rec709
+node	0	MtlX Lin Displayp3 to Lin Rec709
+node	0	MtlX Line
+node	0	MtlX Ln
+node	0	MtlX Luminance
+node	0	MtlX Magnitude
+node	0	MtlX Mask
+node	0	MtlX Matte
+node	0	MtlX Max
+node	0	MtlX Measured Edf
+node	0	MtlX Min
+node	0	MtlX Minus
+node	0	MtlX Mix
+node	0	MtlX Modulo
+node	0	MtlX Multiply
+node	0	MtlX Noise2D
+node	0	MtlX Noise3D
+node	0	MtlX Normal
+node	0	MtlX Normal Map
+node	0	MtlX Normalize
+node	0	MtlX Not
+node	0	MtlX OpenPBR Anisotropy
+node	0	MtlX OpenPBR Surface to Standard Surface
+node	0	MtlX Or
+node	0	MtlX Oren Nayar Diffuse Bsdf
+node	0	MtlX Out
+node	0	MtlX Outside
+node	0	MtlX Over
+node	0	MtlX Overlay
+node	0	MtlX PBR Texture Set
+node	0	MtlX Place2D
+node	0	MtlX Plus
+node	0	MtlX Point Light
+node	0	MtlX Position
+node	0	MtlX Power
+node	0	MtlX Premult
+node	0	MtlX Ramp
+node	0	MtlX Ramp Gradient
+node	0	MtlX Ramp4
+node	0	MtlX Ramplr
+node	0	MtlX Ramptb
+node	0	MtlX Random Color
+node	0	MtlX Random Float
+node	0	MtlX Range
+node	0	MtlX Rec709 Display to Lin Rec709
+node	0	MtlX Reflect
+node	0	MtlX Refract
+node	0	MtlX Remap
+node	0	MtlX RGB to HSV
+node	0	MtlX Rotate2D
+node	0	MtlX Rotate3D
+node	0	MtlX Roughness Anisotropy
+node	0	MtlX Roughness Dual
+node	0	MtlX Round
+node	0	MtlX Safepower
+node	0	MtlX Saturate
+node	0	MtlX Screen
+node	0	MtlX Separate Color 3
+node	0	MtlX Separate Color 4
+node	0	MtlX Separate Vector 2
+node	0	MtlX Separate Vector 3
+node	0	MtlX Separate Vector 4
+node	0	MtlX Sheen Bsdf
+node	0	MtlX Sign
+node	0	MtlX Sin
+node	0	MtlX Smoothstep
+node	0	MtlX Splitlr
+node	0	MtlX Splittb
+node	0	MtlX Spot Light
+node	0	MtlX Sqrt
+node	0	MtlX Srgb Displayp3 to Lin Rec709
+node	0	MtlX Srgb Texture to Lin Rec709
+node	0	MtlX Standard Surface
+node	0	MtlX Standard Surface to glTF PBR
+node	0	MtlX Standard Surface to OpenPBR Surface
+node	0	MtlX Standard Surface to USD Preview Surface
+node	0	MtlX Subsurface Bsdf
+node	0	MtlX Subtract
+node	0	MtlX Surface
+node	0	MtlX Surface Material
+node	0	MtlX Surface Unlit
+node	0	MtlX Switch
+node	0	MtlX Tan
+node	0	MtlX Tangent
+node	0	MtlX Texture Coordinates
+node	0	MtlX Tiled Circles
+node	0	MtlX Tiled Cloverleafs
+node	0	MtlX Tiled Hexagons
+node	0	MtlX Tiled Image
+node	0	MtlX Time
+node	0	MtlX Transform Matrix
+node	0	MtlX Transform Normal
+node	0	MtlX Transform Point
+node	0	MtlX Transform Vector
+node	0	MtlX Translucent Bsdf
+node	0	MtlX Transpose
+node	0	MtlX Triangle Wave
+node	0	MtlX Triplanar Projection
+node	0	MtlX UDIM Offset
+node	0	MtlX UDIM Patch
+node	0	MtlX Un-Premult
+node	0	MtlX Unified Noise 2D
+node	0	MtlX Unified Noise 3D
+node	0	MtlX Uniform Edf
+node	0	MtlX USD Preview Surface
+node	0	MtlX USD Primvar Reader
+node	0	MtlX USD Transform 2D
+node	0	MtlX USD UV Texture
+node	0	MtlX View Direction
+node	0	MtlX Volume
+node	0	MtlX Volume Material
+node	0	MtlX Worley Noise 2D
+node	0	MtlX Worley Noise 3D
+node	0	MtlX Xor
+node	1	Multi-Field Visualization
+node	1	Multiple Solver
+node	1	Multiply
+node	1	Multiply Add Constant
+node	1	Multiply Constant
+node	1	Muscle Adjust Volume
+node	1	Muscle Auto Tension Lines
+node	1	Muscle Constraint Properties Otis
+node	0	Muscle Constraint Properties Vellum
+node	1	Muscle Deform
+node	0	Muscle Deintersect
+node	1	Muscle Flex
+node	1	Muscle ID
+node	1	Muscle Merge
+node	1	Muscle Mirror
+node	1	Muscle Paint
+node	0	Muscle Preroll
+node	1	Muscle Properties Otis
+node	0	Muscle Properties Vellum
+node	1	Muscle Rig Stroke Builder
+node	1	Muscle Solidify
+node	0	Muscle Solver Vellum
+node	1	Muscle Stroke Builder
+node	1	Muscle Tension Lines
+node	1	Muscle Tension Lines Activate
+node	1	Muscle Transfer
+node	0	Muscle Update Vellum
+node	1	Name
+node	1	Near Point
+node	1	Negate
+node	1	Neighbor Search CL
+node	1	Neighbour
+node	1	Neighbour Count
+node	1	Neighbours
+node	1	Net Barrier
+node	1	Net Fetch Data
+node	1	Network
+node	1	Neural Cellular Automata Core
+node	1	Neural Cellular Automata Decode
+node	1	Neural Layer to Depth
+node	1	Neural Layer to Mask
+node	1	Neural Point Surface
+node	1	Neural Terrain Generate
+node	1	No Collider
+node	1	No Constraint Relationship
+node	1	Node Pattern
+node	1	Noise
+node	1	Noise Field
+node	1	Non-Deterministic Random
+node	1	Normal
+node	1	Normal Clamp
+node	0	Normal Falloff
+node	1	Normal to Height
+node	1	Normalize
+node	1	Not
+node	1	Nuke Block Begin
+node	1	Null
+node	0	OBJ Position
+node	1	Object
+node	1	Object Chain
+node	1	Object Merge
+node	1	Object Network
+node	1	Object Offset
+node	1	Occlusion
+node	1	Ocean Evaluate
+node	1	Ocean Foam
+node	1	Ocean Sample Layers
+node	1	Ocean Source
+node	1	Ocean Spectrum
+node	1	Ocean Waves
+node	0	OCIO Import
+node	0	OCIO Transform
+node	0	OCIO Transform View
+node	1	Offset
+node	1	Offset Transform
+node	0	ONNX Inference
+node	1	OP Notify
+node	0	OpenCL
+node	0	OpenImageIO
+node	0	OpenPBR Surface
+node	0	OpenSubdiv Face Count
+node	0	OpenSubdiv First Patch
+node	0	OpenSubdiv Limit Surface
+node	0	OpenSubdiv Lookup Face
+node	0	OpenSubdiv Lookup Patch
+node	0	OpenSubdiv Patch Count
+node	1	Or
+node	0	Oren-Nayar
+node	1	Orient
+node	1	Orient Joints
+node	1	Orientation along Curve
+node	1	Oscillations
+node	1	Oscillator
+node	0	OSL Generic Shader Builder
+node	1	Otis Muscle and Tissue Configure
+node	1	Otis Solver
+node	1	Outer Product
+node	1	Output
+node	1	Output Variables and Parameters
+node	1	Outside
+node	1	Over
+node	1	Pack
+node	1	Pack Folder
+node	1	Pack Inject
+node	1	Pack Points
+node	1	Packed Disk Properties
+node	1	Packed Folder Copy
+node	1	Packed Folder Split
+node	1	Packed Properties
+node	1	Paint 3D
+node	1	Paint Instances
+node	1	Parameter
+node	1	Parametric EQ
+node	1	Parent
+node	1	Parent Blend
+node	1	Parent Constraint
+node	1	Parent Joints
+node	1	Particle Fluid Mask
+node	1	Particle Fluid Surface
+node	1	Particle Fluid Tank
+node	1	Particle Fluid Visualization
+node	1	Particle Material Property Parameters
+node	1	Particle Trail
+node	1	Partition by Attribute
+node	1	Partition by Bounds
+node	1	Partition by Combination
+node	1	Partition by Comparison
+node	1	Partition by Expression
+node	1	Partition by Frame
+node	1	Partition by Index
+node	1	Partition by Iteration
+node	1	Partition by Node
+node	1	Partition by Range
+node	1	Partition by Tile
+node	1	Partition Objects
+node	1	Pass Filter
+node	1	Path
+node	1	Path Deform
+node	0	PathCV
+node	0	PBR Diffuse
+node	0	PBR Emission
+node	0	PBR Hair Primary Reflection
+node	0	PBR Hair Secondary Reflection
+node	0	PBR Hair Transmission
+node	0	PBR Lighting
+node	0	PBR Metallic Reflection
+node	0	PBR Non-Metallic
+node	0	PBR Single Scatter
+node	0	PBR SSS
+node	0	PBR Volume Phase Function
+node	1	Peak
+node	1	Pendulum Motion
+node	1	Perforce
+node	1	Periodic Noise
+node	1	Periodic Worley Noise
+node	0	Phasor Noise
+node	1	Phoneme
+node	1	Physical Parameters
+node	0	Physical SSS
+node	1	Physically Based Diffuse
+node	1	Physically Based Specular
+node	1	Pipe In
+node	1	Pipe Out
+node	1	Pitch
+node	1	Pixel
+node	1	Pixel Area
+node	1	Pixel Derivative
+node	0	Pixelate
+node	1	Planar Inflate
+node	1	Planar Patch
+node	1	Planar Patch from Curves
+node	1	Planar Pleat
+node	1	Planar Tiles
+node	1	Plane
+node	1	Plane Clip
+node	1	Plane Count
+node	1	Plane Exists
+node	1	Plane Index
+node	1	Plane Name
+node	1	Plane Size
+node	1	Platonic Solids
+node	1	Point Bounding Box
+node	1	Point Capture
+node	1	Point Cloud Close
+node	1	Point Cloud Export
+node	1	Point Cloud Farthest
+node	1	Point Cloud Filter
+node	1	Point Cloud Find
+node	1	Point Cloud Find Radius
+node	1	Point Cloud Import
+node	1	Point Cloud Import by Index
+node	1	Point Cloud Iso
+node	1	Point Cloud Iterate
+node	1	Point Cloud Measure
+node	1	Point Cloud Normal
+node	1	Point Cloud Num Found
+node	1	Point Cloud Open
+node	1	Point Cloud Reduce
+node	1	Point Cloud Surface
+node	0	Point Cloud Unshaded
+node	1	Point Cloud Write
+node	1	Point Collider
+node	1	Point Count
+node	1	Point Deform
+node	1	Point Delete
+node	1	Point Force
+node	1	Point Generate
+node	1	Point In Group
+node	1	Point Instance Procedural
+node	1	Point Jitter
+node	1	Point Loop
+node	1	Point Merge
+node	1	Point Position
+node	1	Point Relax
+node	1	Point Replicate
+node	1	Point Replicate Procedural
+node	1	Point Split
+node	1	Point Velocity
+node	1	Point Weld
+node	0	PointInstancer
+node	1	Points
+node	1	Points Constraint
+node	1	Points from Blobs
+node	1	Points from Volume
+node	1	Polar to UV
+node	0	PolyBevel
+node	0	PolyBevel - Old
+node	0	PolyBridge
+node	0	PolyCut
+node	0	PolyDoctor
+node	0	PolyExpand2D
+node	0	PolyExtrude
+node	0	PolyFill
+node	0	PolyFrame
+node	0	PolyHinge
+node	0	PolyLoft
+node	0	PolyPatch
+node	0	PolyPath
+node	0	PolyReduce
+node	0	PolySoup
+node	0	PolySpline
+node	0	PolySplit
+node	0	PolyWire
+node	0	POP Advect by Filaments
+node	0	POP Advect by Volumes
+node	0	POP Attract
+node	0	POP Attribute Blur
+node	0	POP Attribute from Volume
+node	0	POP Awaken
+node	0	POP Axis Force
+node	0	POP Collision Behavior
+node	0	POP Collision Detect
+node	0	POP Collision Ignore
+node	0	POP Color
+node	0	POP Curve Force
+node	0	POP Curve Incompressible Flow
+node	0	POP Drag
+node	0	POP Drag Spin
+node	0	POP Fan Cone
+node	0	POP Fireworks
+node	0	POP Float by Volumes
+node	0	POP Flock
+node	0	POP Fluid
+node	0	POP Force
+node	0	POP Grains
+node	0	POP Group
+node	0	POP Hair Internal Force
+node	0	POP Instance
+node	0	POP Interact
+node	0	POP Kill
+node	0	POP Limit
+node	0	POP Local Force
+node	0	POP Location
+node	0	POP Lookat
+node	0	POP Mask from Shadow
+node	0	POP Metaball Force
+node	0	POP Object
+node	0	POP Properties
+node	0	POP Proximity
+node	0	POP Replicate
+node	0	POP Soft Limit
+node	0	POP Solver
+node	0	POP Source
+node	0	POP Speed Limit
+node	0	POP Spin
+node	0	POP Spin by Volumes
+node	0	POP Sprite
+node	0	POP Steer Align
+node	0	POP Steer Avoid
+node	0	POP Steer Cohesion
+node	0	POP Steer Custom
+node	0	POP Steer Obstacle
+node	0	POP Steer Path
+node	0	POP Steer Seek
+node	0	POP Steer Separate
+node	0	POP Steer Solver
+node	0	POP Steer Turn Constraint
+node	0	POP Steer Wander
+node	0	POP Stream
+node	0	POP Torque
+node	0	POP Velocity
+node	0	POP VOP
+node	0	POP Wind
+node	0	POP Wind Shadow
+node	0	POP Wrangle
+node	1	Portal Light
+node	1	Pose
+node	1	Pose Difference
+node	1	Pose Scope
+node	1	Pose-Space Deform
+node	1	Pose-Space Deform Combine
+node	1	Pose-Space Edit
+node	1	Pose-Space Edit Configure
+node	1	Position
+node	1	Position Map
+node	1	Position Sample
+node	1	Power
+node	1	Pre-Transform
+node	1	Prefix Sum
+node	1	Preflight
+node	0	Premultiply
+node	0	PrePost
+node	0	PreTransform
+node	0	Preview Houdini Procedurals
+node	1	Preview Material
+node	1	Primitive
+node	1	Primitive Attribute
+node	1	Primitive Intrinsic
+node	1	Primitive Normal
+node	1	Primitive Properties
+node	1	Principal Component Analysis
+node	1	Principled Shader
+node	1	Principled Shader Core
+node	1	Print
+node	1	Project on Layer
+node	1	Projectile Motion
+node	1	Promote Layer Exports
+node	1	Properties
+node	1	Proximity
+node	1	Prune
+node	0	Pulldown
+node	1	Pulse
+node	1	Pump Relationship
+node	1	Pushup
+node	0	Pyro Activate
+node	0	Pyro Advect
+node	0	Pyro Advect by Map
+node	0	Pyro Axis Force
+node	0	Pyro Bake Volume
+node	0	Pyro Blackbody
+node	0	Pyro Block Begin
+node	0	Pyro Block End
+node	0	Pyro Build Advection Map
+node	0	Pyro Buoyancy
+node	0	Pyro Burst Source
+node	0	Pyro Collision from Shape
+node	0	Pyro Collision Shape
+node	0	Pyro Color Correct
+node	0	Pyro Color Model
+node	0	Pyro Color Volume
+node	0	Pyro Configure
+node	0	Pyro Density Volume
+node	0	Pyro Displace
+node	0	Pyro Dissipate
+node	0	Pyro Disturbance Force
+node	0	Pyro Emit from Flame
+node	0	Pyro Field
+node	0	Pyro Field Tweaks
+node	0	Pyro Field-Noise Op
+node	0	Pyro Light Ambient
+node	0	Pyro Light from Points
+node	0	Pyro Light Scatter
+node	0	Pyro Noise
+node	0	Pyro Noise Space
+node	0	Pyro Packed MipMap
+node	0	Pyro Post-Process
+node	0	Pyro Project Non-Divergent Electro Static
+node	0	Pyro Scatter from Burst
+node	0	Pyro Shader
+node	0	Pyro Shader - Classic
+node	0	Pyro Shader Core
+node	0	Pyro Solver
+node	0	Pyro Source
+node	0	Pyro Source from Layer
+node	0	Pyro Source from Points
+node	0	Pyro Source from Shape
+node	0	Pyro Source from Volume
+node	0	Pyro Source Instance
+node	0	Pyro Source Pack
+node	0	Pyro Source Shape
+node	0	Pyro Source Spread
+node	0	Pyro Spawn Sources
+node	0	Pyro Thruster Exhaust
+node	0	Pyro Trail Path
+node	0	Pyro Trail Source
+node	0	Pyro Turbulence Force
+node	0	Pyro Uniform Force
+node	0	Pyro Velocity Scale Force
+node	0	Pyro Vortex Confinement Force
+node	1	Python
+node	1	Python Block Begin
+node	0	Python Partitioner
+node	1	Python Processor
+node	1	Python Scheduler
+node	1	Python Script
+node	1	Python Snippet
+node	1	Python Virtual Environment
+node	0	Quad Remesh
+node	0	Quantize
+node	0	Quaternion
+node	0	Quaternion Conjugate
+node	0	Quaternion Distance
+node	0	Quaternion Exponential
+node	0	Quaternion Invert
+node	0	Quaternion Logarithm
+node	0	Quaternion Multiply
+node	0	Quaternion Power
+node	0	Quaternion to Angle/Axis
+node	0	Quaternion to Euler
+node	0	Quaternion to Matrix3
+node	1	Radial Blur
+node	1	Radians to Degrees
+node	1	Ragdoll Collision Shapes
+node	1	Ragdoll Run Example
+node	1	Ragdoll Solver
+node	1	Rails
+node	1	Rainbow
+node	1	Ramp
+node	1	Ramp Filter
+node	1	Ramp Parameter
+node	1	Ramps
+node	1	Random
+node	0	Random BRJ
+node	1	Random Mono
+node	0	Random RGB
+node	0	Random Sobol
+node	1	Random Value
+node	1	Range Extend
+node	1	Range Generate
+node	0	Rasterize Curves
+node	0	Rasterize Geometry
+node	0	Rasterize GSplats
+node	0	Rasterize Implicit Surface
+node	0	Rasterize Layer
+node	0	Rasterize Setup
+node	0	Rasterize Volume
+node	1	Raw Import
+node	1	Ray
+node	1	Ray Bounce Level
+node	1	Ray Bounce Weight
+node	1	Ray Hit
+node	1	Ray Import
+node	1	Ray Information
+node	1	Ray Trace
+node	0	RBD Angular Constraint
+node	0	RBD Angular Spring Constraint
+node	0	RBD Auto Freeze
+node	0	RBD Bullet Solver
+node	0	RBD Car Deform
+node	0	RBD Car Follow Path
+node	0	RBD Car Fracture
+node	0	RBD Car Rig
+node	0	RBD Car Transform
+node	0	RBD Cluster
+node	0	RBD Concrete Fracture
+node	0	RBD Cone Twist Constraint
+node	0	RBD Cone Twist Constraint Properties
+node	0	RBD Configure
+node	0	RBD Configure Object
+node	0	RBD Connected Faces
+node	0	RBD Constraint Properties
+node	0	RBD Constraints from Curves
+node	0	RBD Constraints from Lines
+node	0	RBD Constraints from Rules
+node	0	RBD Convert Constraints
+node	0	RBD Deform Pieces
+node	0	RBD Deforming to Animated
+node	0	RBD Destruction
+node	0	RBD Disconnected Faces
+node	0	RBD Exploded View
+node	0	RBD Find Instances
+node	0	RBD Fractured Object
+node	0	RBD Glass Fracture
+node	0	RBD Group Constraints
+node	0	RBD Guide
+node	0	RBD Guide Setup
+node	0	RBD Hinge Constraint
+node	0	RBD I/O
+node	0	RBD Interior Detail
+node	0	RBD Keyframe Active
+node	0	RBD Match Transforms
+node	0	RBD Material Fracture
+node	0	RBD Object
+node	0	RBD Pack
+node	0	RBD Packed Object
+node	0	RBD Paint
+node	0	RBD Pin Constraint
+node	0	RBD Point Object
+node	0	RBD Replicator
+node	0	RBD Slider Constraint
+node	0	RBD Solver
+node	0	RBD Spring Constraint
+node	0	RBD State
+node	0	RBD Transform
+node	0	RBD Unpack
+node	0	RBD Visualization
+node	0	RBD Wood Fracture
+node	1	Reaction-Diffusion Block Begin
+node	1	Reaction-Diffusion Block End
+node	1	Realistic Shoulder
+node	1	Record
+node	1	Reference
+node	1	Reference Frame Force
+node	1	Reference Image
+node	1	Refine
+node	1	Reflect
+node	1	Reflected Light
+node	0	Refract
+node	0	Refract from Height
+node	1	Refracted Light
+node	1	Regex Find
+node	1	Regex Find All
+node	1	Regex Match
+node	1	Regex Replace
+node	1	Regex Split
+node	0	Reguide
+node	1	Relative to Bounding Box
+node	1	Relative to Point Bounding Box
+node	1	Relocate
+node	0	Remap
+node	0	Remesh
+node	0	Remesh Bubbles
+node	0	Remesh to Camera
+node	0	Remesh to Grid
+node	1	Remote Graph
+node	1	Remove Point
+node	1	Remove Primitive
+node	1	Rename
+node	1	Render
+node	1	Render Geometry Settings
+node	0	Render IFD
+node	1	Render Pass
+node	1	Render Product
+node	1	Render Settings
+node	1	Render State
+node	1	Render State Information
+node	1	Render Var
+node	1	Rendering Parameters Volatile
+node	1	Reorder
+node	1	Repack
+node	1	Report Error
+node	0	Resample
+node	0	Resample Transforms
+node	1	Reshape Value
+node	1	Resolution
+node	1	Resolve Mapping Attribute
+node	1	Rest Position
+node	1	Restructure Scene Graph
+node	0	Retime
+node	0	Retime Instances
+node	1	Return
+node	1	Reverse
+node	1	Reverse Foot
+node	1	Revolve
+node	1	Rewire Vertices
+node	0	RGB to HSV
+node	0	RGB to RGBA
+node	0	RGB to UV
+node	0	RGBA to RGB
+node	0	RGBA to UV
+node	0	Rig Attribute VOP
+node	0	Rig Attribute Wrangle
+node	1	Rig Copy Transforms
+node	1	Rig Doctor
+node	1	Rig Match Pose
+node	1	Rig Mirror Pose
+node	1	Rig Pose
+node	1	Rig Python
+node	1	Rig Stash Pose
+node	1	Rigid Body Solver
+node	1	Rings
+node	1	Ripple
+node	1	Ripple Block Begin
+node	1	Ripple Block End
+node	1	Ripple Configure Object
+node	1	Ripple Object
+node	1	Ripple Solver
+node	1	Ripples
+node	1	Rivet
+node	0	RMan Shader
+node	1	Rod Material Property Parameters
+node	1	Room Map Frame
+node	0	ROP Alembic Output
+node	0	ROP Channel Output
+node	0	ROP Composite Output
+node	0	ROP FBX Animation Output
+node	0	ROP FBX Character Output
+node	0	ROP FBX Output
+node	0	ROP Fetch
+node	0	ROP File Output
+node	0	ROP Flipbook Render
+node	0	ROP Geometry Output
+node	0	ROP Geometry Raw Output
+node	0	ROP GLTF Character Output
+node	0	ROP GLTF Output
+node	0	ROP Image Output
+node	0	ROP Karma Render
+node	0	ROP Mantra Render
+node	0	ROP ML Example Raw Output
+node	0	ROP Network
+node	0	ROP OpenGL Render
+node	0	ROP Output
+node	0	ROP Output Driver
+node	0	ROP USD Output
+node	1	Rotate
+node	0	Rotate by Quaternion
+node	0	RotoShape
+node	1	Round to Integer
+node	1	Rounded Edge
+node	1	Rounded Hexes
+node	1	Rounded Stars
+node	1	Run External Program Procedural
+node	1	Sample Sphere
+node	0	SBD Constraint
+node	0	SBD Pin Constraint
+node	0	SBD Spring Constraint
+node	1	Scalar Field
+node	1	Scalar Field Visualization
+node	1	Scale
+node	1	Scales
+node	1	Scatter
+node	1	Scatter and Align
+node	1	Scatter in Texture Mask
+node	1	Scatter Instances
+node	1	Scatter on Curves
+node	1	Scatter Shapes
+node	1	Scene Character Export
+node	1	Scene Character Import
+node	1	Scene Doctor
+node	1	Scene Import
+node	1	Scope
+node	1	Screen
+node	1	Script
+node	1	Script Solver
+node	1	Sculpt
+node	0	SDF Adjust
+node	0	SDF Blend
+node	0	SDF Representation
+node	0	SDF Shape
+node	0	SDF to Mono
+node	0	SDF to RGB
+node	1	Seam Properties
+node	1	Secondary Motion
+node	1	Segment by Connectivity
+node	1	Segment by Value
+node	1	Send Email
+node	1	Separate Pieces
+node	1	Sequence
+node	1	Sequence Blend
+node	1	Service Block End
+node	1	Service Block Send
+node	1	Service Create
+node	1	Service Delete
+node	1	Service Reset
+node	1	Service Scheduler
+node	1	Service Start
+node	1	Service Stop
+node	1	Set Agent Clip Names
+node	1	Set Agent Clip Times
+node	1	Set Agent Clip Weights
+node	1	Set Agent Layer
+node	1	Set Agent Transforms
+node	1	Set Array Element
+node	1	Set Attribute
+node	1	Set Channel Attribute
+node	1	Set Channel Transform
+node	1	Set Channel Value
+node	1	Set Dictionary Element
+node	1	Set Extents
+node	1	Set Layer Component
+node	1	Set Layer Export
+node	1	Set Matrix Component
+node	0	Set Matrix2 Component
+node	0	Set Matrix3 Component
+node	1	Set Point Transform
+node	1	Set Point Transforms
+node	1	Set Primitive Vertex
+node	1	Set Variant
+node	1	Set Vector Component
+node	0	Set Vector2 Component
+node	0	Set Vector4 Component
+node	1	Shader Call Export Variables
+node	1	Shader Call Global Variables
+node	1	Shading Area
+node	1	Shading Derivative
+node	1	Shading Layer Parameter
+node	1	Shading Normal
+node	1	Shadow
+node	1	Shadow Map
+node	1	Shadow Matte
+node	1	Shallow Water Solver
+node	1	Shape
+node	1	Shape Difference
+node	1	Sharpen
+node	1	Shell
+node	1	Shell Material Property Parameters
+node	1	Shift
+node	0	SHOP Network
+node	1	Shot Layer Edit
+node	1	Shot Load
+node	1	Shot Output
+node	1	Shot Sculpt
+node	1	Shot Split
+node	1	Shot Switch
+node	0	ShotGrid Block Begin
+node	0	ShotGrid Create
+node	0	ShotGrid Delete
+node	0	ShotGrid Download
+node	0	ShotGrid Find
+node	0	ShotGrid Update
+node	0	ShotGrid Upload
+node	0	Shrinkwrap
+node	1	Shuffle
+node	1	Sign
+node	1	Simple Biped
+node	1	Simple Blend
+node	1	Simple Female
+node	1	Simple Male
+node	1	Simulation Proxy
+node	1	Sine
+node	1	Sink Relationship
+node	1	Skeleton
+node	1	Skeleton Blend
+node	1	Skeleton Mirror
+node	1	Skin
+node	1	Skin Deform
+node	1	Skin Properties
+node	1	Skin Shader Core
+node	1	Skin Solidify
+node	0	Skin Solver Vellum
+node	1	Sky Box
+node	1	Sky Environment Map
+node	1	Sky Field
+node	1	Sky Field from Map
+node	1	Sky Field Noise
+node	1	Sky Field Pattern
+node	1	Slap Comp Import
+node	1	Slice Along Line
+node	1	Slice by Plane
+node	1	Slider Constraint Relationship
+node	1	Slope
+node	1	Slope Direction
+node	1	Smoke Object
+node	1	Smoke Solver
+node	1	Smooth
+node	1	Smooth Fill
+node	1	Smooth Motion
+node	1	Smooth Rotation
+node	1	Snip
+node	1	Snippet
+node	1	Soft Body Collision Properties
+node	1	Soft Body Fracture Properties
+node	1	Soft Body Rest Properties
+node	1	Soft Body Target Properties
+node	1	Soft Clip
+node	1	Soft Dots
+node	1	Soft Peak
+node	1	Soft Transform
+node	0	SoftAttach Constraint Relationship
+node	1	Solid Material Property Parameters
+node	1	Solidify
+node	1	Solve Poisson
+node	0	Solve Poisson Multigrid
+node	1	Solver
+node	0	SOP Create
+node	0	SOP Geometry
+node	0	SOP Guide
+node	0	SOP Import
+node	0	SOP Import APEX Scene
+node	0	SOP Import Crowd
+node	0	SOP Import UsdSkel Character
+node	0	SOP Invoke
+node	0	SOP Invoke Graph
+node	0	SOP Merge Field
+node	0	SOP Modify
+node	0	SOP Network
+node	0	SOP Scalar Field
+node	0	SOP Solver
+node	0	SOP Vector Field
+node	1	Sort
+node	1	Sound
+node	1	Source Relationship
+node	1	Space Transform
+node	1	Space Transform with Adjacency
+node	1	Spatial Audio
+node	1	Spectrum
+node	1	Specular
+node	1	Specular Sheen
+node	1	Sphere
+node	1	Sphere Edge Tree
+node	1	Sphere Point Tree
+node	1	Sphere Sample
+node	0	Spherical Linear Interp
+node	1	Spiral
+node	1	Splatter
+node	1	Spline
+node	1	Spline Align
+node	1	Spline Basis
+node	1	Spline Cap
+node	1	Spline Clay
+node	1	Spline Curve Clay
+node	1	Spline Fillet
+node	1	Spline Fit
+node	1	Spline Profile
+node	1	Spline Project
+node	0	Spline Surfsect
+node	1	Spline Trim
+node	1	Split
+node	1	Split by Count
+node	1	Split by Point Attribute
+node	1	Split Object Stream
+node	0	Split PointInstancers
+node	1	Split Primitive
+node	1	Split Scene
+node	1	Split String
+node	1	Spray Paint
+node	1	Spring
+node	1	Spring Constraint Relationship
+node	1	Sprite
+node	1	Sprites Procedural
+node	0	SQL Input
+node	0	SQL Output
+node	1	Square Root
+node	0	SSS Component
+node	1	Stabilize Joint
+node	1	Stadium Crowds Example
+node	1	Stage Manager
+node	1	Stamp Points
+node	1	Star Glow
+node	1	Starburst
+node	1	Stash
+node	1	Stash Pose
+node	1	Stash Transform
+node	1	Static Object
+node	1	Static Solver
+node	1	Static Visualization
+node	1	Statistics
+node	1	Statistics by ID
+node	1	Step
+node	1	Stereo Camera
+node	1	Stereo Camera Template
+node	1	Sticky
+node	1	Stitch
+node	1	Store Parameter Values
+node	1	Streak Blur
+node	1	Street Example
+node	1	Stretch
+node	1	String Ends With
+node	1	String Length
+node	1	String Starts With
+node	1	String to Character
+node	1	Strip
+node	1	Stripes
+node	1	Stroke
+node	1	Struct
+node	1	Struct Pack
+node	1	Struct Unpack
+node	1	Subdivide
+node	0	SubLayer
+node	1	Subnet Input Connector
+node	1	Subnet Inputs
+node	1	Subnet Outputs
+node	0	Subnetwork
+node	1	Subtract
+node	1	Subtract Constant
+node	0	Superquad
+node	1	Surface
+node	1	Surface Collision Parameters
+node	1	Surface Color
+node	1	Surface Constraint
+node	1	Surface Deform
+node	1	Surface Distance
+node	1	Surface Dither
+node	1	Surface Exports
+node	1	Sweep
+node	1	Swirl
+node	1	Switch
+node	1	Switch Alpha
+node	1	Switch by Type
+node	1	Switch If Wired
+node	0	Switch Lighting BSDF
+node	1	Switch Solver
+node	1	Switch Value
+node	1	Switch-If
+node	1	Switcher
+node	0	Swizzle Vector
+node	0	Swizzle Vector2
+node	0	Swizzle Vector4
+node	1	Table Import
+node	1	Tangent
+node	1	Tangent Field
+node	1	Tangent Normal
+node	0	Tangent Normal Remap
+node	1	Tangent Normals
+node	1	Target Relationship
+node	1	Terrain Object
+node	1	Test Geometry: Capybara
+node	1	Test Geometry: Crag
+node	1	Test Geometry: Electra
+node	1	Test Geometry: Otto
+node	1	Test Geometry: Pig Head
+node	1	Test Geometry: Rubber Toy
+node	1	Test Geometry: Shader Ball
+node	0	Test Geometry: Squab
+node	1	Test Geometry: Template Body
+node	1	Test Geometry: Template Head
+node	1	Test Geometry: Tommy
+node	1	Test Simulation: Crowd Transition
+node	1	Test Simulation: Ragdoll
+node	1	Tet Conform
+node	1	Tet Embed
+node	1	Tet Fracture
+node	1	Tet Partition
+node	0	Tetrahedralize
+node	1	Tetrahedron Adjacent
+node	1	Tetrahedron Face Index
+node	1	Text Output
+node	1	Texture
+node	1	Texture 3D
+node	1	Texture 3D Box
+node	1	Texture Feature
+node	1	Texture Map
+node	1	Texture Map Information
+node	1	Texture Mask Paint
+node	1	Texture Material Library
+node	1	Texture Optical Flow
+node	1	Thin Film Fresnel
+node	0	ThinPlate/ThinPlate Collider
+node	1	Tile
+node	1	Tile Pattern
+node	1	Tiled Boxes
+node	1	Tiled Hexagons
+node	1	Time Blend
+node	1	Time Filter
+node	1	Time Loop
+node	1	Time Machine
+node	1	Time Pack
+node	1	Time Range
+node	1	Time Shift
+node	0	TimeScale
+node	0	TimeShift
+node	0	TimeWarp
+node	1	Timing
+node	1	Tissue Properties Otis
+node	0	Tissue Properties Vellum
+node	1	Tissue Solidify
+node	1	Tissue Solidify Otis
+node	0	Tissue Solidify Vellum
+node	0	Tissue Solver Vellum
+node	1	Title Case
+node	1	To Lower Case
+node	0	To NDC
+node	1	To Polar
+node	1	To Upper Case
+node	1	Tone Map
+node	1	Toon Color Shader
+node	1	Toon Outline Shader
+node	1	Toon Shader Attributes
+node	0	TOP Fetch
+node	0	TOP Fetch Input
+node	0	TOP Geometry
+node	0	TOP Network
+node	1	Topo Flow
+node	1	Topo Flow Sample
+node	1	Topo Landmark
+node	1	Topo Slide by Curve References
+node	1	Topo Transfer
+node	0	TopoBuild
+node	1	Torus
+node	1	Trace
+node	1	Tractor
+node	1	Tractor Scheduler
+node	1	Trail
+node	1	Transform
+node	1	Transform 2D
+node	1	Transform 3D
+node	1	Transform Axis
+node	1	Transform by Attribute
+node	0	Transform by SOP Points
+node	1	Transform Chain
+node	1	Transform Color
+node	1	Transform From Path
+node	1	Transform From Surface
+node	1	Transform Matrix
+node	1	Transform Pieces
+node	1	Transform UV
+node	0	Transform VOP CVEX
+node	1	Translate
+node	1	Transpose
+node	0	Triangulate2D
+node	0	TriBezier
+node	0	TriDivide
+node	1	Trigger
+node	1	Trigonometric Functions
+node	1	Trim
+node	0	Triplanar
+node	0	Triplanar Hex Tile
+node	0	Triplanar UV
+node	1	Tube
+node	1	Turbulent Noise
+node	1	Turing Patterns
+node	1	Two Bone IK
+node	1	Two Sided
+node	1	Two State Constraint Relationship
+node	1	Two Way Switch
+node	1	Two Way Switch If Wired
+node	1	Type Convert
+node	1	Typed Two Way Switch
+node	0	UDIM List
+node	0	UDIM Pack
+node	0	Unassign Material
+node	1	Under
+node	0	Undulatus
+node	1	Unified Noise
+node	1	Unified Noise - Static
+node	1	Uniform Force
+node	1	Unique Value Count of Attribute
+node	1	Unique Value of Attribute
+node	1	Unix Command
+node	1	Unpack
+node	1	Unpack Folder
+node	1	Unpack Points
+node	0	Unpack USD
+node	0	Unpin
+node	0	Unsubdivide
+node	0	URL Request
+node	0	USD
+node	0	USD Add Assets to Gallery
+node	0	USD Analyze
+node	0	USD APEX Scene Import
+node	0	USD Configure Import
+node	0	USD Configure Prims from Points
+node	0	USD Create Component
+node	0	USD Create Proxy Geometry
+node	0	USD File Export
+node	0	USD File Import
+node	0	USD Global Parameters
+node	0	USD Import Data
+node	0	USD Import Files
+node	0	USD Material
+node	0	USD Modify Paths
+node	0	USD Parent Geometry
+node	0	USD PointInstancer Import
+node	0	USD Preview Surface
+node	0	USD Prim Var Reader
+node	0	USD Render
+node	0	USD Render File
+node	0	USD Render ROP
+node	0	USD Render Scene
+node	0	USD ROP
+node	0	USD Stitch
+node	0	USD Stitch Clips
+node	0	USD Transform 2D
+node	0	USD UV Texture
+node	0	USD Zip
+node	0	UsdSkel Animation Import
+node	0	UsdSkel Character Import
+node	0	UsdSkel Skin Import
+node	1	UV Auto Seam
+node	1	UV Brush
+node	0	UV Coords
+node	1	UV Edit
+node	1	UV Flatten
+node	1	UV Flatten from Points
+node	1	UV Fuse
+node	1	UV Inverse
+node	1	UV Layout
+node	1	UV Map
+node	1	UV Map by ID
+node	1	UV Noise
+node	1	UV Pelt
+node	1	UV Planar Project
+node	1	UV Position
+node	1	UV Project
+node	1	UV Quick Shade
+node	1	UV Relax
+node	1	UV Sample
+node	1	UV Shape
+node	1	UV Texture
+node	1	UV to Polar
+node	0	UV to RGB
+node	0	UV to RGBA
+node	1	UV Transform
+node	1	UV Tri-Planar Project
+node	1	UV Unwrap
+node	1	Value Clip
+node	1	Vary Material Assignment
+node	0	VDB
+node	0	VDB Activate
+node	0	VDB Activate from Points
+node	0	VDB Activate SDF
+node	0	VDB Advect
+node	0	VDB Advect Points
+node	0	VDB Analysis
+node	0	VDB Clip
+node	0	VDB Collider
+node	0	VDB Combine
+node	0	VDB Convex Clip SDF
+node	0	VDB Diagnostics
+node	0	VDB Extrapolate
+node	0	VDB Fracture
+node	0	VDB from Layer
+node	0	VDB from Particle Fluid
+node	0	VDB from Particles
+node	0	VDB from Polygons
+node	0	VDB Implicit Clip SDF
+node	0	VDB Leaf Points
+node	0	VDB LOD
+node	0	VDB Merge
+node	0	VDB Morph SDF
+node	0	VDB Occlusion Mask
+node	0	VDB Points Delete
+node	0	VDB Points Group
+node	0	VDB Position Map
+node	0	VDB Potential Flow
+node	0	VDB Project Non-Divergent
+node	0	VDB Rasterize Frustum
+node	0	VDB Renormalize SDF
+node	0	VDB Resample
+node	0	VDB Reshape
+node	0	VDB Reshape SDF
+node	0	VDB Segment by Connectivity
+node	0	VDB Smooth
+node	0	VDB Smooth SDF
+node	0	VDB to Spheres
+node	0	VDB Topology to SDF
+node	0	VDB Vector from Scalar
+node	0	VDB Vector Split
+node	0	VDB Visualize
+node	0	VDB Visualize Slice
+node	0	VDB Visualize Tree
+node	0	VDB Visualize Velocity
+node	1	Vector
+node	1	Vector Cast
+node	1	Vector Field
+node	1	Vector Field Visualization
+node	1	Vector to Float
+node	0	Vector to Matrix3
+node	0	Vector to Quaternion
+node	0	Vector to Vector2
+node	0	Vector to Vector4
+node	1	Vector Transform
+node	1	Vector Transform 2D
+node	0	Vector2 to Float
+node	0	Vector2 to Matrix2
+node	0	Vector2 to Vector
+node	0	Vector2 to Vector4
+node	0	Vector4 to Float
+node	0	Vector4 to Matrix
+node	0	Vector4 to Vector
+node	0	Vector4 to Vector2
+node	1	Veins
+node	0	Vellum Attach Constraints
+node	0	Vellum Brush
+node	0	Vellum Configure Grain
+node	0	Vellum Configure Muscles
+node	0	Vellum Configure Tissue
+node	0	Vellum Constraint Properties
+node	0	Vellum Constraints
+node	0	Vellum Drape
+node	0	Vellum I/O
+node	0	Vellum Object
+node	0	Vellum Pack
+node	0	Vellum Post-Process
+node	0	Vellum Reference Frame
+node	0	Vellum Rest Blend
+node	0	Vellum Solver
+node	0	Vellum Source
+node	0	Vellum Transform Pieces
+node	0	Vellum Unpack
+node	1	Velocity Blur
+node	1	Velocity Impulse Force
+node	0	Verify BSDF
+node	0	VEX Filter
+node	0	VEX Generator
+node	0	VEX Material Builder
+node	0	VEX Volume Procedural
+node	1	Viewport Isolator
+node	1	Vignette
+node	1	Visibility
+node	1	Visualize
+node	1	Visualize Geometry
+node	1	Visualize Properties
+node	1	Visualize Rig
+node	1	Visualize Velocity
+node	1	Voice Split
+node	1	Voice Sync
+node	1	Volume
+node	1	Volume Adjust Fog
+node	1	Volume Ambient Occlusion
+node	1	Volume Analysis
+node	1	Volume Arrival Time
+node	1	Volume Blur
+node	1	Volume Bound
+node	1	Volume Break
+node	1	Volume Combine
+node	1	Volume Compress
+node	0	Volume Convolve 3x3x3
+node	1	Volume Deform
+node	1	Volume Density to Opacity
+node	1	Volume Feather
+node	0	Volume FFT
+node	1	Volume from Attribute
+node	1	Volume Gradient
+node	1	Volume Index
+node	1	Volume Index to Pos
+node	1	Volume Index Vector
+node	1	Volume Instance Source
+node	1	Volume Merge
+node	1	Volume Mix
+node	1	Volume Noise Fog
+node	0	Volume Noise SDF
+node	1	Volume Noise Vector
+node	1	Volume Normalize Weights
+node	1	Volume Optical Flow
+node	1	Volume Paint Color
+node	1	Volume Paint Fog
+node	0	Volume Paint SDF
+node	1	Volume Patch
+node	1	Volume Pos to Index
+node	1	Volume Ramp
+node	0	Volume Rasterize
+node	0	Volume Rasterize Attributes
+node	0	Volume Rasterize Curve
+node	0	Volume Rasterize Hair
+node	0	Volume Rasterize Lattice
+node	0	Volume Rasterize Particles
+node	0	Volume Rasterize Points
+node	1	Volume Reduce
+node	0	Volume Resample
+node	1	Volume Resize
+node	1	Volume Resolution
+node	1	Volume Sample
+node	1	Volume Sample Vector
+node	0	Volume SDF
+node	1	Volume Shader Core
+node	1	Volume Slice
+node	1	Volume Source
+node	1	Volume Splice
+node	1	Volume Stamp
+node	1	Volume Surface
+node	1	Volume Trail
+node	1	Volume Vector Join
+node	1	Volume Vector Split
+node	1	Volume Velocity
+node	1	Volume Velocity from Curves
+node	1	Volume Velocity from Surface
+node	1	Volume Visualization
+node	0	Volume VOP
+node	0	Volume VOP Global Parameters
+node	0	Volume VOP Output
+node	0	Volume Wrangle
+node	1	Volume/Volume Collider
+node	0	VOP COP2 Filter
+node	0	VOP COP2 Generator
+node	0	VOP Force
+node	0	VOP Force Global
+node	0	VOP Force Output
+node	0	VOP Network
+node	0	Voronoi Adjacency
+node	0	Voronoi Fracture
+node	0	Voronoi Fracture Configure Object
+node	0	Voronoi Fracture Parameters
+node	0	Voronoi Fracture Points
+node	0	Voronoi Fracture Solver
+node	0	Voronoi Noise
+node	0	Voronoi Split
+node	1	Vortex Force
+node	1	Vortex Force Attributes
+node	1	VR Camera
+node	1	Wait for All
+node	1	Walk on Surface
+node	1	Warp
+node	1	Wave
+node	1	Wave Vector
+node	1	Waveform
+node	1	Waves
+node	1	Weave
+node	1	Wedge
+node	0	Weight Array Biharmonic
+node	1	Weight Array Interpolate
+node	1	Whitewater Object
+node	1	Whitewater Post-Process
+node	1	Whitewater Solver
+node	1	Whitewater Source
+node	1	Wind Force
+node	1	Winding Number
+node	1	Window
+node	1	Wipe
+node	1	Wire Angular Constraint
+node	1	Wire Angular Spring Constraint
+node	1	Wire Blend
+node	1	Wire Capture
+node	1	Wire Configure Object
+node	1	Wire Deform
+node	1	Wire Elasticity
+node	1	Wire Glue Constraint
+node	1	Wire Object
+node	1	Wire Pattern
+node	1	Wire Physical Parameters
+node	1	Wire Plasticity
+node	1	Wire Solver
+node	1	Wire Transfer
+node	1	Wire Visualization
+node	1	Wire/Volume Collider
+node	1	Wire/Wire Collider
+node	0	Wireframe
+node	1	Work Item Expand
+node	1	Work Item Import
+node	1	Worley Noise
+node	1	Worley Noise 3D
+node	0	Wrangle
+node	1	Wren
+node	0	Wrinkle Deformer
+node	0	Xform
+node	0	XML Input
+node	1	Xor
+node	0	XPU Pyro Preview
+node	0	XYZ Distance
+node	1	Z Composite
+node	1	Z-Depth From Camera
+vex	1	abs
+vex	0	abspath
+vex	0	accessframe
+vex	0	acos
+vex	0	acospi
+vex	0	addattrib
+vex	0	addattribute
+vex	0	adddetailattrib
+vex	0	addgroup
+vex	0	addpoint
+vex	0	addpointattrib
+vex	0	addprim
+vex	0	addprimattrib
+vex	0	addvariablename
+vex	0	addvertex
+vex	0	addvertexattrib
+vex	0	addvisualizer
+vex	0	agentchannelcount
+vex	0	agentchannelnames
+vex	0	agentchannelvalue
+vex	0	agentchannelvalues
+vex	0	agentclipcatalog
+vex	0	agentclipchannel
+vex	0	agentclipchannelnames
+vex	0	agentcliplayerblend
+vex	0	agentcliplayersamplelocal
+vex	0	agentcliplayersampleworld
+vex	0	agentcliplength
+vex	0	agentclipnames
+vex	0	agentclipsample
+vex	0	agentclipsamplelocal
+vex	0	agentclipsamplerate
+vex	0	agentclipsampleworld
+vex	0	agentclipstarttime
+vex	0	agentcliptimes
+vex	0	agentcliptransformgroups
+vex	0	agentclipweights
+vex	0	agentcollisionlayers
+vex	0	agentcurrentlayers
+vex	0	agentfindclip
+vex	0	agentfindlayer
+vex	0	agentfindtransformgroup
+vex	0	agentlayerbindings
+vex	0	agentlayers
+vex	0	agentlayershapes
+vex	0	agentlocaltransform
+vex	0	agentlocaltransforms
+vex	0	agentmetadata
+vex	0	agentrestlocaltransform
+vex	0	agentrestworldtransform
+vex	0	agentrigchildren
+vex	0	agentrigfind
+vex	0	agentrigfindchannel
+vex	0	agentrigparent
+vex	0	agentsolvefbik
+vex	0	agenttransformcount
+vex	0	agenttransformgroupmember
+vex	0	agenttransformgroupmemberchannel
+vex	0	agenttransformgroups
+vex	0	agenttransformgroupweight
+vex	0	agenttransformnames
+vex	0	agenttransformtolocal
+vex	0	agenttransformtoworld
+vex	0	agentworldtransform
+vex	0	agentworldtransforms
+vex	1	albedo
+vex	0	alphaname
+vex	1	ambient
+vex	0	anoise
+vex	1	append
+vex	1	area
+vex	0	argsort
+vex	1	array
+vex	0	ashikhmin
+vex	1	asin
+vex	0	asinpi
+vex	1	assert_enabled
+vex	1	assign
+vex	0	atan
+vex	0	atan2
+vex	0	atan2pi
+vex	0	atanpi
+vex	0	atof
+vex	0	atoi
+vex	1	atten
+vex	0	attrib
+vex	0	attribclass
+vex	0	attribdataid
+vex	0	attribsize
+vex	0	attribtype
+vex	0	attribtypeinfo
+vex	1	avg
+vex	0	binput
+vex	0	blackbody
+vex	1	blinn
+vex	0	blinnBRDF
+vex	0	bouncelabel
+vex	0	bouncemask
+vex	0	bumpmap
+vex	0	bumpmapA
+vex	0	bumpmapB
+vex	0	bumpmapG
+vex	0	bumpmapL
+vex	0	bumpmapR
+vex	0	bumpname
+vex	0	cbrt
+vex	0	ceil
+vex	1	ch
+vex	0	ch2
+vex	0	ch3
+vex	0	ch4
+vex	0	chadd
+vex	0	chattr
+vex	0	chattrnames
+vex	0	chdict
+vex	0	chend
+vex	0	chendf
+vex	0	chendt
+vex	0	chexpr
+vex	0	chexprf
+vex	0	chexprt
+vex	1	chf
+vex	1	chi
+vex	1	chiang
+vex	1	chiang_fur
+vex	0	chid
+vex	0	chindex
+vex	0	chinput
+vex	0	chinputlimits
+vex	0	chname
+vex	0	chnames
+vex	0	chnumchan
+vex	1	chop
+vex	0	choplocal
+vex	0	choplocalt
+vex	0	chopt
+vex	1	chp
+vex	0	chprim_clear
+vex	0	chprim_destroykey
+vex	0	chprim_end
+vex	0	chprim_eval
+vex	0	chprim_insertkey
+vex	0	chprim_keycount
+vex	0	chprim_keytimes
+vex	0	chprim_keyvalues
+vex	0	chprim_length
+vex	0	chprim_setkeyaccel
+vex	0	chprim_setkeyslope
+vex	0	chprim_setkeyvalue
+vex	0	chprim_start
+vex	1	chr
+vex	0	chramp
+vex	0	chrampderiv
+vex	0	chrate
+vex	0	chreadbuf
+vex	0	chremove
+vex	0	chremoveattr
+vex	0	chrename
+vex	0	chresizebuf
+vex	1	chs
+vex	0	chsetattr
+vex	0	chsetlength
+vex	0	chsetrate
+vex	0	chsetstart
+vex	0	chsop
+vex	0	chsraw
+vex	0	chstart
+vex	0	chstartf
+vex	0	chstartt
+vex	1	chu
+vex	0	chv
+vex	0	chwritebuf
+vex	0	cinput
+vex	0	ckspline
+vex	1	clamp
+vex	1	clip
+vex	0	colormap
+vex	0	colorname
+vex	0	combinelocaltransform
+vex	0	computenormal
+vex	0	concat
+vex	1	cone
+vex	1	cos
+vex	1	cosh
+vex	0	cospi
+vex	0	cracktransform
+vex	1	create_cdf
+vex	1	create_pdf
+vex	0	cregioncapturetransform
+vex	0	cregiondeformtransform
+vex	0	cregionoverridetransform
+vex	1	cross
+vex	0	cspline
+vex	0	ctransform
+vex	0	curlgxnoise
+vex	0	curlgxnoise2d
+vex	0	curlnoise
+vex	0	curlnoise2d
+vex	0	curlxnoise
+vex	0	curlxnoise2d
+vex	0	curvearclen
+vex	0	cvex_bsdf
+vex	0	cwnoise
+vex	1	decode
+vex	0	decodeattrib
+vex	0	decodeparm
+vex	0	decodeutf8
+vex	1	degrees
+vex	0	depthmap
+vex	0	depthname
+vex	1	detail
+vex	0	detailattrib
+vex	0	detailattribsize
+vex	0	detailattribtype
+vex	0	detailattribtypeinfo
+vex	0	detailintrinsic
+vex	1	determinant
+vex	1	diag
+vex	0	diagonalizesymmetric
+vex	1	diffuse
+vex	0	diffuseBRDF
+vex	1	dihedral
+vex	0	dimport
+vex	1	distance
+vex	0	distance2
+vex	0	distance_pointline
+vex	0	distance_pointray
+vex	0	distance_pointsegment
+vex	1	dot
+vex	0	dsmpixel
+vex	1	Du
+vex	1	Dv
+vex	1	Dw
+vex	0	efit
+vex	1	eigenvalues
+vex	1	encode
+vex	0	encodeattrib
+vex	0	encodeparm
+vex	0	encodeutf8
+vex	0	endswith
+vex	1	environment
+vex	1	erf
+vex	1	erf_inv
+vex	0	erfc
+vex	1	error
+vex	0	eulertoquaternion
+vex	0	eval_bsdf
+vex	1	exp
+vex	0	expand_udim
+vex	0	expandedgegroup
+vex	0	expandpointgroup
+vex	0	expandprimgroup
+vex	0	expandvertexgroup
+vex	0	extractlocaltransform
+vex	0	fastshadow
+vex	0	filamentsample
+vex	1	file_stat
+vex	0	filter_remap
+vex	0	filtershadow
+vex	0	filterstep
+vex	1	find
+vex	0	findattribval
+vex	0	findattribvalcount
+vex	0	findlowerbound
+vex	0	findlowerboundsorted
+vex	0	findsorted
+vex	0	finput
+vex	1	fit
+vex	0	fit01
+vex	0	fit10
+vex	0	fit11
+vex	1	floor
+vex	0	flownoise
+vex	0	flowpnoise
+vex	0	fnv1a_hash
+vex	1	frac
+vex	1	fresnel
+vex	0	fromNDC
+vex	0	frontface
+vex	0	fuzzify
+vex	1	fuzzy_and
+vex	0	fuzzy_defuzz_centroid
+vex	1	fuzzy_nand
+vex	1	fuzzy_nor
+vex	1	fuzzy_not
+vex	0	fuzzy_nxor
+vex	1	fuzzy_or
+vex	1	fuzzy_xor
+vex	0	geoself
+vex	0	geounwrap
+vex	0	getattrib
+vex	0	getattribute
+vex	0	getbbox
+vex	0	getbbox_center
+vex	0	getbbox_max
+vex	0	getbbox_min
+vex	0	getbbox_size
+vex	0	getblurP
+vex	0	getbounces
+vex	0	getbounds
+vex	0	getcomp
+vex	0	getcomponents
+vex	0	getderiv
+vex	0	getfogname
+vex	0	getglobalraylevel
+vex	0	getgroupid
+vex	0	getlight
+vex	0	getlightid
+vex	0	getlightname
+vex	0	getlights
+vex	0	getlightscope
+vex	0	getlocalcurvature
+vex	0	getmaterial
+vex	0	getmaterialid
+vex	0	getobjectid
+vex	0	getobjectname
+vex	0	getpackedtransform
+vex	0	getphotonlight
+vex	0	getpointbbox
+vex	0	getpointbbox_center
+vex	0	getpointbbox_max
+vex	0	getpointbbox_min
+vex	0	getpointbbox_size
+vex	0	getprimid
+vex	0	getptextureid
+vex	0	getraylevel
+vex	0	getrayweight
+vex	0	getsamplestore
+vex	0	getscope
+vex	0	getsmoothP
+vex	0	getspace
+vex	0	getuvtangents
+vex	0	ggx
+vex	1	gradient
+vex	0	gxnoise
+vex	0	gxnoised
+vex	1	hair
+vex	0	has_udim
+vex	0	hasattrib
+vex	0	hasdetailattrib
+vex	0	haslight
+vex	0	hasmetadata
+vex	0	hasplane
+vex	0	haspointattrib
+vex	0	hasprimattrib
+vex	0	hasvertexattrib
+vex	0	hedge_dstpoint
+vex	0	hedge_dstvertex
+vex	0	hedge_equivcount
+vex	0	hedge_isequiv
+vex	0	hedge_isprimary
+vex	0	hedge_isvalid
+vex	1	hedge_next
+vex	0	hedge_nextequiv
+vex	0	hedge_postdstpoint
+vex	0	hedge_postdstvertex
+vex	0	hedge_presrcpoint
+vex	0	hedge_presrcvertex
+vex	1	hedge_prev
+vex	1	hedge_prim
+vex	1	hedge_primary
+vex	0	hedge_srcpoint
+vex	0	hedge_srcvertex
+vex	0	henyeygreenstein
+vex	1	hex_adjacent
+vex	0	hex_faceindex
+vex	0	hscript_noise
+vex	0	hscript_rand
+vex	0	hscript_snoise
+vex	0	hscript_sturb
+vex	0	hscript_turb
+vex	0	hsvtorgb
+vex	0	iaspect
+vex	0	ichname
+vex	1	ident
+vex	0	idtopoint
+vex	0	idtoprim
+vex	0	iend
+vex	0	iendtime
+vex	0	ihasplane
+vex	0	implicitsurface
+vex	0	implicitsurfacebounds
+vex	0	implicitsurfacevel
+vex	1	import
+vex	0	importance_remap
+vex	0	inedgegroup
+vex	1	ingroup
+vex	0	inpointgroup
+vex	0	inprimgroup
+vex	1	insert
+vex	1	instance
+vex	0	integratehoseksky
+vex	1	interpolate
+vex	1	intersect
+vex	1	intersect_all
+vex	1	intersect_lights
+vex	0	inumplanes
+vex	1	invert
+vex	0	invertexgroup
+vex	0	invlerp
+vex	0	iplaneindex
+vex	0	iplanename
+vex	0	iplanesize
+vex	1	irate
+vex	1	irradiance
+vex	0	isalpha
+vex	0	isbound
+vex	0	isconnected
+vex	0	isdigit
+vex	0	isfinite
+vex	0	isfogray
+vex	0	isframes
+vex	0	isinf
+vex	0	islpeactive
+vex	0	isnan
+vex	1	isotropic
+vex	0	israytracing
+vex	0	issamples
+vex	0	isseconds
+vex	0	isshadingRHS
+vex	0	isshadowray
+vex	0	istart
+vex	0	istarttime
+vex	0	isuvrendering
+vex	0	isvalidindex
+vex	0	isvarying
+vex	0	itoa
+vex	0	ixres
+vex	0	iyres
+vex	1	join
+vex	1	json_dumps
+vex	1	json_loads
+vex	1	keys
+vex	0	kspline
+vex	1	len
+vex	1	length
+vex	0	length2
+vex	0	lerp
+vex	0	lightbounces
+vex	0	lightid
+vex	0	lightstate
+vex	1	limit_sample_space
+vex	0	limport
+vex	0	lkspline
+vex	1	log
+vex	0	log10
+vex	0	lookat
+vex	0	lspline
+vex	0	lstrip
+vex	1	luminance
+vex	0	lumname
+vex	0	makebasis
+vex	0	maketransform
+vex	0	makevalidvarname
+vex	0	mask_bsdf
+vex	0	maskname
+vex	1	match
+vex	0	matchvex_blinn
+vex	0	matchvex_specular
+vex	0	mattrib
+vex	1	max
+vex	0	mdensity
+vex	1	medulla_diffuse
+vex	0	medulla_henyeygreenstein
+vex	1	metadata
+vex	0	metaimport
+vex	0	metamarch
+vex	0	metanext
+vex	0	metastart
+vex	0	metaweight
+vex	1	min
+vex	0	minjerk
+vex	0	minpos
+vex	0	mspace
+vex	0	mwnoise
+vex	0	mx_cellnoise
+vex	0	mx_perlin
+vex	0	mx_voronoi
+vex	1	mx_worley
+vex	0	nametopoint
+vex	0	nametoprim
+vex	0	nbouncetypes
+vex	0	ndcdepth
+vex	0	nearpoint
+vex	0	nearpoints
+vex	0	nedgesgroup
+vex	1	neighbour
+vex	0	neighbourcount
+vex	1	neighbours
+vex	0	newgroup
+vex	0	newsampler
+vex	0	nextsample
+vex	0	ninput
+vex	0	ninputs
+vex	1	noise
+vex	0	noised
+vex	1	norm_1
+vex	1	norm_fro
+vex	1	norm_inf
+vex	1	norm_max
+vex	1	norm_spectral
+vex	0	normal_bsdf
+vex	1	normalize
+vex	0	normalname
+vex	0	npoints
+vex	0	npointsgroup
+vex	0	nprimitives
+vex	0	nprimitivesgroup
+vex	0	nrandom
+vex	0	ntransform
+vex	0	nuniqueval
+vex	0	nvertices
+vex	0	nverticesgroup
+vex	0	objectstate
+vex	1	occlusion
+vex	1	ocean_sample
+vex	0	ocio_activedisplays
+vex	0	ocio_activeviews
+vex	0	ocio_aliases
+vex	0	ocio_fullname
+vex	0	ocio_import
+vex	0	ocio_nanocolorname
+vex	0	ocio_parsecolorspace
+vex	0	ocio_roles
+vex	0	ocio_spaces
+vex	0	ocio_transform
+vex	0	ocio_transformview
+vex	0	ocio_transformviewreverse
+vex	0	onoise
+vex	0	opdigits
+vex	0	opend
+vex	0	opfullpath
+vex	0	opid
+vex	0	opparentbonetransform
+vex	0	opparenttransform
+vex	0	opparmtransform
+vex	0	oppreconstrainttransform
+vex	0	oppreparmtransform
+vex	0	opprerawparmtransform
+vex	0	oppretransform
+vex	0	oprawparmtransform
+vex	0	opstart
+vex	0	optransform
+vex	1	ord
+vex	1	orthographic
+vex	0	osd_facecount
+vex	0	osd_firstpatch
+vex	1	osd_limit
+vex	0	osd_limitcurvature
+vex	0	osd_limitgradient
+vex	0	osd_limitnormal
+vex	0	osd_limitsurface
+vex	0	osd_limitsurfacevertex
+vex	0	osd_limitvertex
+vex	0	osd_lookupface
+vex	0	osd_lookuppatch
+vex	0	osd_patchcount
+vex	1	osd_patches
+vex	0	outerproduct
+vex	0	ow_nspace
+vex	1	ow_space
+vex	0	ow_vspace
+vex	0	pack_inttosafefloat
+vex	0	packedtransform
+vex	0	pathtrace
+vex	0	pcclose
+vex	0	pccone
+vex	0	pccone_radius
+vex	0	pcconvex
+vex	0	pcexport
+vex	0	pcfarthest
+vex	0	pcfilter
+vex	0	pcfind
+vex	0	pcfind_radius
+vex	0	pcgenerate
+vex	0	pcimport
+vex	0	pcimportbyidx3
+vex	0	pcimportbyidx4
+vex	0	pcimportbyidxf
+vex	0	pcimportbyidxi
+vex	0	pcimportbyidxp
+vex	0	pcimportbyidxs
+vex	0	pcimportbyidxv
+vex	0	pciterate
+vex	0	pcline
+vex	0	pcline_radius
+vex	0	pcnumfound
+vex	0	pcopen
+vex	0	pcopenlod
+vex	0	pcsampleleaf
+vex	0	pcsegment
+vex	0	pcsegment_radius
+vex	0	pcsize
+vex	0	pcunshaded
+vex	0	pcwrite
+vex	1	perspective
+vex	0	pgfind
+vex	1	phong
+vex	0	phongBRDF
+vex	0	phonglobe
+vex	0	photonmap
+vex	0	pinvert
+vex	0	planeindex
+vex	0	planename
+vex	0	planepointdistance
+vex	0	planesize
+vex	0	planesphereintersect
+vex	0	pluralize
+vex	0	pnoise
+vex	1	point
+vex	0	pointattrib
+vex	0	pointattribsize
+vex	0	pointattribtype
+vex	0	pointattribtypeinfo
+vex	0	pointedge
+vex	0	pointhedge
+vex	0	pointhedgenext
+vex	0	pointlocaltransforms
+vex	0	pointname
+vex	0	pointprims
+vex	0	pointprimuv
+vex	0	pointtransform
+vex	0	pointtransformrigid
+vex	0	pointtransforms
+vex	0	pointtransformsrigid
+vex	0	pointvertex
+vex	0	pointvertices
+vex	0	polardecomp
+vex	0	polyneighbours
+vex	1	pop
+vex	1	pow
+vex	0	predicate_incircle
+vex	0	predicate_insphere
+vex	0	predicate_orient2d
+vex	0	predicate_orient3d
+vex	0	premul
+vex	0	prerotate
+vex	0	prescale
+vex	0	pretranslate
+vex	1	prim
+vex	1	prim_attribute
+vex	1	prim_normal
+vex	0	primarclen
+vex	0	primattrib
+vex	0	primattribsize
+vex	0	primattribtype
+vex	0	primattribtypeinfo
+vex	0	primduv
+vex	0	primfind
+vex	0	primhedge
+vex	0	priminteriorweights
+vex	0	primintrinsic
+vex	0	primpoint
+vex	0	primpoints
+vex	0	primuv
+vex	0	primuvconvert
+vex	0	primvertex
+vex	0	primvertexcount
+vex	0	primvertices
+vex	1	print_once
+vex	1	printf
+vex	1	product
+vex	0	ptexture
+vex	0	ptlined
+vex	0	ptransform
+vex	1	push
+vex	0	pxnoise
+vex	0	pxnoised
+vex	1	py_dumps
+vex	1	py_loads
+vex	0	qconvert
+vex	0	qdistance
+vex	0	qexp
+vex	0	qinvert
+vex	0	qlog
+vex	0	qmultiply
+vex	0	qpow
+vex	0	qrotate
+vex	0	quaternion
+vex	0	quaterniontoeuler
+vex	1	radians
+vex	1	ramp_lookup
+vex	1	ramp_pack
+vex	1	ramp_unpack
+vex	1	rand
+vex	1	random
+vex	0	random_brj
+vex	0	random_fhash
+vex	0	random_ihash
+vex	1	random_poisson
+vex	0	random_shash
+vex	0	random_sobol
+vex	0	rawbumpmap
+vex	0	rawbumpmapA
+vex	0	rawbumpmapB
+vex	0	rawbumpmapG
+vex	0	rawbumpmapL
+vex	0	rawbumpmapR
+vex	0	rawcolormap
+vex	0	rayhittest
+vex	0	rayimport
+vex	1	re_find
+vex	0	re_findall
+vex	1	re_match
+vex	1	re_replace
+vex	1	re_split
+vex	1	reflect
+vex	0	reflectlight
+vex	0	refract
+vex	0	refractlight
+vex	0	relativepath
+vex	0	relbbox
+vex	0	relpath
+vex	0	relpointbbox
+vex	0	removeattrib
+vex	0	removedetailattrib
+vex	0	removegroup
+vex	0	removeindex
+vex	0	removepoint
+vex	0	removepointattrib
+vex	0	removepointgroup
+vex	0	removeprim
+vex	0	removeprimattrib
+vex	0	removeprimgroup
+vex	0	removevalue
+vex	0	removevertex
+vex	0	removevertexattrib
+vex	0	removevertexgroup
+vex	0	renderstate
+vex	1	reorder
+vex	1	replace
+vex	1	replace_match
+vex	0	resample_linear
+vex	1	resize
+vex	0	resolvemissedray
+vex	1	reverse
+vex	0	rgbtohsv
+vex	0	rgbtoxyz
+vex	0	rint
+vex	1	rotate
+vex	1	rotate_x_to
+vex	0	rstrip
+vex	0	sample_bsdf
+vex	1	sample_cauchy
+vex	1	sample_cdf
+vex	1	sample_circle_arc
+vex	1	sample_circle_edge_uniform
+vex	1	sample_circle_ring_uniform
+vex	1	sample_circle_slice
+vex	1	sample_circle_uniform
+vex	1	sample_direction_cone
+vex	1	sample_direction_uniform
+vex	1	sample_discrete
+vex	1	sample_exponential
+vex	1	sample_geometry
+vex	1	sample_hemisphere
+vex	0	sample_hypersphere_cone
+vex	0	sample_hypersphere_uniform
+vex	1	sample_light
+vex	0	sample_lognormal
+vex	0	sample_lognormal_by_median
+vex	1	sample_normal
+vex	1	sample_orientation_cone
+vex	1	sample_orientation_uniform
+vex	1	sample_photon
+vex	1	sample_sphere_cone
+vex	1	sample_sphere_shell_uniform
+vex	1	sample_sphere_uniform
+vex	0	sampledisk
+vex	1	scale
+vex	1	scatter
+vex	1	select
+vex	0	serialize
+vex	1	set
+vex	0	setagentchannelvalue
+vex	0	setagentchannelvalues
+vex	0	setagentclipnames
+vex	0	setagentclips
+vex	0	setagentcliptimes
+vex	0	setagentclipweights
+vex	0	setagentcollisionlayers
+vex	0	setagentcurrentlayers
+vex	0	setagentlocaltransform
+vex	0	setagentlocaltransforms
+vex	0	setagentworldtransform
+vex	0	setagentworldtransforms
+vex	0	setattrib
+vex	0	setattribtypeinfo
+vex	0	setcomp
+vex	0	setcurrentlight
+vex	0	setdetailattrib
+vex	0	setdetailintrinsic
+vex	0	setedgegroup
+vex	0	setpackedtransform
+vex	0	setpointattrib
+vex	0	setpointgroup
+vex	0	setpointlocaltransforms
+vex	0	setpointtransform
+vex	0	setpointtransforms
+vex	0	setprimattrib
+vex	0	setprimgroup
+vex	0	setprimintrinsic
+vex	0	setprimvertex
+vex	0	setsamplestore
+vex	0	setvertexattrib
+vex	0	setvertexgroup
+vex	0	setvertexpoint
+vex	1	shadow
+vex	1	shadow_light
+vex	0	shadowmap
+vex	1	sheen
+vex	0	shimport
+vex	1	shl
+vex	1	shr
+vex	0	shrz
+vex	1	sign
+vex	0	simport
+vex	1	sin
+vex	0	sinh
+vex	0	sinpi
+vex	1	sleep
+vex	0	slerp
+vex	0	slerpv
+vex	1	slice
+vex	0	slideframe
+vex	1	smooth
+vex	0	smoothrotation
+vex	0	snoise
+vex	1	solid_angle
+vex	0	solveconstraint
+vex	0	solvecubic
+vex	0	solvecurve
+vex	0	solvefbik
+vex	0	solveik
+vex	0	solvephysfbik
+vex	0	solvepoly
+vex	0	solvequadratic
+vex	0	solvetriangleSSS
+vex	1	sort
+vex	1	specular
+vex	0	specularBRDF
+vex	1	spline
+vex	1	spline_cdf
+vex	1	split
+vex	0	split_bsdf
+vex	0	splitpath
+vex	0	sprintf
+vex	1	sqrt
+vex	0	sssapprox
+vex	0	startswith
+vex	0	storelightexport
+vex	1	strip
+vex	0	strlen
+vex	1	sum
+vex	0	surfacedist
+vex	0	svddecomp
+vex	1	switch
+vex	0	swizzle
+vex	1	tan
+vex	0	tanh
+vex	0	tanpi
+vex	1	tet_adjacent
+vex	0	tet_faceindex
+vex	0	teximport
+vex	0	texprintf
+vex	1	texture
+vex	0	texture3d
+vex	0	texture3dBox
+vex	0	titlecase
+vex	0	tolower
+vex	0	toNDC
+vex	0	toupper
+vex	1	tr
+vex	1	trace
+vex	1	translate
+vex	1	translucent
+vex	1	transpose
+vex	0	trunc
+vex	0	tw_nspace
+vex	1	tw_space
+vex	0	tw_vspace
+vex	0	typeid
+vex	0	uniqueval
+vex	0	uniquevals
+vex	0	unpack_intfromsafefloat
+vex	0	unserialize
+vex	0	upush
+vex	0	usd_addattrib
+vex	0	usd_addcollectionexclude
+vex	0	usd_addcollectioninclude
+vex	0	usd_addinversetotransformorder
+vex	0	usd_addorient
+vex	0	usd_addprim
+vex	0	usd_addprimvar
+vex	0	usd_addrelationshiptarget
+vex	0	usd_addrotate
+vex	0	usd_addscale
+vex	0	usd_addschemaattrib
+vex	0	usd_addtotransformorder
+vex	0	usd_addtransform
+vex	0	usd_addtranslate
+vex	0	usd_applyapi
+vex	0	usd_attrib
+vex	0	usd_attribelement
+vex	0	usd_attriblen
+vex	0	usd_attribnames
+vex	0	usd_attribsize
+vex	0	usd_attribtimesamples
+vex	0	usd_attribtypename
+vex	0	usd_bindmaterial
+vex	0	usd_blockattrib
+vex	0	usd_blockprimvar
+vex	0	usd_blockprimvarindices
+vex	0	usd_blockrelationship
+vex	0	usd_boundmaterialpath
+vex	0	usd_childnames
+vex	0	usd_clearmetadata
+vex	0	usd_cleartransformorder
+vex	0	usd_collectioncomputedpaths
+vex	0	usd_collectioncontains
+vex	0	usd_collectionexcludes
+vex	0	usd_collectionexpansionrule
+vex	0	usd_collectionincludes
+vex	0	usd_drawmode
+vex	0	usd_findtransformname
+vex	0	usd_flattenediprimvar
+vex	0	usd_flattenediprimvarelement
+vex	0	usd_flattenedprimvar
+vex	0	usd_flattenedprimvarelement
+vex	0	usd_getbbox
+vex	0	usd_getbbox_center
+vex	0	usd_getbbox_max
+vex	0	usd_getbbox_min
+vex	0	usd_getbbox_size
+vex	0	usd_getbounds
+vex	0	usd_getpointinstancebounds
+vex	0	usd_hasapi
+vex	0	usd_haspayload
+vex	0	usd_iprimvar
+vex	0	usd_iprimvarelement
+vex	0	usd_iprimvarelementsize
+vex	0	usd_iprimvarindices
+vex	0	usd_iprimvarinterpolation
+vex	0	usd_iprimvarlen
+vex	0	usd_iprimvarnames
+vex	0	usd_iprimvarsize
+vex	0	usd_iprimvartimesamples
+vex	0	usd_iprimvartypename
+vex	0	usd_isabstract
+vex	0	usd_isactive
+vex	0	usd_isarray
+vex	0	usd_isarrayiprimvar
+vex	0	usd_isarraymetadata
+vex	0	usd_isarrayprimvar
+vex	0	usd_isattrib
+vex	0	usd_iscollection
+vex	0	usd_iscollectionpath
+vex	0	usd_isindexediprimvar
+vex	0	usd_isindexedprimvar
+vex	0	usd_isinstance
+vex	0	usd_isiprimvar
+vex	0	usd_iskind
+vex	0	usd_ismetadata
+vex	0	usd_ismodel
+vex	0	usd_isprim
+vex	0	usd_isprimvar
+vex	0	usd_isrelationship
+vex	0	usd_isstage
+vex	0	usd_istransformreset
+vex	0	usd_istype
+vex	0	usd_isvisible
+vex	1	usd_kind
+vex	0	usd_localtransform
+vex	0	usd_makeattribpath
+vex	0	usd_makecollectionpath
+vex	0	usd_makepropertypath
+vex	0	usd_makerelationshippath
+vex	0	usd_makevalidprimname
+vex	0	usd_makevalidprimpath
+vex	1	usd_metadata
+vex	0	usd_metadataelement
+vex	0	usd_metadatalen
+vex	0	usd_metadatanames
+vex	1	usd_name
+vex	0	usd_parentpath
+vex	0	usd_pointinstance_getbbox
+vex	0	usd_pointinstance_getbbox_center
+vex	0	usd_pointinstance_getbbox_max
+vex	0	usd_pointinstance_getbbox_min
+vex	0	usd_pointinstance_getbbox_size
+vex	0	usd_pointinstance_relbbox
+vex	0	usd_pointinstancetransform
+vex	0	usd_primvar
+vex	0	usd_primvarattribname
+vex	0	usd_primvarelement
+vex	0	usd_primvarelementsize
+vex	0	usd_primvarindices
+vex	0	usd_primvarinterpolation
+vex	0	usd_primvarlen
+vex	0	usd_primvarnames
+vex	0	usd_primvarsize
+vex	0	usd_primvartimesamples
+vex	0	usd_primvartypename
+vex	1	usd_purpose
+vex	0	usd_relationshipforwardedtargets
+vex	0	usd_relationshipnames
+vex	0	usd_relationshiptargets
+vex	0	usd_relbbox
+vex	0	usd_removerelationshiptarget
+vex	0	usd_setactive
+vex	0	usd_setattrib
+vex	0	usd_setattribelement
+vex	0	usd_setcollectionexcludes
+vex	0	usd_setcollectionexpansionrule
+vex	0	usd_setcollectionincludes
+vex	0	usd_setdrawmode
+vex	0	usd_setkind
+vex	0	usd_setmetadata
+vex	0	usd_setmetadataelement
+vex	0	usd_setprimvar
+vex	0	usd_setprimvarelement
+vex	0	usd_setprimvarelementsize
+vex	0	usd_setprimvarindices
+vex	0	usd_setprimvarinterpolation
+vex	0	usd_setpurpose
+vex	0	usd_setrelationshiptargets
+vex	0	usd_settransformorder
+vex	0	usd_settransformreset
+vex	0	usd_setvariantselection
+vex	0	usd_setvisibility
+vex	0	usd_setvisible
+vex	0	usd_specifier
+vex	0	usd_transformname
+vex	0	usd_transformorder
+vex	0	usd_transformsuffix
+vex	0	usd_transformtype
+vex	0	usd_typename
+vex	0	usd_uniquetransformname
+vex	1	usd_variants
+vex	0	usd_variantselection
+vex	0	usd_variantsets
+vex	0	usd_worldtransform
+vex	0	uvdist
+vex	0	uvintersect
+vex	0	uvsample
+vex	0	uvunwrap
+vex	1	variance
+vex	0	velocityname
+vex	1	vertex
+vex	0	vertexattrib
+vex	0	vertexattribsize
+vex	0	vertexattribtype
+vex	0	vertexattribtypeinfo
+vex	0	vertexcurveparam
+vex	0	vertexhedge
+vex	0	vertexindex
+vex	0	vertexnext
+vex	0	vertexpoint
+vex	0	vertexprev
+vex	0	vertexprim
+vex	0	vertexprimindex
+vex	0	vertexprimuv
+vex	0	vnoise
+vex	1	volume
+vex	0	volumecubicsample
+vex	0	volumecubicsamplev
+vex	0	volumegradient
+vex	0	volumeindex
+vex	0	volumeindexactive
+vex	0	volumeindexi
+vex	0	volumeindexorigin
+vex	0	volumeindexp
+vex	0	volumeindextopos
+vex	0	volumeindexu
+vex	0	volumeindexv
+vex	0	volumepostoindex
+vex	0	volumeres
+vex	0	volumesample
+vex	0	volumesamplei
+vex	0	volumesamplep
+vex	0	volumesampleu
+vex	0	volumesamplev
+vex	0	volumesmoothsample
+vex	0	volumesmoothsamplev
+vex	0	volumetransform
+vex	0	volumetypeid
+vex	0	volumevoxeldiameter
+vex	0	vtransform
+vex	1	warning
+vex	0	weightarrayblend
+vex	0	weightarrayfromname
+vex	0	weightarraynormalize
+vex	0	weightarraythreshold
+vex	0	windingnumber
+vex	0	windingnumber2d
+vex	0	wireblinn
+vex	0	wirediffuse
+vex	0	wnoise
+vex	0	wo_nspace
+vex	1	wo_space
+vex	0	wo_vspace
+vex	0	writepixel
+vex	0	wt_nspace
+vex	1	wt_space
+vex	0	wt_vspace
+vex	0	xnoise
+vex	0	xnoised
+vex	0	xyzdist
+vex	0	xyztorgb
