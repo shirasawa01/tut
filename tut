@@ -760,6 +760,27 @@ def yt_base():
     return ["yt-dlp", "--impersonate", CFG["impersonate"]] + cookie_args()
 
 
+# bilibili.com/en/video/... のように言語の区切りが入ったURLは、yt-dlp が
+# Bilibili のものと認識しない（汎用の抽出に落ちて、パート数も取れない）。
+BILI_LOCALE_RE = re.compile(
+    r"^(https?://(?:www\.)?bilibili\.com)/[a-z]{2}(?:-[A-Za-z]{2,4})?(/video/.*)$")
+
+# 直近の yt-dlp の失敗理由。総数が取れなかったときに見せる。
+LAST_YT_ERROR = [""]
+
+
+def normalize_url(url):
+    m = BILI_LOCALE_RE.match(str(url).strip())
+    return m.group(1) + m.group(2) if m else str(url).strip()
+
+
+def _note_yt_error(e):
+    err = (getattr(e, "stderr", "") or "").strip().splitlines()
+    hits = [l for l in err if "ERROR" in l] or err
+    if hits:
+        LAST_YT_ERROR[0] = hits[-1].strip()[:300]
+
+
 def guess_name(url):
     for fmt in ("%(playlist_title)s", "%(title)s"):
         try:
@@ -785,8 +806,8 @@ def expected_count(url):
         for line in out:
             if line.strip().isdigit():
                 return int(line.strip())
-    except Exception:
-        pass
+    except Exception as e:
+        _note_yt_error(e)
 
     # ここまでで取れないサイトがある（Bilibiliのanthologyなど、
     # 遅延ページネーションでplaylist_countが1件要求だとNAのまま返る）。
@@ -800,8 +821,8 @@ def expected_count(url):
         idx = [int(l.strip()) for l in out if l.strip().isdigit()]
         if idx:
             return max(idx)
-    except Exception:
-        pass
+    except Exception as e:
+        _note_yt_error(e)
     return None
 
 
@@ -826,6 +847,11 @@ def parse_items_spec(spec):
 def cmd_get(args):
     need("yt-dlp", "pip install -U \"yt-dlp[default,curl-cffi]\"")
 
+    url = normalize_url(args.url)
+    if url != args.url:
+        print(f"URLを直しました: {url}")
+        args.url = url
+
     name = args.name or guess_name(args.url)
     if not name:
         die("コース名を判定できませんでした。-n で指定してください。")
@@ -845,11 +871,18 @@ def cmd_get(args):
         total = known if (known and known >= on_disk) else (on_disk or 1)
         if fetched is None:
             print(f"  総パート数を取得できませんでした（{total} として続行）")
+            if LAST_YT_ERROR[0]:
+                print(f"    yt-dlp: {LAST_YT_ERROR[0]}")
         else:
             print(f"  取得した総数 {fetched} は手元の {on_disk} より少ないので"
                   f" {total} として続行します")
-    save_meta(d, url=args.url, parts=total)
-    print(f"  全 {total} パート")
+    # 取得できた数か、以前の記録があるときだけ覚える。当て推量の 1 を
+    # 記録すると、次に総数が取れなかったとき「全1パート」が事実になってしまう。
+    if fetched is not None or known:
+        save_meta(d, url=args.url, parts=total)
+        print(f"  全 {total} パート")
+    else:
+        save_meta(d, url=args.url)
 
     # --items 指定時は、その範囲だけを対象にする。
     # meta.jsonにも覚えさせておく。`tut run`が後で`get`をやり直すとき、
@@ -857,7 +890,10 @@ def cmd_get(args):
     items_spec = getattr(args, "items", None)
     if items_spec:
         wanted = parse_items_spec(items_spec)
-        if total:
+        # 総数を取れなかったときは範囲を判定できない。そのまま yt-dlp に任せる
+        # （総数を取り損ねただけで --items 4 が弾かれていた）。
+        # 以前の記録も当てにしない。取り損ねたときの 1 が残っていることがある。
+        if fetched is not None:
             over = sorted(i for i in wanted if i > total)
             if over:
                 die(f"総パート数 {total} を超えています: {over}")
@@ -1293,6 +1329,7 @@ def cmd_subs(args):
 
     lang = args.lang or CFG["whisper_lang"]
     url = load_meta(d).get("url")
+    url = normalize_url(url) if url else url
     src = None
 
     want_official = args.official or (CFG["try_official_subs"]
@@ -3029,6 +3066,7 @@ def cmd_series(args):
     コースにして、シリーズ名のフォルダにまとめる。
     """
     need("yt-dlp")
+    args.url = normalize_url(args.url)
     items = playlist_items(args.url)
     if not items:
         die("プレイリストに動画が見つかりません。")
