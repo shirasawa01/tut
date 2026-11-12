@@ -104,6 +104,12 @@ DEFAULTS = {
     "translator": "",           # クローンしたリポジトリのパス
     "translate_model": "gpt-5.6-terra",
     "translate_to": "Japanese",
+    # 翻訳の指示の組み立て方。
+    #   legacy  従来どおり。用語集の指示と語をそのまま並べる
+    #   strict  語を「名前は英語のまま / 概念語はカタカナ / それ以外は訳す」の
+    #           3つに分けさせる。訳すべき語まで英語で残るのを防ぐ
+    # `tut bench --styles legacy,strict` で同じ抜粋を訳し比べられる。
+    "translate_style": "legacy",
     # 翻訳ツールの既定は 0 だが、推論モデル（GPT-5.x 等）は 1 しか受け付けず
     # 400 で弾かれる。空文字にすると指定しない（ツールの既定に任せる）。
     "temperature": "1",
@@ -221,6 +227,24 @@ atof atoi itoa sprintf chramp chs chi chf chv
 @ UI上の文言（Tool Options, Create at Object Level 等）は英語のまま
 @ ノード名や関数名は、ふつうの英単語（append, insert, scatter, merge, sort 等）でも英語のまま残す。動詞として使われている場合だけ訳す
 """
+
+
+# カタカナで書く概念語の既定。名前（ノード・関数・パラメータ）ではなく、
+# 日本語の会話でもカタカナで通じる語だけを置く。
+# glossary.txt に `英語 = カタカナ` と書けば足せる。`英語 = -` で外せる。
+DEFAULT_KANA = {
+    "attribute": "アトリビュート",
+    "point": "ポイント",
+    "vertex": "バーテックス",
+    "primitive": "プリミティブ",
+    "geometry": "ジオメトリ",
+    "node": "ノード",
+    "parameter": "パラメータ",
+    "mesh": "メッシュ",
+    "polygon": "ポリゴン",
+    "viewport": "ビューポート",
+}
+KANA_LINE = re.compile(r"^([A-Za-z][A-Za-z0-9 _-]*?)\s*=\s*(\S.*)$")
 
 
 # ══════════════════════════════════════════════
@@ -457,6 +481,8 @@ def glossary_terms(d):
         line = line.strip()
         if not line or line.startswith("#") or line.startswith("@"):
             continue
+        if KANA_LINE.match(line):       # `英語 = カタカナ` は glossary_kana が読む
+            continue
         for w in line.split():
             if w.lower() not in seen:
                 seen.add(w.lower())
@@ -479,6 +505,36 @@ def glossary_rules(d):
             seen.add(r)
             rules.append(r)
     return rules
+
+
+def glossary_kana(d):
+    """カタカナで書く概念語。{英語（小文字）: カタカナ}
+
+    既定の表に、用語集の `英語 = カタカナ` の行を層の順に重ねる。
+    """
+    kana = dict(DEFAULT_KANA)
+    for line in glossary(d).splitlines():
+        m = KANA_LINE.match(line.strip())
+        if not m:
+            continue
+        en, ja = m.group(1).strip().lower(), m.group(2).strip()
+        if ja == "-":
+            kana.pop(en, None)
+        else:
+            kana[en] = ja
+    return kana
+
+
+def _singular(w):
+    """複数形を単数形の候補に。points → point, meshes → mesh, vertices → vertex"""
+    out = [w]
+    if w.endswith("ices"):
+        out.append(w[:-4] + "ex")
+    if w.endswith("es"):
+        out.append(w[:-2])
+    if w.endswith("s"):
+        out.append(w[:-1])
+    return out
 
 
 # ── 各段階が終わっているかどうかは、ファイルの有無だけで判断する ──
@@ -1345,13 +1401,172 @@ def cmd_prep(args):
 #  translate — 日本語化
 # ══════════════════════════════════════════════
 
-def build_instruction(d, to_lang):
+def glossary_term_lines(d):
+    """用語集の「残す語」の行を、行ごとの語の並びで返す。
+
+    重複を落とす glossary_terms と違い、行の中の並びを保つ。
+    Copy to Points のような複数語の名前を拾い直すのに使う。
+    """
+    out = []
+    for line in glossary(d).splitlines():
+        line = line.strip()
+        if (not line or line.startswith("#") or line.startswith("@")
+                or KANA_LINE.match(line)):
+            continue
+        out.append(line.split())
+    return out
+
+
+def relevant_terms(d, src_text, limit=1500):
+    """用語集の語のうち、この動画の英語字幕に実際に出てくる『名前』だけ。
+
+    用語集が育つほど指示が長くなり、1語あたりの追従が落ちる。
+    出てこない語を渡しても意味がないので、原文と突き合わせて絞る。
+
+    用語集は空白区切りなので Copy to Points が Copy / to / Points に
+    ばらけている。そのまま渡すと copy や points まで「残す語」になる。
+    用語集の行の中で隣り合っている語が、原文でも同じ順で続いていたら
+    1つの名前として拾い直す（scatter points は行の中で隣り合って
+    いないので、名前にはならない）。
+
+    単独で出てくる語は控えめに拾う。ここで動詞を名前と取り違えると
+    「copy を英語のまま残せ」という指示になり、直したい問題を自分で作る。
+    拾い損ねても、名前は英語のままという規則自体は効いている。
+      ・概念語（attribute など）は名前にしない
+      ・用語集で大文字始まりの語（Scatter、Copy）は、原文の文中で
+        大文字始まりのときだけ名前とみなす。文頭は判断がつかないので除く
+    """
+    kana = glossary_kana(d)
+    forms, pairs = {}, {}
+    for words in glossary_term_lines(d):
+        for k, w in enumerate(words):
+            forms.setdefault(w.lower(), w)
+            if k + 1 < len(words):
+                pairs.setdefault((w.lower(), words[k + 1].lower()),
+                                 (w, words[k + 1]))
+
+    def is_kana(wl):
+        return any(x in kana for x in _singular(wl))
+
+    def weak(wl):       # to, of のような、名前の中にしか意味のない語
+        return len(wl) <= 2 and not forms[wl].isupper()
+
+    found = {}
+
+    def flush(run):
+        """run は [(語, 文頭か)]。用語集で隣り合う語の並びだけが届く。"""
+        while run and weak(run[0][0].lower()):
+            run = run[1:]
+        while run and weak(run[-1][0].lower()):
+            run = run[:-1]
+        if not run:
+            return
+        low = [t.lower() for t, _ in run]
+        if len(run) == 1:
+            tok, initial = run[0]
+            if is_kana(low[0]):
+                return
+            if forms[low[0]][:1].isupper() and (initial or not tok[:1].isupper()):
+                return
+            name = forms[low[0]]
+        else:
+            # 綴りは、その並びが書かれている行のものを使う
+            # （wrangle が別の行に小文字であっても Attribute Wrangle と出す）
+            name = " ".join([pairs[(low[k], low[k + 1])][0]
+                             for k in range(len(low) - 1)]
+                            + [pairs[(low[-2], low[-1])][1]])
+        found.setdefault(name.lower(), name)
+
+    run, last, last_end = [], None, None
+    for m in re.finditer(r"[A-Za-z][A-Za-z0-9_]*", src_text):
+        wl = m.group(0).lower()
+        before = src_text[:m.start()].rstrip(" ")
+        item = (m.group(0), not before or before[-1] in ".!?")
+        joined = (last_end is not None
+                  and src_text[last_end:m.start()].strip(" ") == "")
+        if run and joined and (last, wl) in pairs:
+            run.append(item)
+        else:
+            flush(run)
+            run = [item] if wl in forms else []
+        last, last_end = wl, m.end()
+    flush(run)
+
+    out, size = [], 0
+    for name in found.values():
+        if size + len(name) + 2 > limit:
+            break
+        out.append(name)
+        size += len(name) + 2
+    return out
+
+
+def build_instruction(d, to_lang, style=None, src_entries=None):
+    style = (style or str(CFG["translate_style"])).strip().lower()
+    if style == "strict":
+        return build_instruction_strict(d, to_lang, src_entries or [])
     lines = [f"Translate English to {to_lang}."]
     rules = glossary_rules(d)
     lines += [f"・{r}" for r in rules[:6]]   # 増やすと1語あたりの追従が落ちる
     terms = glossary_terms(d)
     if terms:
         lines.append(f"・Keep these as-is: {terms[:300]}")
+    return "\n".join(lines)
+
+
+def build_instruction_strict(d, to_lang, src_entries):
+    """語を3つに分けさせる指示。
+
+    従来の指示は「ノード名や関数名は英語のまま」とだけ言い、どれが名前かは
+    モデル任せだった。判断がつかないモデルは技術的に見える語を全部残す
+    （default behavior、high-resolution、pieces of geometry）。
+    残すものを『名前』に限り、それ以外は訳すと明示する。
+
+    名前をカタカナにしないことも明示する。英語版のHoudiniを使う人は
+    Scatter や Copy to Points を綴りで覚えているので、
+    スキャッター、コピートゥーポイントと書かれると読めない。
+    """
+    kana = glossary_kana(d)
+    names = relevant_terms(d, " ".join(e.text for e in src_entries))
+    lines = [
+        f"You translate the English subtitles of a Houdini / CG tutorial "
+        f"into {to_lang}. The viewer uses the English version of Houdini.",
+        "",
+        "Sort every English word or phrase into one of three groups.",
+        "",
+        "1. NAMES: keep in English, spelled as in the source. This covers "
+        "node names, parameter names, function names, attribute names, "
+        "UI labels, menu items, file names and code. Never transliterate "
+        "a name into katakana: write Scatter, not スキャッター; "
+        "Copy to Points, not コピートゥーポイント.",
+    ]
+    if kana:
+        pairs = ", ".join(f"{en}={ja}" for en, ja in kana.items())
+        lines.append(
+            f"2. CONCEPT WORDS: write in katakana, singular and plural alike: "
+            f"{pairs}. Inside a name they stay English "
+            f"(Attribute Wrangle, Point Wrangle).")
+    lines += [
+        f"3. EVERYTHING ELSE: translate into natural {to_lang}. Do not leave "
+        "ordinary English in the output, even when it sounds technical: "
+        "\"default behavior\" → 既定の挙動, \"high-resolution\" → 高解像度, "
+        "\"values\" → 値, \"pieces of geometry\" → 複数のジオメトリ, "
+        "\"loading\" → 読み込み.",
+        "",
+        "Many node names are also ordinary English words (merge, scatter, "
+        "sort, copy, transform). Such a word is a NAME only when the speaker "
+        "means the node, tool or function itself (\"add a Merge node\", "
+        "\"the Scatter SOP\"). When it describes what happens, it belongs to "
+        "group 3: \"merge them together\" → 結合する, "
+        "\"scatter points over the surface\" → サーフェス上にポイントをばらまく.",
+    ]
+    if names:
+        lines += ["", "NAMES that occur in this video: " + ", ".join(names)]
+    rules = glossary_rules(d)
+    if rules:
+        lines += ["", "Notes from the viewer (the rules above win if they "
+                      "disagree):"]
+        lines += [f"・{r}" for r in rules[:6]]
     return "\n".join(lines)
 
 
@@ -1389,7 +1604,8 @@ def cmd_translate(args):
             f.unlink()
         print(f"  前回の進捗を破棄しました（{len(stale)} 件）")
 
-    instruction = build_instruction(d, CFG["translate_to"])
+    instruction = build_instruction(d, CFG["translate_to"],
+                                    src_entries=load_srt(src))
     print(f"翻訳: {src.name} → {dst.name}")
     print(f"  モデル {CFG['translate_model']} / {len(load_srt(src))} エントリ")
     print("  指示:")
@@ -1499,13 +1715,10 @@ def _codeish(tok, nxt):
 
 def _allowed(tok, allowed):
     """用語集にある語か。複数形（attributes）は単数形でも照合する。"""
-    w = tok.lower()
-    return (w in allowed
-            or (w.endswith("s") and w[:-1] in allowed)
-            or (w.endswith("es") and w[:-2] in allowed))
+    return any(w in allowed for w in _singular(tok.lower()))
 
 
-def find_leftovers(entries, allowed):
+def find_leftovers(entries, allowed, kana=()):
     """日本語字幕に残った英語を、句の単位で拾う。
 
     空白だけを挟んで並んだ英単語は1つの句にまとめる
@@ -1520,6 +1733,16 @@ def find_leftovers(entries, allowed):
     返すのは (統計, {句: 記録})。
     """
     allowed = {w.lower() for w in allowed}
+    kana = {w.lower() for w in kana}
+
+    def is_bad(tok):
+        # カタカナで書くと決めた語が小文字の英語で残っていたら、用語集に
+        # あっても数える（Attribute Wrangle のせいで attribute が通ってしまう）。
+        # 大文字始まりは名前の一部とみて、用語集どおりに扱う。
+        if tok[:1].islower() and any(w in kana for w in _singular(tok.lower())):
+            return True
+        return not _allowed(tok, allowed)
+
     hits = {}
     stat = {"lines": len(entries), "hit_lines": 0, "words": 0, "en_words": 0}
     for e in entries:
@@ -1541,7 +1764,7 @@ def find_leftovers(entries, allowed):
             plain = [m for m in ph
                      if not _codeish(m.group(0), t[m.end():m.end() + 1])]
             stat["en_words"] += len(plain)
-            bad = [m for m in plain if not _allowed(m.group(0), allowed)]
+            bad = [m for m in plain if is_bad(m.group(0))]
             if not bad:
                 continue
             hit = True
@@ -1576,7 +1799,8 @@ def report_leftovers(d, entries, top=6):
     用語集に足した語は次から数えなくなるので、一覧は
     『訳すべきなのに残った語』に近づいていく。
     """
-    stat, hits = find_leftovers(entries, glossary_terms(d).split())
+    stat, hits = find_leftovers(entries, glossary_terms(d).split(),
+                                glossary_kana(d))
     path = d / "work" / "untranslated.txt"
     if not hits:
         if path.exists():
@@ -2553,6 +2777,13 @@ def cmd_bench(args):
     specs = [m.strip() for m in args.models.split(",") if m.strip()]
     if not specs:
         die("--models にモデル名をカンマ区切りで指定してください。")
+    styles = [x.strip().lower() for x in
+              (args.styles or str(CFG["translate_style"])).split(",") if x.strip()]
+    for x in styles:
+        if x not in ("legacy", "strict"):
+            die(f"知らない指示の種類です: {x}（legacy か strict）")
+    # 指示の違いも、モデルの違いと同じ表に並べて比べる
+    runs = [(spec, style) for spec in specs for style in styles]
 
     entries = load_srt(src)
     start = max(0, args.start)
@@ -2565,7 +2796,9 @@ def cmd_bench(args):
     test_srt = bench / "input.srt"
     save_srt(test_srt, slice_)
 
-    instruction = build_instruction(d, CFG["translate_to"])
+    # 名前の一覧は本番と同じく字幕全体から拾う（抜粋だけから拾うと短くなりすぎる）
+    instructions = {x: build_instruction(d, CFG["translate_to"], x, entries)
+                    for x in styles}
     prices = load_prices()
     if not prices and not PRICE_FILE.exists():
         PRICE_FILE.write_text(
@@ -2578,26 +2811,32 @@ def cmd_bench(args):
     # 出てこない語まで数えると、守れていないように見えてしまう。
     src_text = " ".join(e.text for e in slice_).lower()
     allowed = glossary_terms(d).split()
+    kana = glossary_kana(d)
+    # カタカナで書くと決めた語は追跡から外す（英語で残っていないのが正しい）
     terms = [w for w in allowed
-             if len(w) > 2 and w.lower() in src_text]
+             if len(w) > 2 and w.lower() in src_text
+             and not any(x in kana for x in _singular(w.lower()))]
 
     slice_sec = (slice_[-1].end - slice_[0].start) / 1000
     print(f"{len(slice_)} 行（{start + 1}〜{start + len(slice_)}行目"
-          f" / 映像 {hms(slice_sec)}）を {len(specs)} モデルで比較します")
+          f" / 映像 {hms(slice_sec)}）を {len(runs)} 通りで比較します"
+          f"（モデル {len(specs)} × 指示 {len(styles)}）")
     print(f"  原文に出てくる用語 {len(terms)} 語を追跡: "
           f"{', '.join(terms[:8])}{' …' if len(terms) > 8 else ''}\n")
 
     results = []
-    for spec in specs:
+    for spec, style in runs:
         name, url = split_model(spec)
-        out_srt = bench / f"{sanitize(name)}.srt"
+        label = name if len(styles) == 1 else f"{name}[{style}]"
+        out_srt = bench / f"{sanitize(label)}.srt"
         for f in bench.glob("input.srt.progress_*.csv"):
             f.unlink()
         if out_srt.exists():
             out_srt.unlink()
 
         cmd = ["node", str(cli), "--input", str(test_srt), "--output", str(out_srt),
-               "-m", name, "-s", instruction, "--structured", args.structured]
+               "-m", name, "-s", instructions[style],
+               "--structured", args.structured]
         temp = str(CFG["temperature"]).strip()
         if temp:
             cmd += ["-t", temp]
@@ -2614,7 +2853,7 @@ def cmd_bench(args):
             env["OPENAI_BASE_URL"] = url
             env.setdefault("OPENAI_API_KEY", "local")
 
-        print(f"── {name}{f'  @{url}' if url else ''} ──")
+        print(f"── {label}{f'  @{url}' if url else ''} ──")
         t0 = time.time()
         try:
             p = subprocess.run(cmd, cwd=repo, capture_output=True, env=env,
@@ -2622,7 +2861,7 @@ def cmd_bench(args):
                                timeout=args.timeout)
         except subprocess.TimeoutExpired:
             print(f"  時間切れ（{args.timeout}秒）\n")
-            results.append({"model": name, "error": "timeout"})
+            results.append({"model": label, "error": "timeout"})
             continue
         elapsed = time.time() - t0
         log = (p.stdout or "") + (p.stderr or "")
@@ -2630,7 +2869,7 @@ def cmd_bench(args):
         if not out_srt.exists():
             print("  失敗（出力が作られませんでした）")
             print(f"  {log.strip()[-300:]}\n")
-            results.append({"model": name, "error": "failed"})
+            results.append({"model": label, "error": "failed"})
             continue
 
         got = load_srt(out_srt)
@@ -2645,18 +2884,19 @@ def cmd_bench(args):
                     break
             print("  0 行（訳文が空です）")
             print(f"  {hint or log.strip()[-300:] or '出力なし'}\n")
-            results.append({"model": name, "error": "empty"})
+            results.append({"model": label, "error": "empty"})
             continue
 
         out_text = "\n".join(e.text for e in got).lower()
         kept = sum(1 for w in terms if w.lower() in out_text)
-        left, _ = find_leftovers(got, allowed)
+        left, _ = find_leftovers(got, allowed, kana)
         left_pct = round(left["hit_lines"] / max(1, left["lines"]) * 100)
         lens = [len(e.text) for e in got]
         u = parse_usage(log)
         cost = estimate_cost(name, u, prices)
         r = {
-            "model": name, "n": len(got), "want": len(slice_),
+            "model": label, "api": name, "style": style,
+            "n": len(got), "want": len(slice_),
             "chars": sum(lens) // max(1, len(lens)),
             "terms": f"{kept}/{len(terms)}" if terms else "—",
             "left": left_pct, "left_words": left["words"],
@@ -2699,7 +2939,7 @@ def cmd_bench(args):
     hist = bench / "history.tsv"
     head = ("date\tmodel\tstructured\teffort\tlines\tok\tchars"
             "\tterms\twasted\ttok_in\ttok_out\tsec\tcost"
-            "\tleft_pct\tleft_words")
+            "\tleft_pct\tleft_words\tstyle")
     new = not hist.exists()
     if not new:
         # 列を足す前に作られた履歴は、見出しだけ新しい形に揃える
@@ -2714,11 +2954,12 @@ def cmd_bench(args):
         for r in results:
             if r.get("error"):
                 continue
-            f.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{r['model']}\t"
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{r['api']}\t"
                     f"{args.structured}\t{CFG['reasoning_effort']}\t{r['want']}\t"
                     f"{r['n']}\t{r['chars']}\t{r['terms']}\t{r['wasted']}\t"
                     f"{r['tok_in']}\t{r['tok_out']}\t{r['sec']:.0f}\t"
-                    f"{r['cost'] or ''}\t{r['left']}\t{r['left_words']}\n")
+                    f"{r['cost'] or ''}\t{r['left']}\t{r['left_words']}"
+                    f"\t{r['style']}\n")
 
     ok_models = [r["model"] for r in results if not r.get("error")]
     if not ok_models:
@@ -2726,15 +2967,16 @@ def cmd_bench(args):
         return
 
     loaded = {n: load_srt(bench / f"{sanitize(n)}.srt") for n in ok_models}
+    wid = max(len(n) for n in ok_models) + 2
     cmp_path = bench / "compare.txt"
     with cmp_path.open("w", encoding="utf-8") as f:
         f.write(f"{len(slice_)} 行 / {', '.join(ok_models)}\n\n")
         for i, e in enumerate(slice_):
             f.write(f"[{start + i + 1}] {ms_to_tc(e.start)}\n")
-            f.write(f"  EN      {e.text}\n")
+            f.write(f"  {'EN':<{wid}}{e.text}\n")
             for n in ok_models:
                 v = loaded[n]
-                f.write(f"  {n[:14]:<14}"
+                f.write(f"  {n:<{wid}}"
                         f"{v[i].text if i < len(v) else '（行が足りません）'}\n")
             f.write("\n")
 
@@ -2745,11 +2987,12 @@ def cmd_bench(args):
         for n in ok_models:
             v = loaded[n]
             t = v[i].text if i < len(v) else "（行が足りません）"
-            print(f"  {n[:14]:<14}{t[:70]}")
+            print(f"  {n:<{wid}}{t[:70]}")
 
     print(f"\n全文: {cmp_path}")
     print(f"履歴: {hist}")
-    print("決めたら: tut config --set translate_model=<モデル名>")
+    print("決めたら: tut config --set translate_model=<モデル名>"
+          " --set translate_style=<legacy|strict>")
 
 
 def playlist_items(url):
@@ -2934,6 +3177,9 @@ def main():
     p.add_argument("name")
     p.add_argument("--models", required=True,
                    help="カンマ区切り。例: gpt-5.6-terra,gpt-5-mini")
+    p.add_argument("--styles",
+                   help="指示の種類をカンマ区切りで。例: legacy,strict"
+                        "（省略時は設定の translate_style）")
     p.add_argument("--lines", type=int, default=60, help="試す行数（既定60）")
     p.add_argument("--start", type=int, default=100,
                    help="何行目から取るか（既定100。冒頭は挨拶で参考にならない）")

@@ -30,6 +30,28 @@
 - 残したい語（ノード名など）は `glossary.txt` に足すと、次から数えなくなる。
 - `tut bench` の「英語残り」列は同じ検査の結果で、指示やモデルを数十行で比べるときの物差しになる。
 
+### 翻訳の指示（`translate_style`）
+
+| 値 | 内容 |
+| --- | --- |
+| `legacy`（既定） | 従来どおり。用語集の指示と語をそのまま並べる |
+| `strict` | 語を「名前は英語のまま / 概念語はカタカナ / それ以外は訳す」の3つに分けさせる |
+
+`strict` は、訳すべき語（default behavior など）まで英語で残るのを防ぐためのもの。
+
+- **名前**（ノード・パラメータ・関数・UIの文言・コード）は英語のまま。カタカナにもしない（Scatter、Copy to Points）。
+  用語集の語のうち、その動画の英語字幕に実際に出てくるものだけを指示に載せる。
+- **概念語**はカタカナ。既定は attribute, point, vertex, primitive, geometry, node, parameter, mesh, polygon, viewport。
+  `glossary.txt` に `edge = エッジ` と書けば足せる。`node = -` で外せる。
+- **それ以外**は日本語に訳す。
+
+同じ抜粋を両方の指示で訳して比べる:
+
+```sh
+tut bench <NAME> --models gpt-5.6-terra,gpt-6.1-terra --styles legacy,strict
+tut config --set translate_style=strict      # 決めたら
+```
+
 ## リポジトリの中身
 
 | ファイル | 役割 |
