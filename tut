@@ -2050,8 +2050,9 @@ def cmd_run(args):
         a.lang = None; a.force_whisper = False; a.official = False
         a.max_entries = a.max_chars = a.max_sec = None
         a.structured = "array"; a.context = None
+        a.temperature = None; a.batch_sizes = None
         a.speaker = None; a.max_speed = None; a.no_subs = False
-        a.jobs = None; a.limit = None
+        a.jobs = None; a.limit = None; a.no_merge = False
         globals()[f"cmd_{stage}"](a)
 
         if stage == "tts":
