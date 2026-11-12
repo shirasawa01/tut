@@ -10,6 +10,7 @@ tut — 動画を入手して、日本語字幕と吹き替えを付けるまで
             tut translate <NAME>        日本語化
             tut check <NAME>            日本語字幕に残った英語を洗い出す
   吹き替え  tut tts <NAME>              VOICEVOXで行ごとに音声化
+            tut readings <NAME>         読み上げる文を確かめる（英語→カタカナ）
             tut fit <NAME>              尺に収まらない行を洗い出す
             tut assemble <NAME>         1本の音声トラックに組む
             tut mux <NAME>              動画の音声を差し替える
@@ -29,6 +30,7 @@ tut — 動画を入手して、日本語字幕と吹き替えを付けるまで
 import argparse
 import array
 import bisect
+import hashlib
 import json
 import os
 import re
@@ -110,6 +112,9 @@ DEFAULTS = {
     #           3つに分けさせる。訳すべき語まで英語で残るのを防ぐ
     # `tut bench --styles legacy,strict` で同じ抜粋を訳し比べられる。
     "translate_style": "legacy",
+    # 読み上げのとき、字幕に残った英語をカタカナに置き換えてから VOICEVOX に渡す。
+    # 字幕はそのまま。英単語の前後で間が空くのを防ぐ。
+    "tts_readings": True,
     # 翻訳ツールの既定は 0 だが、推論モデル（GPT-5.x 等）は 1 しか受け付けず
     # 400 で弾かれる。空文字にすると指定しない（ツールの既定に任せる）。
     "temperature": "1",
@@ -2081,6 +2086,177 @@ def cmd_check(args):
 
 
 # ══════════════════════════════════════════════
+#  読み — 字幕に残った英語を、読み上げ用にカタカナにする
+# ══════════════════════════════════════════════
+#
+# VOICEVOX（OpenJTalk）は辞書に無い英単語を、文の流れから切り離して
+# 読む。「この attribute は」の attribute が独立したかたまりになり、
+# 前後に間が空いて聞き取りにくい。
+# 字幕は英語のまま残し、読み上げる文だけカタカナに置き換える。
+#
+# 読みの表は lexicon/readings.tsv（自動生成）と readings_extra.tsv（手で直した
+# もの）。自分で足すなら ~/.tut_readings.tsv、シリーズの readings.tsv、
+# コースの work/readings.tsv。後の層ほど優先。
+
+READING_FILES = ("readings.tsv", "readings_extra.tsv")
+SPOKEN_RUN_RE = re.compile(
+    r"[@$]?[A-Za-z][A-Za-z0-9_']*(?:[ \-]+[@$]?[A-Za-z][A-Za-z0-9_']*)*")
+SPOKEN_PART_RE = re.compile(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|[0-9]+")
+_READINGS = None
+_HAND_READINGS = None
+
+
+def _parse_readings(text, into):
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        parts = re.split(r"\t+|\s{2,}", line.strip(), maxsplit=1)
+        if len(parts) == 2 and parts[1].strip():
+            into[parts[0].strip().lower()] = parts[1].strip()
+
+
+def load_readings(d):
+    """{英語（小文字）: カタカナ}。リポジトリの表に、利用者の層を重ねる。"""
+    global _READINGS, _HAND_READINGS
+    if _READINGS is None:
+        _READINGS, _HAND_READINGS = {}, {}
+        for fn in READING_FILES:
+            f = LEXICON_DIR / fn
+            if f.exists():
+                _parse_readings(f.read_text(encoding="utf-8"), _READINGS)
+        f = LEXICON_DIR / "readings_extra.tsv"
+        if f.exists():
+            _parse_readings(f.read_text(encoding="utf-8"), _HAND_READINGS)
+    table = dict(_READINGS)
+    hand = dict(_HAND_READINGS)
+    _parse_readings(read_layers(d, "readings.tsv"), hand)
+    table.update(hand)
+    # 手で書いた読みは印を付けて区別する（略語の判定で使う）
+    table[_HAND_KEY] = hand
+    return table
+
+
+_HAND_KEY = "\0hand"
+
+
+def _read_word(w, table, standalone=True):
+    """1語の読み。分からなければ None。
+
+    表に無ければ、つながった語を分けて読む（polyExtrude、fit01、
+    point_count）。数字はそのまま（VOICEVOX が読む）。
+    大文字だけの略語（VDB、UV）と1文字は、表に無ければそのまま。
+    VOICEVOX が1文字ずつ読み、それが略語の正しい読み方になる。
+    """
+    lw = w.lower()
+    hand = table.get(_HAND_KEY, {})
+    if lw in hand:
+        return hand[lw]
+    if len(w) == 1:
+        return w
+    # 大文字3文字以下の単独の語は略語とみなして1文字ずつ読ませる
+    # （PDG、XZ、FF）。自動の表はこれを英単語として読んでしまう。
+    # 識別子の一部（OUT_PILLAR の OUT）は英単語として読む。
+    if standalone and w.isupper() and len(w) <= 3:
+        return w
+    if lw in table:
+        return table[lw]
+    if standalone and w.isupper() and len(w) <= 5:
+        return w
+    parts = [x for x in re.split(r"_+", w) if x]
+    if len(parts) == 1:
+        parts = SPOKEN_PART_RE.findall(w)
+        if len(parts) <= 1:
+            return None
+    out = []
+    for p in parts:
+        r = p if p.isdigit() else _read_word(p, table, standalone=False)
+        if r is None:
+            return None
+        out.append(r)
+    return "".join(out)
+
+
+def spoken_text(text, table, missing=None):
+    """字幕の1行を、読み上げ用に直す。
+
+    英語のかたまり（Copy to Points、Attribute Wrangle）は語ごとに読みを
+    当てて1つにつなげる。前後の空白も詰める。空白が残ると、そこで
+    区切られて間が空く。
+
+    読みが分からない語は英語のまま残し、missing に数える。
+    """
+    def run(m):
+        out = []
+        for t in re.split(r"[ \-]+", m.group(0)):
+            if not t:
+                continue
+            prefix = ""
+            if t[:1] == "@":
+                prefix, t = "アット", t[1:]
+            elif t[:1] == "$":
+                prefix, t = "ドル", t[1:]
+            r = _read_word(t, table)
+            if r is None:
+                if missing is not None:
+                    missing[t] = missing.get(t, 0) + 1
+                r = t
+            out.append(prefix + r)
+        # 英語のまま残った語どうしは空白で区切る（つなげると別の語になる）
+        joined = out[0]
+        for a in out[1:]:
+            sep = (" " if re.search(r"[A-Za-z0-9]$", joined)
+                   and re.match(r"[A-Za-z0-9]", a) else "")
+            joined += sep + a
+        return joined
+
+    s = SPOKEN_RUN_RE.sub(run, text)
+    # 日本語と隣り合う空白を詰める
+    s = re.sub(r"(?<=[^\x00-\x7f]) +| +(?=[^\x00-\x7f])", "", s)
+    return s
+
+
+def report_missing_readings(d, missing, top=12):
+    path = d / "work" / "readings_missing.txt"
+    if not missing:
+        if path.exists():
+            path.unlink()
+        return
+    rows = sorted(missing.items(), key=lambda kv: (-kv[1], kv[0].lower()))
+    with path.open("w", encoding="utf-8") as f:
+        f.write("読みが分からず、英語のまま VOICEVOX に渡す語\n")
+        f.write("直すなら work/readings.tsv（このコースだけ）か "
+                "~/.tut_readings.tsv（全体）に\n「英語<TAB>カタカナ」で書く。\n\n")
+        for w, n in rows:
+            f.write(f"{w}\t{n}回\n")
+    shown = ", ".join(f"{w} {n}" for w, n in rows[:top])
+    print(f"  読みが分からない語 {len(rows)}種: {shown}"
+          f"{' …' if len(rows) > top else ''}")
+    print(f"    → {path}")
+
+
+def cmd_readings(args):
+    """読み上げる文を、VOICEVOX を使わずに確かめる。"""
+    d = course_dir(args.name)
+    src = d / "subs" / "ja.srt"
+    if not src.exists():
+        die(f"{src} がありません。先に `tut translate` を実行してください。")
+    table = load_readings(d)
+    missing = {}
+    entries = load_srt(src)
+    out = d / "work" / "spoken.txt"
+    changed = 0
+    with out.open("w", encoding="utf-8") as f:
+        for i, e in enumerate(entries, 1):
+            sp = spoken_text(e.text, table, missing)
+            if sp != e.text:
+                changed += 1
+                f.write(f"[{i}] {ms_to_tc(e.start)}\n  字幕 {e.text}\n"
+                        f"  読み {sp}\n\n")
+    print(f"読み: {len(entries)} 行のうち {changed} 行を置き換え → {out}")
+    report_missing_readings(d, missing)
+
+
+# ══════════════════════════════════════════════
 #  tts — VOICEVOX で行ごとに音声化
 # ══════════════════════════════════════════════
 
@@ -2280,6 +2456,13 @@ def cmd_tts(args):
         merged = merge_utterances(entries)
         entries = [Entry(a, b, t) for a, b, t, _ in merged]
 
+    # 読み上げる文。字幕に残った英語をカタカナにする（字幕はそのまま）
+    spoken = [e.text for e in entries]
+    missing = {}
+    if CFG["tts_readings"] and not args.no_readings:
+        table = load_readings(d)
+        spoken = [spoken_text(t, table, missing) for t in spoken]
+
     lines_dir = d / "audio" / "lines"
     lines_dir.mkdir(parents=True, exist_ok=True)
     jobs = max(1, args.jobs or CFG["tts_jobs"])
@@ -2290,6 +2473,10 @@ def cmd_tts(args):
     if merged is not None and len(entries) != sub_n:
         print(f"  字幕 {sub_n} 行 → {len(entries)} 発話にまとめました"
               f"（文の途中の沈黙を防ぐため）")
+    n_read = sum(1 for e, sp in zip(entries, spoken) if sp != e.text)
+    if n_read:
+        print(f"  英語をカタカナで読む発話 {n_read}（字幕は英語のまま）")
+    report_missing_readings(d, missing)
 
     # ① 長さを測る。合成しないので速い。並列で投げる。
     print("  長さを測定中...")
@@ -2298,7 +2485,7 @@ def cmd_tts(args):
 
     def measure(i):
         raw = vv_post("/audio_query",
-                      {"text": entries[i].text, "speaker": CFG["speaker"]})
+                      {"text": spoken[i], "speaker": CFG["speaker"]})
         queries[i] = query_parts(json.loads(raw.decode("utf-8")))
         done[0] += 1
         if done[0] % 50 == 0:
@@ -2310,11 +2497,15 @@ def cmd_tts(args):
 
     # ② 配置と話速を決める。前から順に積むので直列。
     rows = plan_speech(entries, queries)
+    for r, sp in zip(rows, spoken):
+        r["spoken"] = sp
 
     # ③ 合成。設定が変わっていない既存ファイルは使い回す。
     todo = []
     for r in rows:
-        r["sig"] = voice_signature(r["speed"])
+        # 読む文も指紋に含める。訳や読みを直したら作り直す
+        r["sig"] = (voice_signature(r["speed"]) + "/"
+                    + hashlib.sha1(r["spoken"].encode("utf-8")).hexdigest()[:10])
         wav = lines_dir / r["wav"]
         if wav.exists() and not args.force:
             old = _old_sig(d, r["index"])
@@ -2329,7 +2520,7 @@ def cmd_tts(args):
     def synth(r):
         try:
             raw = vv_post("/audio_query",
-                          {"text": r["text"], "speaker": CFG["speaker"]})
+                          {"text": r["spoken"], "speaker": CFG["speaker"]})
             q = apply_voice_params(json.loads(raw.decode("utf-8")), r["speed"])
             audio = vv_post("/synthesis", {"speaker": CFG["speaker"]}, q)
             (lines_dir / r["wav"]).write_bytes(audio)
@@ -2661,6 +2852,7 @@ def cmd_run(args):
         a.temperature = None; a.batch_sizes = None
         a.speaker = None; a.max_speed = None; a.no_subs = False
         a.jobs = None; a.limit = None; a.no_merge = False
+        a.no_readings = False
         globals()[f"cmd_{stage}"](a)
 
         if stage == "tts":
@@ -3373,7 +3565,13 @@ def main():
     p.add_argument("--limit", type=int, help="先頭N行だけ作る（試聴用）")
     p.add_argument("--no-merge", action="store_true",
                    help="字幕どおり1行ずつ合成する（発話をまとめない）")
+    p.add_argument("--no-readings", action="store_true",
+                   help="英語をカタカナに置き換えず、字幕のまま読ませる")
     p.set_defaults(func=cmd_tts)
+
+    p = sub.add_parser("readings", help="読み上げる文を確かめる（VOICEVOX不要）")
+    p.add_argument("name")
+    p.set_defaults(func=cmd_readings)
 
     p = sub.add_parser("fit", help="尺に収まらない行を洗い出す")
     p.add_argument("name")

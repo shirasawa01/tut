@@ -82,6 +82,23 @@ pip install wordfreq
 python3 tools/build_lexicon.py lexicon/raw/<版>
 ```
 
+### 読み上げ（英語 → カタカナ）
+
+字幕に残した英語（Scatter、Attribute Wrangle）は、VOICEVOX に渡す前にカタカナに置き換える。
+字幕はそのまま。英単語の前後で間が空くのを防ぐ。
+
+```sh
+tut readings <NAME>     # VOICEVOX を使わずに、読み上げる文を work/spoken.txt で確かめる
+tut tts <NAME>          # 置き換えた文で合成する（--no-readings で従来どおり）
+```
+
+- 読みの表は `lexicon/readings.tsv`（自動生成、約4万語）と `lexicon/readings_extra.tsv`（手で直した読み。VEX→ベックス など）。
+- 読みが分からない語は英語のまま渡し、`work/readings_missing.txt` に並べる。
+- 読みを直すなら `work/readings.tsv`（そのコースだけ）か `~/.tut_readings.tsv`（全体）に `英語<TAB>カタカナ` で書く。直した行だけ作り直される。
+- 大文字3文字以下の略語（PDG、UV）は、表に無ければ1文字ずつ読む。
+
+読みの表を作り直す: `pip install e2k alkana wordfreq && python3 tools/build_readings.py`
+
 ## リポジトリの中身
 
 | ファイル | 役割 |
