@@ -926,7 +926,7 @@ def cmd_merge(args):
         gaps = sorted(set(range(idx[0], idx[-1] + 1)) - set(idx))
         if gaps:
             msg = (f"パートが欠けています: {gaps}\n"
-                   f"  `tut get <URL> -n {d.name}` で拾い直してください。\n"
+                   f"  `tut get <URL> -n {rel_name(d)}` で拾い直してください。\n"
                    f"  欠けたまま結合するなら --allow-gaps。")
             if not getattr(args, "allow_gaps", False):
                 die(msg)
@@ -1750,10 +1750,10 @@ def cmd_tts(args):
     print(f"  {len(rows)} 行")
     if failed:
         print(f"  失敗 {len(failed)} 行（例: {failed[0]}）")
-        print(f"  VOICEVOXを再起動して `tut tts {d.name}` を再実行すると"
+        print(f"  VOICEVOXを再起動して `tut tts {rel_name(d)}` を再実行すると"
               f"、成功済みは飛ばして続きから作ります。")
     if over:
-        print(f"  上限に張り付いた行が {over} 件。`tut fit {d.name}` で確認できます。")
+        print(f"  上限に張り付いた行が {over} 件。`tut fit {rel_name(d)}` で確認できます。")
 
 
 def _old_sig(d, index):
@@ -1832,7 +1832,7 @@ def cmd_fit(args):
                          f"  ({r['need']:.2f}倍必要)\n{r['text']}\n\n")
         print(f"\n  → {f}")
         print("  短く言い換えて subs/ja.srt を直し、"
-              f"`tut tts {d.name}` で作り直せます。")
+              f"`tut tts {rel_name(d)}` で作り直せます。")
         print("  そのまま進めると、後ろの発話が少しずつ遅れます。")
 
 
@@ -2050,15 +2050,16 @@ def cmd_run(args):
         a.lang = None; a.force_whisper = False; a.official = False
         a.max_entries = a.max_chars = a.max_sec = None
         a.structured = "array"; a.context = None
+        a.temperature = None; a.batch_sizes = None
         a.speaker = None; a.max_speed = None; a.no_subs = False
-        a.jobs = None; a.limit = None
+        a.jobs = None; a.limit = None; a.no_merge = False
         globals()[f"cmd_{stage}"](a)
 
         if stage == "tts":
             print()
             cmd_fit(a)
             print("\n収まらない行を確認してから、続きを実行してください。")
-            print(f"  問題なければ: tut run {d.name}")
+            print(f"  問題なければ: tut run {name}")
             return
 
     print("\n全段階が完了しています。")
