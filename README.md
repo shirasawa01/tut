@@ -99,6 +99,17 @@ tut tts <NAME>          # 置き換えた文で合成する（--no-readings で�
 
 読みの表を作り直す: `pip install e2k alkana wordfreq && python3 tools/build_readings.py`
 
+### 形式を揃える（`get`）
+
+yt-dlp は指定しないと AV1 を最優先で選ぶ。配っているコーデックはパートごとに違うので、
+同じコースの中で AV1 と H.264 が混ざり、結合できなくなる。`get` は `-S vcodec:h264`
+（設定 `get_format_sort`）を渡して H.264 に揃え、最後に取れた形式を表示する。
+
+- 途中まで取ったコースの続きは、既にあるパートのコーデックと解像度に合わせる。
+- H.264 が上位の解像度に無いサイトでは解像度が下がる（YouTube の 4K は 1080p になる）。
+  解像度を優先するなら `tut get <URL> --format "bv*+ba"` のように指定する（`-S` は付かない）。
+- 数字の根拠は `docs/notes.md`。
+
 ### 結合の検算（`merge` / `mux`）
 
 無劣化結合（`-c copy`）は、先頭パートの形式をそのままヘッダに書く。パートごとに

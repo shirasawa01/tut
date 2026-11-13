@@ -75,6 +75,20 @@ DEFAULTS = {
     "cookie_browser": "firefox" if IS_WINDOWS else "chrome",
     "sleep": 3,
     "passes": 4,
+    # yt-dlp に渡す形式の並べ順（-S）。指定しないと、yt-dlp は同じ解像度なら
+    # AV1 を最優先で選ぶ。配っているコーデックはパートごとに違うので、
+    # AV1 のあるパートだけ AV1、無いパートは H.264 になり、結合できなくなる
+    # （Vellum101: 41本中 01 だけ AV1 で、映像が 11:16 から出なくなった）。
+    # H.264 はほぼどのパートにもあるので、これを優先して揃える。
+    #   実測（yt-dlp の選択ロジックに形式一覧を通した結果）
+    #     全コーデックあり:  指定なし → AV1 1080p / vcodec:h264 → H.264 1080p
+    #     H.264 だけ:        どちらも H.264 1080p
+    # 代償: H.264 が上位の解像度に無いと、解像度が下がる（YouTube の 4K は
+    # H.264 が 1080p までなので 1080p になる）。解像度を優先したいコースは
+    # `tut get --format` で指定するか、ここを "res,vcodec:h264" にする。
+    # 空にすると指定しない（yt-dlp の既定）。
+    # 途中まで取ったコースの続きは、ここの値より既にあるパートの形を優先する。
+    "get_format_sort": "vcodec:h264",
 
     # 文字起こし（whisper.cpp）
     "whisper_bin": "",          # 空なら PATH から自動で探す
@@ -1172,6 +1186,16 @@ def cmd_get(args):
         print(f"\n完了: {len(wanted)}/{len(wanted)} パート、欠けなし（既に取得済み）")
         return rel_name(d)
 
+    # 形式を揃える。--format を付けたときは、その指定に任せる。
+    sort = None
+    if not args.format:
+        sort, matched = format_sort_for(parts_of(d))
+        if matched:
+            codec, w, h, _tb = matched
+            print(f"  形式: 既にあるパート（{codec} {w}x{h}）に合わせます（-S {sort}）")
+        elif sort:
+            print(f"  形式: -S {sort}（設定 get_format_sort）")
+
     for attempt in range(1, passes + 1):
         if attempt > 1:
             sleep = min(sleep + 5, 30)
@@ -1197,6 +1221,8 @@ def cmd_get(args):
         ]
         if args.format:
             cmd += ["-f", args.format]
+        if sort:
+            cmd += ["-S", sort]
         if missing:
             cmd += ["--playlist-items", ",".join(str(i) for i in missing)]
         cmd.append(args.url)
@@ -1225,6 +1251,7 @@ def cmd_get(args):
         print("時間を置いてから、同じコマンドをもう一度実行してください。")
     else:
         print(f"\n完了: {len(got)}/{len(wanted)} パート、欠けなし")
+    report_part_shapes(d)
     return rel_name(d)
 
 
@@ -1283,8 +1310,8 @@ def fix_commands(part, major):
         (same_codec and same_size)
 
 
-def check_shapes(parts):
-    """パートの形が揃っているか。再生が壊れる違いだけ止め、残りは警告。"""
+def collect_shapes(parts):
+    """各パートの形を調べる。(読めたもの, 読めなかったもの)"""
     info, unknown = [], []
     for p in parts:
         s = video_shape(p)
@@ -1293,6 +1320,67 @@ def check_shapes(parts):
             continue
         info.append({"path": p, "name": p.name, "shape": s,
                      "work": p.parent.parent / "work" / (p.stem + ".fix" + p.suffix)})
+    return info, unknown
+
+
+def fatal_groups(info):
+    """再生が壊れる違い（コーデック・解像度・時間単位）で分け、多い順に返す。"""
+    groups = {}
+    for it in info:
+        groups.setdefault(tuple(it["shape"][i] for i in (0, 1, 2, 4)), []).append(it)
+    return sorted(groups.items(), key=lambda kv: -len(kv[1]))
+
+
+# ffprobe の codec_name → yt-dlp の -S vcodec: に書く名前
+YT_VCODEC = {"h264": "h264", "hevc": "h265", "av1": "av01", "vp9": "vp9"}
+
+
+def format_sort_for(parts):
+    """yt-dlp に渡す -S の値と、合わせた相手の形。指定しないなら (None, None)。
+
+    まだ1本も無ければ設定値（既定は H.264 優先）。既にパートがあるなら、
+    その多数派のコーデックと解像度に合わせる。設定を変えた後に続きを取っても、
+    前に取ったぶんと形が食い違わないようにするため。
+    """
+    base = str(CFG["get_format_sort"]).strip()
+    if base.lower() in ("", "none", "no", "off"):
+        return None, None
+    info, _ = collect_shapes(parts)
+    if not info:
+        return base, None
+    major = fatal_groups(info)[0][0]
+    codec, w, h, _tb = major
+    try:
+        res = min(int(w), int(h))
+    except ValueError:
+        return base, None
+    if codec not in YT_VCODEC:
+        return base, None
+    return f"vcodec:{YT_VCODEC[codec]},res:{res}", major
+
+
+def report_part_shapes(d):
+    """取ったパートの形を表示する。混ざっていたら、結合の前にここで知らせる。"""
+    info, _ = collect_shapes(parts_of(d))
+    if not info:
+        return
+    ranked = fatal_groups(info)
+    if len(ranked) == 1:
+        codec, w, h, _tb = ranked[0][0]
+        print(f"  形式: {codec} {w}x{h}（{len(info)} 本とも同じ）")
+        return
+    print("\n  注意: パートの形式が揃っていません。")
+    for f, its in ranked:
+        codec, w, h, tb = f
+        print(f"    {len(its):>3}本  {codec} {w}x{h} 時間単位{tb}"
+              f"  ({_names([i['path'] for i in its])})")
+    print(f"  このままでは結合できません。`tut merge {rel_name(d)}` が"
+          f"直し方を表示します。")
+
+
+def check_shapes(parts):
+    """パートの形が揃っているか。再生が壊れる違いだけ止め、残りは警告。"""
+    info, unknown = collect_shapes(parts)
     if unknown:
         print(f"  警告: {len(unknown)} 本の形式を読めませんでした"
               f"（{_names(unknown)}）")
@@ -1315,13 +1403,10 @@ def check_shapes(parts):
         print("    時間単位が同じなら尺もフレーム数も正しく繋がるので、"
               "そのまま進めます。")
 
-    groups = {}
-    for it in info:
-        groups.setdefault(tuple(it["shape"][i] for i in (0, 1, 2, 4)), []).append(it)
-    if len(groups) <= 1:
+    ranked = fatal_groups(info)
+    if len(ranked) <= 1:
         return
 
-    ranked = sorted(groups.items(), key=lambda kv: -len(kv[1]))
     print("パートの形式が揃っていません:", file=sys.stderr)
     for f, its in ranked:
         codec, w, h, tb = f
