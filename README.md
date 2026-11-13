@@ -130,6 +130,7 @@ tut tts <NAME>          # 置き換えた文で合成する（--no-readings で�
 | `tut.cmd` | Windows用の起動ラッパー |
 | `lexicon/` | Houdini の語彙（上記） |
 | `tools/` | 語彙を書き出す・まとめるスクリプト |
+| `docs/notes.md` | 設定値の根拠（実測の数字）と、詰まったときの対処表 |
 
 ## セットアップ（マシンごとに1回）
 
