@@ -308,6 +308,89 @@ def duration_of(path):
         return None
 
 
+# ── 静かに壊れるのを防ぐための検算 ──
+
+# 無劣化結合(-c copy)は、先頭ファイルの形をそのままヘッダに書く。
+# 以降のパートが別の形だと、尺だけは合うのに中身が読めなくなる。
+#   codec_name    AV1のヘッダでH.264を読ませると、映像が一切出ない
+#   width/height  解像度が変わるとデコーダが切り替わらない
+#   r_frame_rate  fpsが違うとその区間だけ速度がずれる
+#   time_base     タイムスケールが違うと以降が比率ぶん伸び縮みする
+SHAPE_KEYS = ("codec_name", "width", "height", "r_frame_rate", "time_base")
+
+
+def video_shape(path):
+    """映像トラックの形。結合できるかの判定だけに使う。取れなければ None。"""
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=" + ",".join(SHAPE_KEYS),
+             "-of", "default=nw=1", str(path)],
+            capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return None
+    got = {}
+    for line in out.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            got[k.strip()] = v.strip()
+    if not got:
+        return None
+    return tuple(got.get(k, "?") for k in SHAPE_KEYS)
+
+
+def shape_text(shape):
+    codec, w, h, fps, tb = shape
+    if fps.endswith("/1"):
+        fps = fps[:-2]
+    return f"{codec} {w}x{h} {fps}fps 時間単位{tb}"
+
+
+def decodes_at(path, seconds):
+    """その位置で映像を1枚デコードできるか。
+
+    シークしてから1枚だけなので、長尺でも一瞬で終わる。
+    デコーダの警告は壊れていなくても出るので、標準エラーは見ない。
+    実際に画が出てきたかどうかだけで判断する。
+    """
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-v", "quiet", "-ss", f"{max(0.0, seconds):.3f}",
+             "-i", str(path), "-frames:v", "1", "-f", "rawvideo", "-"],
+            capture_output=True, check=False)
+        return len(r.stdout) > 0
+    except Exception:
+        return False
+
+
+def undecodable_points(path, dur, fractions=(0.1, 0.35, 0.6, 0.85)):
+    """尺が合っていても中身が壊れていることがある。数点だけ抜き打ちで見る。"""
+    if not dur or dur <= 0:
+        return []
+    bad = []
+    for f in fractions:
+        t = dur * f
+        if not decodes_at(path, t):
+            bad.append(t)
+    return bad
+
+
+def set_aside(path):
+    """信用できない出力を <名前>.broken.<拡張子> に退避する。
+
+    消すと作り直しに時間がかかるが、残すと「完成済み」と誤認されて
+    壊れたまま次の段階へ進んでしまう。名前を変えて両方を避ける。
+    """
+    bad = path.with_name(path.stem + ".broken" + path.suffix)
+    try:
+        if bad.exists():
+            bad.unlink()
+        path.rename(bad)
+        return bad
+    except Exception:
+        return None
+
+
 def cookie_args():
     cb = str(CFG["cookie_browser"]).lower()
     return [] if cb in ("none", "no", "off", "") else ["--cookies-from-browser", cb]
@@ -1173,6 +1256,57 @@ def esc_meta(s):
     return re.sub(r"([=;#\\\n])", r"\\\1", s)
 
 
+def check_shapes(parts):
+    """パートの形が揃っているか。揃っていなければ直し方を示して止める。"""
+    groups = {}
+    unknown = []
+    for p in parts:
+        s = video_shape(p)
+        if s is None:
+            unknown.append(p.name)
+            continue
+        groups.setdefault(s, []).append(p)
+    if unknown:
+        print(f"  警告: {len(unknown)} 本の形式を読めませんでした"
+              f"（例: {unknown[0]}）")
+    if len(groups) <= 1:
+        return
+
+    ranked = sorted(groups.items(), key=lambda kv: -len(kv[1]))
+    print("パートの形式が揃っていません:", file=sys.stderr)
+    for s, ps in ranked:
+        names = [p.name for p in ps]
+        head = ", ".join(names[:4]) + (" ほか" if len(names) > 4 else "")
+        print(f"  {len(names):>3}本  {shape_text(s)}  ({head})", file=sys.stderr)
+
+    major_shape, major = ranked[0]
+    minor = [p for s, ps in ranked[1:] for p in ps]
+    # 時間単位だけが違うなら詰め直すだけで直る（無劣化・一瞬）。
+    # 映像の形そのものが違うなら作り直すしかない。
+    lossless = all(video_shape(p)[:4] == major_shape[:4] for p in minor)
+    tb = major_shape[4].split("/")[-1]
+
+    print(f"\n  このまま結合すると、尺は合うのに映像が途中から出なくなります。",
+          file=sys.stderr)
+    print(f"  少数派を多数派（{shape_text(major_shape)}）に合わせてください:",
+          file=sys.stderr)
+    for p in minor[:6]:
+        work = p.parent.parent / "work" / (p.stem + ".fix" + p.suffix)
+        if lossless:
+            print(f"    ffmpeg -i {p} -c copy -video_track_timescale {tb}"
+                  f" {work}", file=sys.stderr)
+        else:
+            print(f"    ffmpeg -i {p} -c:v libx264 -crf 18 -c:a copy"
+                  f" -video_track_timescale {tb} {work}", file=sys.stderr)
+        print(f"    mv {work} {p}", file=sys.stderr)
+    if len(minor) > 6:
+        print(f"    （ほか {len(minor) - 6} 本も同様に）", file=sys.stderr)
+    if lossless:
+        print("\n  時間単位だけの違いなので、上は再エンコードなしで一瞬で終わります。",
+              file=sys.stderr)
+    sys.exit(1)
+
+
 def cmd_merge(args):
     need("ffmpeg")
     need("ffprobe")
@@ -1204,6 +1338,11 @@ def cmd_merge(args):
     out = merged_path(d)
     if out.exists() and not getattr(args, "force", False):
         die(f"{out.name} は既にあります。作り直すなら --force。")
+
+    # パートの形が揃っているか。揃っていないまま無劣化結合すると、尺は合うのに
+    # 映像が途中から出なくなる。再エンコードに回しても直らない（concatは先頭の
+    # 形でデコードするので、デコードの段階で既に壊れている）ので、ここで止める。
+    check_shapes(parts)
 
     titles = load_titles(d)
     print(f"{len(parts)} パートを結合します")
@@ -1274,6 +1413,19 @@ def cmd_merge(args):
                 f"各ファイルを `ffmpeg -v error -i <ファイル> -f null -` で調べてください。")
 
     print(f"  検証: {hms(got)} / {hms(want)} … ok")
+
+    # 尺が合っていても中身が読めないことがある。抜き打ちで画を出してみる。
+    print("  映像を抜き打ちで確認中...")
+    bad = undecodable_points(out, got)
+    if bad:
+        moved = set_aside(out)
+        where = ", ".join(hms(t) for t in bad)
+        die(f"尺は合っていますが、映像をデコードできない箇所があります（{where}）。\n"
+            f"  パートの形式が混ざっている可能性があります。\n"
+            f"  `ffprobe -select_streams v:0 -show_streams parts/*.mp4` で見比べてください。\n"
+            + (f"  出力は {moved.name} に退避しました（完成済みと誤認しないため）。"
+               if moved else f"  {out} は信用できません。"))
+    print("  映像: ok")
     print(f"\n完成: {out}  ({out.stat().st_size / 1024**3:.2f} GB)")
 
 
@@ -1337,6 +1489,15 @@ def transcribe(d, video, lang):
             "  `tut config --set whisper_model=<パス>` を実行してください。")
 
     wav = d / "work" / "audio16k.wav"
+    # 抽出の途中で中断すると短い wav が残る。有無だけ見て使い回すと、
+    # そのぶんだけの字幕ができて正常終了してしまう（残りは黙って消える）。
+    if wav.exists():
+        want = duration_of(video)
+        got = duration_of(wav)
+        if want and (got is None or abs(got - want) > 2):
+            print(f"  work/{wav.name} が動画と一致しません"
+                  f"（{hms(got)} / {hms(want)}）。抽出し直します。")
+            wav.unlink()
     if not wav.exists():
         print("  音声を抽出中（16kHz mono）...")
         run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-stats",
@@ -2802,6 +2963,19 @@ def cmd_mux(args):
             die(f"出力が元動画と一致しません（{hms(got_sec)} / {hms(vid_sec)}）。\n"
                 f"  {out} は信用できないので確認してください。")
         print(f"  検証: {hms(got_sec)} / {hms(vid_sec)} … ok")
+
+    # 映像はコピーなので、元が壊れていれば出力も壊れている。最後に観るのは
+    # このファイルなので、ここでも抜き打ちで画を出して確かめる。
+    bad = undecodable_points(out, got_sec or vid_sec)
+    if bad:
+        moved = set_aside(out)
+        where = ", ".join(hms(t) for t in bad)
+        die(f"映像をデコードできない箇所があります（{where}）。\n"
+            f"  元動画 {video.name} が壊れている可能性があります"
+            f"（パートの形式の混在など）。\n"
+            f"  `tut merge {rel_name(d)} --force` で作り直してください。\n"
+            + (f"  出力は {moved.name} に退避しました。" if moved else ""))
+    print("  映像: ok")
 
     print(f"\n完成: {out}  ({out.stat().st_size / 1024**3:.2f} GB)")
 
