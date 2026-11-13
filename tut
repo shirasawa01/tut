@@ -312,11 +312,18 @@ def duration_of(path):
 
 # 無劣化結合(-c copy)は、先頭ファイルの形をそのままヘッダに書く。
 # 以降のパートが別の形だと、尺だけは合うのに中身が読めなくなる。
+SHAPE_KEYS = ("codec_name", "width", "height", "r_frame_rate", "time_base")
+
+# このうち、違うと再生が壊れるもの。
 #   codec_name    AV1のヘッダでH.264を読ませると、映像が一切出ない
 #   width/height  解像度が変わるとデコーダが切り替わらない
-#   r_frame_rate  fpsが違うとその区間だけ速度がずれる
-#   time_base     タイムスケールが違うと以降が比率ぶん伸び縮みする
-SHAPE_KEYS = ("codec_name", "width", "height", "r_frame_rate", "time_base")
+#   time_base     タイムスケールが違うと出力全体が比率ぶん伸び縮みする
+# r_frame_rate は入っていない。ヘッダのfpsは表示用の値で、実際の再生
+# タイミングは各フレームが持つ時刻が決める。時間単位が同じなら、25fpsと
+# 30fpsを混ぜて -c copy しても尺・フレーム数・デコードはすべて正しい
+# （実測: 25fps 20秒 + 30fps 20秒 → 40.000秒 / 1100フレーム / 全点デコード可、
+#   30fps側のフレーム間隔は 1/30 のまま）。止めるほどではないので警告に留める。
+FATAL_SHAPE_KEYS = ("codec_name", "width", "height", "time_base")
 
 
 def video_shape(path):
@@ -337,13 +344,6 @@ def video_shape(path):
     if not got:
         return None
     return tuple(got.get(k, "?") for k in SHAPE_KEYS)
-
-
-def shape_text(shape):
-    codec, w, h, fps, tb = shape
-    if fps.endswith("/1"):
-        fps = fps[:-2]
-    return f"{codec} {w}x{h} {fps}fps 時間単位{tb}"
 
 
 def decodes_at(path, seconds):
@@ -1256,52 +1256,94 @@ def esc_meta(s):
     return re.sub(r"([=;#\\\n])", r"\\\1", s)
 
 
+def _names(parts, limit=4):
+    names = [p.name for p in parts]
+    return ", ".join(names[:limit]) + (" ほか" if len(names) > limit else "")
+
+
+def fix_commands(part, major):
+    """そのパートを多数派に合わせる ffmpeg コマンド。
+
+    足りない指定を入れないと「直したのに同じところで止まる」ことになる。
+    時間単位だけなら -c copy で詰め直すだけ（無劣化・一瞬）。
+    """
+    codec, w, h, tb = major
+    same_codec = part["shape"][0] == codec
+    same_size = part["shape"][1:3] == (w, h)
+    opts = []
+    if same_codec and same_size:
+        opts += ["-c", "copy"]
+    else:
+        opts += ["-c:v", "libx264", "-crf", "18", "-c:a", "copy"]
+        if not same_size:
+            opts += ["-vf", f"scale={w}:{h}"]
+    opts += ["-video_track_timescale", tb.split("/")[-1]]
+    p, work = part["path"], part["work"]
+    return [f"ffmpeg -i {p} " + " ".join(opts) + f" {work}", f"mv {work} {p}"],\
+        (same_codec and same_size)
+
+
 def check_shapes(parts):
-    """パートの形が揃っているか。揃っていなければ直し方を示して止める。"""
-    groups = {}
-    unknown = []
+    """パートの形が揃っているか。再生が壊れる違いだけ止め、残りは警告。"""
+    info, unknown = [], []
     for p in parts:
         s = video_shape(p)
         if s is None:
-            unknown.append(p.name)
+            unknown.append(p)
             continue
-        groups.setdefault(s, []).append(p)
+        info.append({"path": p, "name": p.name, "shape": s,
+                     "work": p.parent.parent / "work" / (p.stem + ".fix" + p.suffix)})
     if unknown:
         print(f"  警告: {len(unknown)} 本の形式を読めませんでした"
-              f"（例: {unknown[0]}）")
+              f"（{_names(unknown)}）")
+    if not info:
+        return
+
+    # fps の違いは再生に出ないので、知らせるだけで止めない。
+    fps_groups = {}
+    for it in info:
+        fps_groups.setdefault(it["shape"][3], []).append(it["path"])
+    if len(fps_groups) > 1:
+        shown = sorted(fps_groups.items(), key=lambda kv: -len(kv[1]))
+        desc = " / ".join(f"{k.removesuffix('/1')}fps {len(v)}本"
+                          for k, v in shown)
+        print(f"  注意: fps が揃っていません（{desc}）。")
+        for k, v in shown[1:]:
+            print(f"    {k.removesuffix('/1')}fps: {_names(v, 6)}")
+        print("    ヘッダの fps は表示用で、再生のタイミングは各フレームの"
+              "時刻が決めます。")
+        print("    時間単位が同じなら尺もフレーム数も正しく繋がるので、"
+              "そのまま進めます。")
+
+    groups = {}
+    for it in info:
+        groups.setdefault(tuple(it["shape"][i] for i in (0, 1, 2, 4)), []).append(it)
     if len(groups) <= 1:
         return
 
     ranked = sorted(groups.items(), key=lambda kv: -len(kv[1]))
     print("パートの形式が揃っていません:", file=sys.stderr)
-    for s, ps in ranked:
-        names = [p.name for p in ps]
-        head = ", ".join(names[:4]) + (" ほか" if len(names) > 4 else "")
-        print(f"  {len(names):>3}本  {shape_text(s)}  ({head})", file=sys.stderr)
+    for f, its in ranked:
+        codec, w, h, tb = f
+        print(f"  {len(its):>3}本  {codec} {w}x{h} 時間単位{tb}"
+              f"  ({_names([i['path'] for i in its])})", file=sys.stderr)
 
-    major_shape, major = ranked[0]
-    minor = [p for s, ps in ranked[1:] for p in ps]
-    # 時間単位だけが違うなら詰め直すだけで直る（無劣化・一瞬）。
-    # 映像の形そのものが違うなら作り直すしかない。
-    lossless = all(video_shape(p)[:4] == major_shape[:4] for p in minor)
-    tb = major_shape[4].split("/")[-1]
-
-    print(f"\n  このまま結合すると、尺は合うのに映像が途中から出なくなります。",
+    major = ranked[0][0]
+    minor = [i for _, its in ranked[1:] for i in its]
+    print("\n  このまま結合すると、尺は合うのに映像が途中から出なくなります。",
           file=sys.stderr)
-    print(f"  少数派を多数派（{shape_text(major_shape)}）に合わせてください:",
+    codec, w, h, tb = major
+    print(f"  少数派を多数派（{codec} {w}x{h} 時間単位{tb}）に合わせてください:",
           file=sys.stderr)
-    for p in minor[:6]:
-        work = p.parent.parent / "work" / (p.stem + ".fix" + p.suffix)
-        if lossless:
-            print(f"    ffmpeg -i {p} -c copy -video_track_timescale {tb}"
-                  f" {work}", file=sys.stderr)
-        else:
-            print(f"    ffmpeg -i {p} -c:v libx264 -crf 18 -c:a copy"
-                  f" -video_track_timescale {tb} {work}", file=sys.stderr)
-        print(f"    mv {work} {p}", file=sys.stderr)
+    all_lossless = True
+    for it in minor[:6]:
+        cmds, lossless = fix_commands(it, major)
+        all_lossless = all_lossless and lossless
+        for c in cmds:
+            print(f"    {c}", file=sys.stderr)
     if len(minor) > 6:
         print(f"    （ほか {len(minor) - 6} 本も同様に）", file=sys.stderr)
-    if lossless:
+    if all_lossless:
         print("\n  時間単位だけの違いなので、上は再エンコードなしで一瞬で終わります。",
               file=sys.stderr)
     sys.exit(1)
@@ -2913,6 +2955,15 @@ def cmd_mux(args):
     audio = d / "audio" / "ja.wav"
     if not audio.exists():
         die(f"{audio} がありません。先に `tut assemble` を実行してください。")
+
+    # 動画が「ある」だけでは足りない。結合を途中で止めると moov を書く前に
+    # 終わるので、サイズはあるのに一切読めないファイルが残る。それを渡すと
+    # ffmpeg が失敗し、ここまで Python の例外がそのまま出ていた。
+    if duration_of(video) is None:
+        die(f"{video.name} を読めません（長さが取れません）。\n"
+            f"  結合が途中で止まっていると、サイズはあっても中身が未完成の"
+            f"ファイルが残ります。\n"
+            f"  `tut merge {rel_name(d)} --force` で作り直してください。")
 
     out = out_path(d)
     out.parent.mkdir(parents=True, exist_ok=True)
