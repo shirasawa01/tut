@@ -1367,7 +1367,8 @@ def report_part_shapes(d):
     ranked = fatal_groups(info)
     if len(ranked) == 1:
         codec, w, h, _tb = ranked[0][0]
-        print(f"  形式: {codec} {w}x{h}（{len(info)} 本とも同じ）")
+        same = f"（{len(info)} 本とも同じ）" if len(info) > 1 else ""
+        print(f"  形式: {codec} {w}x{h}{same}")
         return
     print("\n  注意: パートの形式が揃っていません。")
     for f, its in ranked:
