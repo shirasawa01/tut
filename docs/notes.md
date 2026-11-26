@@ -26,6 +26,7 @@
 | `sleep` | 3 | パート間の待機秒 |
 | `passes` | 4 | 欠けを拾い直す最大回数 |
 | `get_format_sort` | `vcodec:h264` | yt-dlp の `-S`。**指定しないとパートごとにコーデックが変わり、結合できなくなる**（下記） |
+| `get_bili_range` | 1 | Bilibili の URL のとき `--add-headers "Range:bytes=0-"` を付ける。567 対策（下記）。yt-dlp 本体が直ったら 0 |
 
 **`get_format_sort` の根拠（2026年11月、yt-dlp 2026.10.26）。**
 yt-dlp の既定の並べ順は「品質 → 解像度 → fps → コーデック」で、コーデックは AV1 が最優先。
@@ -49,6 +50,17 @@ yt-dlp の選択ロジックに形式の一覧を通した結果:
 実際の Bilibili でどの形式が選ばれるかは、まだ実機で確かめていない。
 
 **Bilibili の 412** は `--impersonate` で解決した。Cookie は不要だった（2026年9月）。
+
+**Bilibili の 567**（2026-11-26、yt-dlp 2026.08.19 / 2026.11.23）。
+ページの取得と形式の選択は通るのに、動画本体の取得で `HTTP Error 567` が続く。
+動画サーバーの片方（`upos-sz-mirrorcosov.bilivideo.com`、Tencent EdgeOne）が、
+Range ヘッダーの無い要求を断っている。どちらのサーバーに当たるかは取得ごとに変わる
+（yt-dlp #17847。本体の修正 #17898 は 2026.11.23 にも未収録）。
+回線・IP の問題ではない（テザリングに替えても同じだった）。yt-dlp の更新でも直らなかった。
+HipFlask/GE04 の 05 は `--add-headers "Range:bytes=0-"` を付けたら取れた。
+中身は「先頭から全部ください」なので取れるファイルは同じ。中断からの再開も、
+567 を真似たローカルのサーバーで、途中まで落とした `.part` から続けて元と一致することを確かめた
+（yt-dlp は再開時に開始位置を足し直して `bytes=300000-` を送る）。
 
 ### 文字起こし
 
@@ -149,6 +161,8 @@ yt-dlp の選択ロジックに形式の一覧を通した結果:
 | 症状 | 原因と対処 |
 | --- | --- |
 | `412 Precondition Failed` | TLSフィンガープリント。`tut config --set impersonate=safari`。連続で叩きすぎた場合は時間を置く |
+| `HTTP Error 567` のリトライが続く（Bilibili） | 動画サーバーの片方が Range ヘッダーの無い要求を断っている。`get_bili_range=1`（既定）なら付けて取りに行く。これが入る前（2026-11-26 より前）の tut では、yt-dlp を直接 `--add-headers "Range:bytes=0-"` 付きで流す |
+| yt-dlp を更新したのに「90 日以上古い」警告が消えない | yt-dlp が2か所に入っている。tut が使うのは `which yt-dlp` の方。Mac は uv で入れたもの（`~/.local/bin/yt-dlp`）なので `uv tool upgrade yt-dlp`。`python3 -m pip` 側を上げても tut には効かない |
 | 同じバイト数のリトライが続く | CDN の URL が期限切れ。止めて再実行すれば取り直す |
 | 「総パート数を取得できませんでした」 | 1件だけの問い合わせだと総数が返らないサイトがある（Bilibili の anthology など）。全件を軽量列挙するフォールバックに自動で切り替わるが、パート数が多いと少し時間がかかる |
 | `tut run` が絞ったはずの範囲を全部取り直そうとする | `work/meta.json` に `items` が保存されているか確認。`--items` 導入前に取得したコースは手で `"items": "136-167"` を足す |

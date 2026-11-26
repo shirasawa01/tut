@@ -89,6 +89,15 @@ DEFAULTS = {
     # 空にすると指定しない（yt-dlp の既定）。
     # 途中まで取ったコースの続きは、ここの値より既にあるパートの形を優先する。
     "get_format_sort": "vcodec:h264",
+    # Bilibili の動画サーバーの片方（upos-sz-mirrorcosov.bilivideo.com、
+    # Tencent EdgeOne）は、Range ヘッダーの無い要求を HTTP 567 で断る。
+    # どちらのサーバーに当たるかは取得ごとに変わる（yt-dlp #17847）。
+    # 2026-11-26、GE04 の 05 で 567 が続き、"Range: bytes=0-" を付けたら取れた。
+    # 中身は「先頭から全部ください」で、取れる物は変わらない。中断からの
+    # 再開は yt-dlp が開始位置を足し直すので壊れない（2026.11.23 の http.py）。
+    # yt-dlp 本体の修正（#17898）は 2026.11.23 にもまだ入っていない。
+    # 入ったら 0 にしてよい。Bilibili 以外の URL には付けない。
+    "get_bili_range": 1,
 
     # 文字起こし（whisper.cpp）
     "whisper_bin": "",          # 空なら PATH から自動で探す
@@ -193,7 +202,7 @@ ENV_MAP = {
     "speaker": "TUT_SPEAKER",
 }
 
-_INT_KEYS = {"sleep", "passes", "speaker", "sample_rate", "tts_jobs", "tts_timeout",
+_INT_KEYS = {"sleep", "passes", "get_bili_range", "speaker", "sample_rate", "tts_jobs", "tts_timeout",
              "whisper_threads", "whisper_processors", "whisper_vad",
              "whisper_max_context", "translate_context", "try_official_subs",
              "tts_merge", "tts_merge_max_ms", "tts_merge_max_gap_ms",
@@ -1042,6 +1051,11 @@ BILI_LOCALE_RE = re.compile(
 LAST_YT_ERROR = [""]
 
 
+def is_bilibili(url):
+    host = urllib.parse.urlsplit(str(url).strip()).hostname or ""
+    return host == "b23.tv" or host == "bilibili.com" or host.endswith(".bilibili.com")
+
+
 def normalize_url(url):
     m = BILI_LOCALE_RE.match(str(url).strip())
     return m.group(1) + m.group(2) if m else str(url).strip()
@@ -1195,6 +1209,9 @@ def cmd_get(args):
             print(f"  形式: 既にあるパート（{codec} {w}x{h}）に合わせます（-S {sort}）")
         elif sort:
             print(f"  形式: -S {sort}（設定 get_format_sort）")
+    bili_range = bool(CFG["get_bili_range"]) and is_bilibili(args.url)
+    if bili_range:
+        print("  Range ヘッダー: 付ける（Bilibili の 567 対策、設定 get_bili_range）")
 
     for attempt in range(1, passes + 1):
         if attempt > 1:
@@ -1223,6 +1240,8 @@ def cmd_get(args):
             cmd += ["-f", args.format]
         if sort:
             cmd += ["-S", sort]
+        if bili_range:
+            cmd += ["--add-headers", "Range:bytes=0-"]
         if missing:
             cmd += ["--playlist-items", ",".join(str(i) for i in missing)]
         cmd.append(args.url)
