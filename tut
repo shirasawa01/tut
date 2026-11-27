@@ -642,7 +642,20 @@ LEX_CUES = {
               "slider", "tab", "menu", "dropdown", "field"},
              ("パラメータ", "パラメーター", "パラメタ", "チェックボックス",
               "タブ", "メニュー", "スライダー")),
+    # VEX の構文（for、while）と型（float、vector）。extra.tsv に書いてある
+    # condition は手がかりにしない（"process for each conditions" の for each は
+    # 前置詞）。日本語の「の条件」は訳者が名前として書いた形なので使う
+    "kw": ({"loop", "loops", "statement", "statements", "block"},
+           ("ループ", "文", "構文", "の条件", "条件", "ブロック")),
+    "type": ({"type", "types", "variable", "variables", "value", "values",
+              "array", "arrays", "attribute", "attributes", "parameter",
+              "parameters"},
+             ("型", "変数", "値", "配列", "アトリビュート", "パラメータ",
+              "パラメーター", "の値", "の変数", "の配列")),
 }
+
+# コードの綴りで書く種類。小文字で書かれているときだけ名前とみなす。
+LEX_CODE_KINDS = {"kw", "type"}
 
 # 名前の一覧に同じ綴りがあっても、単独では名前とみなさない語
 # （Each というノード、A というパラメータがある）。
@@ -658,7 +671,7 @@ def load_lexicon():
 
     1語:   {小文字: [名前, ふつうの英単語か, {種類}]}
     複数語: {先頭の語（小文字）: [(語の並び, 名前, ふつうの英単語か, 種類), ...]}  長い順
-    種類は node / vex / attr / term / ui / parm。
+    種類は node / vex / attr / term / ui / parm / kw / type。
     """
     global _LEXICON
     if _LEXICON is not None:
@@ -678,6 +691,11 @@ def load_lexicon():
                 continue
             if len(words) == 1:
                 rec = single.setdefault(words[0], [term, common, set()])
+                # 構文・型（小文字）と同じ綴りの名前（Float パラメータ）があれば
+                # 綴りはそちらに合わせる。大文字始まりかを手がかりにしているため
+                if (kind not in LEX_CODE_KINDS and rec[2]
+                        and rec[2] <= LEX_CODE_KINDS):
+                    rec[0] = term
                 rec[2].add(kind)
             else:
                 multi.setdefault(words[0], []).append((words, term, common, kind))
@@ -698,7 +716,8 @@ def lex_tokens(text):
     return out
 
 
-def lex_scan(text, toks, kana=(), capital_single=False, parms=False):
+def lex_scan(text, toks, kana=(), capital_single=False, parms=False,
+             types=False):
     """語の並びから、Houdini の名前を拾う。[(先頭の位置, 語数, 名前)]
 
     名前の多くはふつうの英単語でもある（Merge、Sort、fit、Add Point）。
@@ -721,6 +740,16 @@ def lex_scan(text, toks, kana=(), capital_single=False, parms=False):
     2万語あまりあって、大文字で書き起こされた句（Value A、Point Attributes）
     がたまたま一致しやすい。翻訳に「残す語」として渡すには網が粗すぎる。
     訳文に残った Cusp Angle を訳し残しと数えないためには十分役に立つ。
+
+    VEX の構文（for、while、if）と型（float、vector、string）は、コードの
+    綴りどおり小文字で、直後に loop / statement / value / variable、
+    ループ / 文 / 値 / 変数 などが続くときだけ拾う（英語の原文では文頭の
+    大文字も認める）。for と if はふだんは LEX_STOP で外している語なので、
+    この手がかりがあるときだけ名前になる。大文字の String は、日本語の
+    字幕では訳し残し（文字列のつもり）とみて名前にしない。
+    型（types）は日本語の字幕を調べるときだけ使う。string や vector は
+    「文字列」「ベクトル」の意味でも話されるので、翻訳に「残す語」として
+    渡すと、概念として話している文まで英語で残させてしまう。
     """
     single, multi = load_lexicon()
     if not single and not multi:
@@ -759,9 +788,13 @@ def lex_scan(text, toks, kana=(), capital_single=False, parms=False):
             cap = any(capital(t) for t in toks[i:i + k])
             if kind == "parm":
                 strong = parms and (cap or cue(i + k - 1, ("parm",)))
+            elif kind == "type" and not types:
+                strong = False
             else:
+                # do while loop のような構文は loop が続けば名前
                 strong = (not common or k >= 3 or cap
-                          or cue(i + k - 1, ("node",)))
+                          or cue(i + k - 1,
+                                 ("node", "kw") if kind == "kw" else ("node",)))
             if strong:
                 hit = (i, k, term)
                 break
@@ -770,13 +803,23 @@ def lex_scan(text, toks, kana=(), capital_single=False, parms=False):
             i += hit[1]
             continue
         rec = next((single[c] for c in _singular(w) if c in single), None)
-        if rec and w not in LEX_STOP:
+        code = set()
+        if rec:
+            code = rec[2] & LEX_CODE_KINDS
+            if not types:
+                code.discard("type")
+        # VEX の構文と型: コードの綴り（小文字。英語の原文では文頭も可）で、
+        # loop / value などが続くとき。for や if もこのときだけ名前になる
+        code_hit = bool(code and (toks[i][0].islower() or toks[i][3])
+                        and cue(i, code))
+        if rec and (w not in LEX_STOP or code_hit):
             term, common, kinds = rec
             is_kana = any(c in kana for c in _singular(w))
             cap = term[:1].isupper() and capital(toks[i])
             # パラメータのラベルは1語だと Size、Type、Group のような語ばかり。
             # 大文字始まりで、しかも parameter / tab などが続くときだけ拾う。
-            strong = (cue(i, kinds - {"parm"})
+            strong = (code_hit
+                      or cue(i, kinds - {"parm"} - LEX_CODE_KINDS)
                       or (parms and "parm" in kinds and cap
                           and cue(i, ("parm",)))
                       or (not is_kana and (
@@ -784,7 +827,10 @@ def lex_scan(text, toks, kana=(), capital_single=False, parms=False):
                           or (capital_single and kinds & {"node", "term"}
                               and cap))))
             if strong:
-                out.append((i, 1, term))
+                # 構文と型は、小文字で書かれていればその綴りで返す。
+                # Vector ノードや Int パラメータと同じ綴りでも、vector / int
+                lower = (rec[2] & LEX_CODE_KINDS) and toks[i][0].islower()
+                out.append((i, 1, w if code_hit or lower else term))
         i += 1
     return out
 
@@ -2302,7 +2348,8 @@ def find_leftovers(entries, allowed, kana=()):
                      for x in LEX_TOKEN_RE.finditer(seg)]
             named = set()
             for i0, k, _ in lex_scan(t[a:], ltoks, kana,
-                                     capital_single=True, parms=True):
+                                     capital_single=True, parms=True,
+                                     types=True):
                 for x in ltoks[i0:i0 + k]:
                     named.update(range(a + x[1], a + x[2]))
             bad = [m for m in plain

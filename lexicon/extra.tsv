@@ -1,4 +1,5 @@
-# Houdini からは書き出せない名前。製品・機能の名前、画面の部品、よく使うアトリビュート。
+# Houdini からは書き出せない名前。製品・機能の名前、画面の部品、よく使うアトリビュート、
+# VEX の構文（kw）と型（type）。
 # 列は houdini.tsv と同じ（種類 / ふつうの英単語か / 名前）。
 kind	common	term
 term	0	Houdini
@@ -49,3 +50,26 @@ ui	0	Take List
 ui	0	Python Shell
 ui	0	Channel Editor
 ui	0	Data Tree
+# VEX の構文と型。ふつうの英単語と同じ綴り（common=1）は、小文字で書かれていて、
+# 直後に loop / statement / value / variable（ループ / 文 / 値 / 変数）などが
+# 続くときだけ名前とみなす（tut の lex_scan と LEX_CUES）。
+kw	1	for
+kw	1	for each
+kw	0	foreach
+kw	1	while
+kw	1	do while
+kw	1	if
+kw	1	else
+kw	1	return
+kw	1	break
+kw	1	continue
+type	0	int
+type	1	float
+type	1	vector
+type	0	vector2
+type	0	vector4
+type	1	matrix
+type	0	matrix2
+type	0	matrix3
+type	1	string
+type	0	dict
