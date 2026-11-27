@@ -62,7 +62,7 @@ tut config --set translate_style=strict      # 決めたら
 | --- | --- |
 | `lexicon/houdini.tsv` | ノードのラベルとVEX関数 |
 | `lexicon/houdini_parms.tsv` | パラメータとタブのラベル |
-| `lexicon/extra.tsv` | Houdini からは書き出せない名前（製品名、画面の部品、よく使うアトリビュート） |
+| `lexicon/extra.tsv` | Houdini からは書き出せない名前（製品名、画面の部品、よく使うアトリビュート、VEX の構文と型） |
 | `lexicon/raw/<版>/` | Houdini から書き出したままの一覧 |
 
 使われる場所は2つ。
@@ -73,6 +73,18 @@ tut config --set translate_style=strict      # 決めたら
 名前の多くはふつうの英単語でもある（Merge、Sort、fit）。出てきただけでは名前とみなさず、
 ふつうの英単語でない語を含む（Attribute Wrangle、chramp）、3語以上（Copy to Points）、
 直後に node / function / parameter が続く、などの手がかりがあるときだけ拾う。
+
+VEX の構文（for、while、foreach、if）と型（int、float、vector、string）は Houdini から
+書き出せないので `extra.tsv` に書いてある。コードの綴りどおり小文字で、直後に
+loop / statement / value / variable（ループ / 文 / 値 / 変数 / 型）などが続くときだけ名前とみなす
+（`for loop`、`forループ`、`float値`）。
+
+- 構文は、指示と `check` の両方で使う。
+- 型は `check` だけで使う。string や vector は「文字列」「ベクトル」の意味でも話されるので、
+  指示に「残す語」として載せると、概念として話している文まで英語で残させてしまう。
+  ただし int、vector2、matrix3 のように、ふつうの英単語でない型は指示にも載る。
+- 大文字の String や Array は名前とみなさない。日本語の字幕に大文字で残っていたら、
+  たいてい「文字列」「配列」と訳すべきところ。
 
 Houdini の版が変わったら作り直す:
 
