@@ -17,6 +17,7 @@ tut — 動画を入手して、日本語字幕と吹き替えを付けるまで
   まとめて  tut run <NAME>              未完了の段階を順に、判断が要る手前で停止
   確認      tut ls / info <NAME> / voices / config
 整理      tut mv <今の名前> <新しい名前>   コースやシリーズを動かす・改名する
+            tut slim [名前...]               吹き替え済みの元動画と中間音声を消して容量を空ける
 
 フォルダ構成:
   <BASE>/<NAME>/
@@ -541,6 +542,10 @@ def out_path(d):
     return d / "out" / f"{d.name}.ja-dub.mp4"
 
 
+def slim_marker(d):
+    return d / "work" / "slimmed.json"
+
+
 def layer_paths(d, name):
     """このファイルを、効かせたい順（全体 → シリーズ → コース）に並べる。
 
@@ -896,6 +901,10 @@ def stage_state(d):
             st["tts"] = len(rows) == len(load_srt(subs / "ja.srt"))
         except Exception:
             pass
+    # `tut slim` で元動画と中間音声を消したコース。出来上がりの動画があるなら、
+    # 消えたファイルのせいで「未完了」に戻して再取得しないようにする。
+    if slim_marker(d).exists() and st["mux"]:
+        st["get"] = st["merge"] = st["assemble"] = True
     return st
 
 
@@ -1191,6 +1200,9 @@ def cmd_get(args):
 
     d = ensure_skeleton(name)
     print(f"→ {d}")
+    if slim_marker(d).exists():
+        slim_marker(d).unlink()     # 取り直すなら、片付け済みの扱いはやめる
+        print("  （slim 済みの印を外しました。続きは tut run で進められます）")
     print(f"  impersonate: {CFG['impersonate']} / cookies: {CFG['cookie_browser']}")
 
     # 総パート数。412などで取得に失敗すると None が返る。
@@ -3323,6 +3335,151 @@ def cmd_mv(args):
     print("完了")
 
 
+# ══════════════════════════════════════════════
+#  slim — 吹き替えが済んだコースの元動画と中間音声を消す
+# ══════════════════════════════════════════════
+#
+# 出来上がりの out/<名>.ja-dub.mp4 には映像も入っている（再エンコードなし）。
+# 吹き替えが済んだら、取得したままの parts/、結合済みの <名>.mp4、音声の
+# 中間ファイルは要らない。消すのは次のものだけ。字幕・用語集・訳・manifest は残す。
+#
+#   parts/ の中身、<名>.mp4、audio/lines/ の中身、audio/ja.wav、
+#   work/audio16k.wav、work/*.av1.mp4、work/*.broken.*
+#
+# 出来上がりの動画が読めて、尺が元動画と合うコースだけを対象にする。
+# 既定は一覧を出すだけ。消すのは --yes のときだけ。
+
+
+def _tree_kb(path):
+    """ファイルまたはフォルダの大きさ（KB）。"""
+    path = Path(path)
+    if path.is_file():
+        return path.stat().st_size // 1024
+    total = 0
+    for root, _dirs, files in os.walk(path):
+        for f in files:
+            try:
+                total += (Path(root) / f).stat().st_size
+            except OSError:
+                pass
+    return total // 1024
+
+
+def _size_str(kb):
+    return (f"{kb / 1048576:.2f} GB" if kb >= 1048576
+            else f"{kb / 1024:.0f} MB")
+
+
+def _has_av(path):
+    """映像と音声の両方のストリームがあるか。"""
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type",
+             "-of", "csv=p=0", str(path)],
+            capture_output=True, text=True, check=True).stdout.split()
+    except Exception:
+        return False
+    return "video" in out and "audio" in out
+
+
+def slim_plan(d, keep_audio=False):
+    """(消すもののリスト, 見送る理由)。リストは [(パス, KB)]。"""
+    out = out_path(d)
+    if not out.exists():
+        return [], "吹き替えがまだ（out/ に動画がありません）"
+    if not _has_av(out):
+        return [], "out/ の動画が読めない、または映像か音声が欠けています"
+    src = video_path(d)
+    if src is None:
+        if parts_of(d):
+            return [], "分割された動画が未結合です（先に merge）"
+    else:
+        a, b = duration_of(src), duration_of(out)
+        if a is None or b is None:
+            return [], "動画の長さを読めませんでした"
+        if abs(a - b) > 2.0:
+            return [], (f"元動画と出来上がりの尺が合いません"
+                        f"（{hms(a)} / {hms(b)}）")
+
+    cand = []
+    parts = d / "parts"
+    if parts.is_dir():
+        cand += [f for f in sorted(parts.iterdir())]
+    cand.append(merged_path(d))
+    work = d / "work"
+    if work.is_dir():
+        cand += sorted(work.glob("audio16k.wav"))
+        cand += sorted(work.glob("*.av1.mp4"))
+        cand += sorted(work.glob("*.broken.*"))
+    if not keep_audio:
+        lines = d / "audio" / "lines"
+        if lines.is_dir():
+            cand += [f for f in sorted(lines.iterdir())]
+        cand.append(d / "audio" / "ja.wav")
+    plan = []
+    for p in cand:
+        if p.exists() or p.is_symlink():
+            plan.append((p, _tree_kb(p)))
+    return plan, None
+
+
+def cmd_slim(args):
+    """吹き替えが済んだコースの、要らなくなった大きいファイルを消す。"""
+    need("ffprobe")
+    every = iter_courses()
+    if args.names:
+        picked = []
+        for n in args.names:
+            base = course_dir(n)
+            hit = [c for c in every if c == base or base in c.parents]
+            if not hit:
+                die(f"{rel_name(base)} にコースがありません。")
+            picked += [c for c in hit if c not in picked]
+    else:
+        picked = every
+    if not picked:
+        print("（コースがありません）")
+        return
+
+    total = 0
+    todo = []
+    for d in picked:
+        plan, why = slim_plan(d, keep_audio=args.keep_audio)
+        name = rel_name(d)
+        if why:
+            print(f"  見送り  {name}: {why}")
+            continue
+        kb = sum(k for _, k in plan)
+        if not plan:
+            continue
+        total += kb
+        todo.append((d, plan, kb))
+        print(f"  対象    {name}: {_size_str(kb)}（{len(plan)} 件）")
+
+    if not todo:
+        print("\n消せるものはありません。")
+        return
+    print(f"\n合計 {_size_str(total)} が空きます（{len(todo)} コース）")
+    if not args.yes:
+        print("  まだ何も消していません。消すなら --yes を付けてください。")
+        return
+
+    freed = 0
+    for d, plan, kb in todo:
+        for p, _ in plan:
+            if p.is_dir() and not p.is_symlink():
+                shutil.rmtree(p)
+            else:
+                p.unlink()
+        slim_marker(d).write_text(json.dumps(
+            {"freed_kb": kb, "kept_audio": bool(args.keep_audio)},
+            ensure_ascii=False), encoding="utf-8")
+        freed += kb
+        print(f"  消しました  {rel_name(d)}")
+    print(f"\n{_size_str(freed)} を空けました。")
+    print("  作り直したいときは tut get <URL> -n <名前> で取り直してください。")
+
+
 def cmd_ls(args):
     dirs = iter_courses()
     if not dirs:
@@ -4010,6 +4167,15 @@ def main():
     p.add_argument("dst", help="新しい名前（例: Entagma/VEX101）")
     p.add_argument("--dry-run", action="store_true", help="何をするかだけ表示する")
     p.set_defaults(func=cmd_mv)
+
+    p = sub.add_parser("slim", help="吹き替え済みの元動画と中間音声を消して容量を空ける")
+    p.add_argument("names", nargs="*",
+                   help="コースかシリーズ（省略すると全部）")
+    p.add_argument("--yes", action="store_true",
+                   help="実際に消す（付けなければ一覧を出すだけ）")
+    p.add_argument("--keep-audio", action="store_true",
+                   help="audio/lines と ja.wav は残す（読みを直して tts をやり直す予定のとき）")
+    p.set_defaults(func=cmd_slim)
 
     p = sub.add_parser("check", help="日本語字幕に残った英語を洗い出す")
     p.add_argument("name")

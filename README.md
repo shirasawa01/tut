@@ -219,6 +219,25 @@ tut mv VEX101 Entagma/VEX101
 
 `tts` などが動いている最中のコースは動かさない。
 
+## 容量を空ける
+
+出来上がりの `out/<名>.ja-dub.mp4` には映像も入っている。吹き替えが済んだら、
+取得したままの `parts/`、結合済みの `<名>.mp4`、音声の中間ファイル
+（`audio/lines/`、`audio/ja.wav`、`work/audio16k.wav`）は要らない。
+`tut slim` がそれだけを消す。字幕・用語集・訳・`manifest.json` は残る。
+
+```sh
+tut slim
+tut slim VEXforAlgorithmicDesign
+tut slim HipFlask/GE05 --yes
+```
+
+何も付けなければ一覧と空く容量を出すだけで、消さない。消すのは `--yes` のとき。
+`out/` の動画が読めて、尺が元動画と合うコースだけが対象になる。
+消したコースは `work/slimmed.json` が目印になり、`tut run` は再取得しない。
+読みを直して `tts` をやり直す予定なら `--keep-audio`（変わらない行の音声は使い回せる）。
+作り直すときは `tut get <URL> -n <名前>` で取り直す（目印は外れる）。
+
 Mac と Windows で同じ構成にしておくと、コースのフォルダ（または `subs/` だけ）を
 もう一方の同じ場所に置けば続きから進められる。動画はそれぞれのマシンで `tut get` し直せばよい。
 
