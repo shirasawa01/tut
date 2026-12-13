@@ -3344,7 +3344,7 @@ def cmd_mv(args):
 # 中間ファイルは要らない。消すのは次のものだけ。字幕・用語集・訳・manifest は残す。
 #
 #   parts/ の中身、<名>.mp4、audio/lines/ の中身、audio/ja.wav、
-#   work/audio16k.wav、work/*.av1.mp4、work/*.broken.*
+#   work/audio16k.wav、work/*.av1.mp4、<名>.broken.*（壊れた結合の退避）
 #
 # 出来上がりの動画が読めて、尺が元動画と合うコースだけを対象にする。
 # 既定は一覧を出すだけ。消すのは --yes のときだけ。
@@ -3406,6 +3406,7 @@ def slim_plan(d, keep_audio=False):
     if parts.is_dir():
         cand += [f for f in sorted(parts.iterdir())]
     cand.append(merged_path(d))
+    cand += sorted(d.glob("*.broken.*"))     # 壊れた結合の退避（<名>.broken.mp4）
     work = d / "work"
     if work.is_dir():
         cand += sorted(work.glob("audio16k.wav"))
